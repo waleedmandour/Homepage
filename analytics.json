@@ -1,10 +1,10 @@
 {
   "property_id": "514716245",
   "totals": {
-    "all_time_visitors": 812,
-    "all_time_pageviews": 2539,
-    "last_7_days_visitors": 68,
-    "last_30_days_visitors": 159
+    "all_time_visitors": 813,
+    "all_time_pageviews": 2543,
+    "last_7_days_visitors": 69,
+    "last_30_days_visitors": 160
   },
   "top_countries_all_time": [
     {
@@ -18,7 +18,7 @@
       "country": "United States",
       "country_code": "US",
       "country_numeric": "840",
-      "visitors": 175,
+      "visitors": 176,
       "flag_emoji": "🇺🇸"
     },
     {
@@ -404,7 +404,7 @@
     {
       "country": "United States",
       "country_code": "US",
-      "visitors": 55,
+      "visitors": 56,
       "flag_emoji": "🇺🇸"
     },
     {
@@ -470,8 +470,8 @@
     },
     {
       "url": "waleedmandour.org/projects/CorpusMind/",
-      "pageviews": 616,
-      "visitors": 207
+      "pageviews": 618,
+      "visitors": 208
     },
     {
       "url": "waleedmandour.org/projects/CorpusMindLens/",
@@ -510,9 +510,9 @@
     },
     {
       "url": "waleedmandour.org/projects/scholarscribe/index.html",
-      "pageviews": 45,
+      "pageviews": 47,
       "visitors": 18
     }
   ],
-  "fetched_at": "2026-11-28T19:17:28Z"
+  "fetched_at": "2026-11-29T00:54:56Z"
 }
