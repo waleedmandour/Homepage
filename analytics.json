@@ -3,7 +3,7 @@
   "totals": {
     "all_time_visitors": 813,
     "all_time_pageviews": 2543,
-    "last_7_days_visitors": 69,
+    "last_7_days_visitors": 50,
     "last_30_days_visitors": 160
   },
   "top_countries_all_time": [
@@ -514,5 +514,5 @@
       "visitors": 18
     }
   ],
-  "fetched_at": "2026-11-29T00:54:56Z"
+  "fetched_at": "2026-11-29T08:07:04Z"
 }
