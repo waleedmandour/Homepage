@@ -1,10 +1,10 @@
 {
   "property_id": "514716245",
   "totals": {
-    "all_time_visitors": 813,
-    "all_time_pageviews": 2543,
-    "last_7_days_visitors": 50,
-    "last_30_days_visitors": 160
+    "all_time_visitors": 816,
+    "all_time_pageviews": 2552,
+    "last_7_days_visitors": 53,
+    "last_30_days_visitors": 163
   },
   "top_countries_all_time": [
     {
@@ -39,7 +39,7 @@
       "country": "Saudi Arabia",
       "country_code": "SA",
       "country_numeric": "682",
-      "visitors": 38,
+      "visitors": 39,
       "flag_emoji": "🇸🇦"
     },
     {
@@ -274,6 +274,13 @@
       "flag_emoji": "🇵🇰"
     },
     {
+      "country": "Taiwan",
+      "country_code": "TW",
+      "country_numeric": "158",
+      "visitors": 2,
+      "flag_emoji": "🇹🇼"
+    },
+    {
       "country": "Andorra",
       "country_code": "AD",
       "country_numeric": "020",
@@ -351,6 +358,13 @@
       "flag_emoji": "🇳🇬"
     },
     {
+      "country": "Qatar",
+      "country_code": "QA",
+      "country_numeric": "634",
+      "visitors": 1,
+      "flag_emoji": "🇶🇦"
+    },
+    {
       "country": "Seychelles",
       "country_code": "SC",
       "country_numeric": "690",
@@ -384,13 +398,6 @@
       "country_numeric": "760",
       "visitors": 1,
       "flag_emoji": "🇸🇾"
-    },
-    {
-      "country": "Taiwan",
-      "country_code": "TW",
-      "country_numeric": "158",
-      "visitors": 1,
-      "flag_emoji": "🇹🇼"
     },
     {
       "country": "Western Sahara",
@@ -428,7 +435,7 @@
     {
       "country": "Saudi Arabia",
       "country_code": "SA",
-      "visitors": 7,
+      "visitors": 8,
       "flag_emoji": "🇸🇦"
     },
     {
@@ -470,8 +477,8 @@
     },
     {
       "url": "waleedmandour.org/projects/CorpusMind/",
-      "pageviews": 618,
-      "visitors": 208
+      "pageviews": 620,
+      "visitors": 209
     },
     {
       "url": "waleedmandour.org/projects/CorpusMindLens/",
@@ -479,14 +486,14 @@
       "visitors": 78
     },
     {
+      "url": "waleedmandour.org/projects/",
+      "pageviews": 147,
+      "visitors": 49
+    },
+    {
       "url": "waleedmandour.org/projects/rdat/",
       "pageviews": 145,
       "visitors": 50
-    },
-    {
-      "url": "waleedmandour.org/projects/",
-      "pageviews": 142,
-      "visitors": 47
     },
     {
       "url": "waleedmandour.org/projects/AMTA/index.html",
@@ -495,7 +502,7 @@
     },
     {
       "url": "waleedmandour.org/projects/scholarscribe/",
-      "pageviews": 83,
+      "pageviews": 84,
       "visitors": 38
     },
     {
@@ -510,9 +517,9 @@
     },
     {
       "url": "waleedmandour.org/projects/scholarscribe/index.html",
-      "pageviews": 47,
+      "pageviews": 48,
       "visitors": 18
     }
   ],
-  "fetched_at": "2026-11-29T08:07:04Z"
+  "fetched_at": "2026-11-29T17:17:07Z"
 }
