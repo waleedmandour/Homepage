@@ -1,10 +1,10 @@
 {
   "property_id": "514716245",
   "totals": {
-    "all_time_visitors": 823,
-    "all_time_pageviews": 2563,
-    "last_7_days_visitors": 49,
-    "last_30_days_visitors": 169
+    "all_time_visitors": 826,
+    "all_time_pageviews": 2568,
+    "last_7_days_visitors": 52,
+    "last_30_days_visitors": 172
   },
   "top_countries_all_time": [
     {
@@ -53,7 +53,7 @@
       "country": "Germany",
       "country_code": "DE",
       "country_numeric": "276",
-      "visitors": 12,
+      "visitors": 14,
       "flag_emoji": "🇩🇪"
     },
     {
@@ -316,6 +316,13 @@
       "flag_emoji": "🇨🇴"
     },
     {
+      "country": "Dominican Republic",
+      "country_code": "DO",
+      "country_numeric": "214",
+      "visitors": 1,
+      "flag_emoji": "🇩🇴"
+    },
+    {
       "country": "Finland",
       "country_code": "FI",
       "country_numeric": "246",
@@ -472,8 +479,8 @@
   "top_pages_all_time": [
     {
       "url": "waleedmandour.org/",
-      "pageviews": 684,
-      "visitors": 377
+      "pageviews": 687,
+      "visitors": 379
     },
     {
       "url": "waleedmandour.org/projects/CorpusMind/",
@@ -492,8 +499,8 @@
     },
     {
       "url": "waleedmandour.org/projects/rdat/",
-      "pageviews": 145,
-      "visitors": 50
+      "pageviews": 147,
+      "visitors": 51
     },
     {
       "url": "waleedmandour.org/projects/AMTA/index.html",
@@ -521,5 +528,5 @@
       "visitors": 18
     }
   ],
-  "fetched_at": "2026-12-01T08:04:51Z"
+  "fetched_at": "2026-12-02T06:18:00Z"
 }
