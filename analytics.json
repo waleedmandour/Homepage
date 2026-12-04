@@ -3,8 +3,8 @@
   "totals": {
     "all_time_visitors": 828,
     "all_time_pageviews": 2571,
-    "last_7_days_visitors": 42,
-    "last_30_days_visitors": 171
+    "last_7_days_visitors": 21,
+    "last_30_days_visitors": 167
   },
   "top_countries_all_time": [
     {
@@ -424,7 +424,7 @@
     {
       "country": "Oman",
       "country_code": "OM",
-      "visitors": 37,
+      "visitors": 36,
       "flag_emoji": "🇴🇲"
     },
     {
@@ -440,16 +440,16 @@
       "flag_emoji": "🇸🇦"
     },
     {
-      "country": "China",
-      "country_code": "CN",
-      "visitors": 7,
-      "flag_emoji": "🇨🇳"
-    },
-    {
       "country": "Singapore",
       "country_code": "SG",
       "visitors": 7,
       "flag_emoji": "🇸🇬"
+    },
+    {
+      "country": "China",
+      "country_code": "CN",
+      "visitors": 4,
+      "flag_emoji": "🇨🇳"
     },
     {
       "country": "Japan",
@@ -522,5 +522,5 @@
       "visitors": 18
     }
   ],
-  "fetched_at": "2026-12-04T06:54:24Z"
+  "fetched_at": "2026-12-04T15:30:32Z"
 }
