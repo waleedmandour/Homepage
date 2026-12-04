@@ -468,12 +468,6 @@
       "country_code": "RU",
       "visitors": 3,
       "flag_emoji": "🇷🇺"
-    },
-    {
-      "country": "Algeria",
-      "country_code": "DZ",
-      "visitors": 2,
-      "flag_emoji": "🇩🇿"
     }
   ],
   "top_pages_all_time": [
@@ -528,5 +522,5 @@
       "visitors": 18
     }
   ],
-  "fetched_at": "2026-12-03T08:26:23Z"
+  "fetched_at": "2026-12-04T06:54:24Z"
 }
