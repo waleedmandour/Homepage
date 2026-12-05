@@ -1,10 +1,10 @@
 {
   "property_id": "514716245",
   "totals": {
-    "all_time_visitors": 829,
-    "all_time_pageviews": 2573,
-    "last_7_days_visitors": 22,
-    "last_30_days_visitors": 168
+    "all_time_visitors": 830,
+    "all_time_pageviews": 2575,
+    "last_7_days_visitors": 23,
+    "last_30_days_visitors": 169
   },
   "top_countries_all_time": [
     {
@@ -57,6 +57,13 @@
       "flag_emoji": "🇩🇪"
     },
     {
+      "country": "Canada",
+      "country_code": "CA",
+      "country_numeric": "124",
+      "visitors": 11,
+      "flag_emoji": "🇨🇦"
+    },
+    {
       "country": "Iraq",
       "country_code": "IQ",
       "country_numeric": "368",
@@ -69,13 +76,6 @@
       "country_numeric": "702",
       "visitors": 11,
       "flag_emoji": "🇸🇬"
-    },
-    {
-      "country": "Canada",
-      "country_code": "CA",
-      "country_numeric": "124",
-      "visitors": 10,
-      "flag_emoji": "🇨🇦"
     },
     {
       "country": "France",
@@ -478,8 +478,8 @@
     },
     {
       "url": "waleedmandour.org/projects/CorpusMind/",
-      "pageviews": 623,
-      "visitors": 210
+      "pageviews": 625,
+      "visitors": 211
     },
     {
       "url": "waleedmandour.org/projects/CorpusMindLens/",
@@ -522,5 +522,5 @@
       "visitors": 18
     }
   ],
-  "fetched_at": "2026-12-04T22:52:39Z"
+  "fetched_at": "2026-12-05T03:57:54Z"
 }
