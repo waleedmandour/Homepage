@@ -1,10 +1,10 @@
 {
   "property_id": "514716245",
   "totals": {
-    "all_time_visitors": 831,
-    "all_time_pageviews": 2578,
-    "last_7_days_visitors": 23,
-    "last_30_days_visitors": 170
+    "all_time_visitors": 833,
+    "all_time_pageviews": 2581,
+    "last_7_days_visitors": 22,
+    "last_30_days_visitors": 168
   },
   "top_countries_all_time": [
     {
@@ -39,7 +39,7 @@
       "country": "Saudi Arabia",
       "country_code": "SA",
       "country_numeric": "682",
-      "visitors": 39,
+      "visitors": 40,
       "flag_emoji": "🇸🇦"
     },
     {
@@ -64,18 +64,18 @@
       "flag_emoji": "🇨🇦"
     },
     {
+      "country": "Singapore",
+      "country_code": "SG",
+      "country_numeric": "702",
+      "visitors": 12,
+      "flag_emoji": "🇸🇬"
+    },
+    {
       "country": "Iraq",
       "country_code": "IQ",
       "country_numeric": "368",
       "visitors": 11,
       "flag_emoji": "🇮🇶"
-    },
-    {
-      "country": "Singapore",
-      "country_code": "SG",
-      "country_numeric": "702",
-      "visitors": 11,
-      "flag_emoji": "🇸🇬"
     },
     {
       "country": "France",
@@ -418,7 +418,7 @@
     {
       "country": "United States",
       "country_code": "US",
-      "visitors": 62,
+      "visitors": 59,
       "flag_emoji": "🇺🇸"
     },
     {
@@ -436,13 +436,13 @@
     {
       "country": "Saudi Arabia",
       "country_code": "SA",
-      "visitors": 8,
+      "visitors": 9,
       "flag_emoji": "🇸🇦"
     },
     {
       "country": "Singapore",
       "country_code": "SG",
-      "visitors": 8,
+      "visitors": 9,
       "flag_emoji": "🇸🇬"
     },
     {
@@ -484,8 +484,8 @@
     },
     {
       "url": "waleedmandour.org/projects/CorpusMind/",
-      "pageviews": 625,
-      "visitors": 211
+      "pageviews": 626,
+      "visitors": 212
     },
     {
       "url": "waleedmandour.org/projects/CorpusMindLens/",
@@ -493,14 +493,14 @@
       "visitors": 78
     },
     {
+      "url": "waleedmandour.org/projects/rdat/",
+      "pageviews": 149,
+      "visitors": 52
+    },
+    {
       "url": "waleedmandour.org/projects/",
       "pageviews": 148,
       "visitors": 49
-    },
-    {
-      "url": "waleedmandour.org/projects/rdat/",
-      "pageviews": 147,
-      "visitors": 51
     },
     {
       "url": "waleedmandour.org/projects/AMTA/index.html",
@@ -528,5 +528,5 @@
       "visitors": 18
     }
   ],
-  "fetched_at": "2026-12-06T02:52:06Z"
+  "fetched_at": "2026-12-06T11:08:29Z"
 }
