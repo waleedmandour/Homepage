@@ -1,10 +1,10 @@
 {
   "property_id": "514716245",
   "totals": {
-    "all_time_visitors": 833,
-    "all_time_pageviews": 2581,
-    "last_7_days_visitors": 22,
-    "last_30_days_visitors": 168
+    "all_time_visitors": 834,
+    "all_time_pageviews": 2583,
+    "last_7_days_visitors": 23,
+    "last_30_days_visitors": 169
   },
   "top_countries_all_time": [
     {
@@ -57,18 +57,18 @@
       "flag_emoji": "🇩🇪"
     },
     {
+      "country": "Singapore",
+      "country_code": "SG",
+      "country_numeric": "702",
+      "visitors": 13,
+      "flag_emoji": "🇸🇬"
+    },
+    {
       "country": "Canada",
       "country_code": "CA",
       "country_numeric": "124",
       "visitors": 12,
       "flag_emoji": "🇨🇦"
-    },
-    {
-      "country": "Singapore",
-      "country_code": "SG",
-      "country_numeric": "702",
-      "visitors": 12,
-      "flag_emoji": "🇸🇬"
     },
     {
       "country": "Iraq",
@@ -434,16 +434,16 @@
       "flag_emoji": "🇪🇬"
     },
     {
+      "country": "Singapore",
+      "country_code": "SG",
+      "visitors": 10,
+      "flag_emoji": "🇸🇬"
+    },
+    {
       "country": "Saudi Arabia",
       "country_code": "SA",
       "visitors": 9,
       "flag_emoji": "🇸🇦"
-    },
-    {
-      "country": "Singapore",
-      "country_code": "SG",
-      "visitors": 9,
-      "flag_emoji": "🇸🇬"
     },
     {
       "country": "China",
@@ -528,5 +528,5 @@
       "visitors": 18
     }
   ],
-  "fetched_at": "2026-12-06T11:08:29Z"
+  "fetched_at": "2026-12-06T19:39:18Z"
 }
