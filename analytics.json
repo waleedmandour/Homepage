@@ -1,10 +1,10 @@
 {
   "property_id": "514716245",
   "totals": {
-    "all_time_visitors": 834,
-    "all_time_pageviews": 2583,
-    "last_7_days_visitors": 23,
-    "last_30_days_visitors": 169
+    "all_time_visitors": 836,
+    "all_time_pageviews": 2585,
+    "last_7_days_visitors": 21,
+    "last_30_days_visitors": 160
   },
   "top_countries_all_time": [
     {
@@ -25,7 +25,7 @@
       "country": "Oman",
       "country_code": "OM",
       "country_numeric": "512",
-      "visitors": 115,
+      "visitors": 116,
       "flag_emoji": "🇴🇲"
     },
     {
@@ -330,6 +330,13 @@
       "flag_emoji": "🇫🇮"
     },
     {
+      "country": "Italy",
+      "country_code": "IT",
+      "country_numeric": "380",
+      "visitors": 1,
+      "flag_emoji": "🇮🇹"
+    },
+    {
       "country": "Kazakhstan",
       "country_code": "KZ",
       "country_numeric": "398",
@@ -418,19 +425,19 @@
     {
       "country": "United States",
       "country_code": "US",
-      "visitors": 59,
+      "visitors": 51,
       "flag_emoji": "🇺🇸"
     },
     {
       "country": "Oman",
       "country_code": "OM",
-      "visitors": 36,
+      "visitors": 37,
       "flag_emoji": "🇴🇲"
     },
     {
       "country": "Egypt",
       "country_code": "EG",
-      "visitors": 16,
+      "visitors": 14,
       "flag_emoji": "🇪🇬"
     },
     {
@@ -468,19 +475,13 @@
       "country_code": "IN",
       "visitors": 3,
       "flag_emoji": "🇮🇳"
-    },
-    {
-      "country": "Russia",
-      "country_code": "RU",
-      "visitors": 3,
-      "flag_emoji": "🇷🇺"
     }
   ],
   "top_pages_all_time": [
     {
       "url": "waleedmandour.org/",
-      "pageviews": 690,
-      "visitors": 381
+      "pageviews": 692,
+      "visitors": 383
     },
     {
       "url": "waleedmandour.org/projects/CorpusMind/",
@@ -528,5 +529,5 @@
       "visitors": 18
     }
   ],
-  "fetched_at": "2026-12-07T01:35:46Z"
+  "fetched_at": "2026-12-07T10:43:15Z"
 }
