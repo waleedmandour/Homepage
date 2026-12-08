@@ -1,10 +1,10 @@
 {
   "property_id": "514716245",
   "totals": {
-    "all_time_visitors": 836,
-    "all_time_pageviews": 2585,
-    "last_7_days_visitors": 21,
-    "last_30_days_visitors": 160
+    "all_time_visitors": 839,
+    "all_time_pageviews": 2589,
+    "last_7_days_visitors": 24,
+    "last_30_days_visitors": 163
   },
   "top_countries_all_time": [
     {
@@ -25,7 +25,7 @@
       "country": "Oman",
       "country_code": "OM",
       "country_numeric": "512",
-      "visitors": 116,
+      "visitors": 117,
       "flag_emoji": "🇴🇲"
     },
     {
@@ -46,7 +46,7 @@
       "country": "India",
       "country_code": "IN",
       "country_numeric": "356",
-      "visitors": 18,
+      "visitors": 19,
       "flag_emoji": "🇮🇳"
     },
     {
@@ -88,7 +88,7 @@
       "country": "Jordan",
       "country_code": "JO",
       "country_numeric": "400",
-      "visitors": 9,
+      "visitors": 10,
       "flag_emoji": "🇯🇴"
     },
     {
@@ -431,7 +431,7 @@
     {
       "country": "Oman",
       "country_code": "OM",
-      "visitors": 37,
+      "visitors": 38,
       "flag_emoji": "🇴🇲"
     },
     {
@@ -459,6 +459,12 @@
       "flag_emoji": "🇨🇳"
     },
     {
+      "country": "India",
+      "country_code": "IN",
+      "visitors": 4,
+      "flag_emoji": "🇮🇳"
+    },
+    {
       "country": "Japan",
       "country_code": "JP",
       "visitors": 4,
@@ -471,10 +477,10 @@
       "flag_emoji": "🇨🇦"
     },
     {
-      "country": "India",
-      "country_code": "IN",
+      "country": "Jordan",
+      "country_code": "JO",
       "visitors": 3,
-      "flag_emoji": "🇮🇳"
+      "flag_emoji": "🇯🇴"
     }
   ],
   "top_pages_all_time": [
@@ -510,13 +516,13 @@
     },
     {
       "url": "waleedmandour.org/projects/scholarscribe/",
-      "pageviews": 84,
-      "visitors": 38
+      "pageviews": 86,
+      "visitors": 39
     },
     {
       "url": "waleedmandour.org/projects/AMTA/aiedu-dictionary.html",
-      "pageviews": 82,
-      "visitors": 57
+      "pageviews": 83,
+      "visitors": 58
     },
     {
       "url": "waleedmandour.org/projects/AMTA/",
@@ -529,5 +535,5 @@
       "visitors": 18
     }
   ],
-  "fetched_at": "2026-12-07T10:43:15Z"
+  "fetched_at": "2026-12-08T00:10:21Z"
 }
