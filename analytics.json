@@ -1,10 +1,10 @@
 {
   "property_id": "514716245",
   "totals": {
-    "all_time_visitors": 844,
-    "all_time_pageviews": 2596,
-    "last_7_days_visitors": 21,
-    "last_30_days_visitors": 168
+    "all_time_visitors": 851,
+    "all_time_pageviews": 2603,
+    "last_7_days_visitors": 26,
+    "last_30_days_visitors": 171
   },
   "top_countries_all_time": [
     {
@@ -25,14 +25,14 @@
       "country": "Oman",
       "country_code": "OM",
       "country_numeric": "512",
-      "visitors": 117,
+      "visitors": 118,
       "flag_emoji": "🇴🇲"
     },
     {
       "country": "China",
       "country_code": "CN",
       "country_numeric": "156",
-      "visitors": 90,
+      "visitors": 96,
       "flag_emoji": "🇨🇳"
     },
     {
@@ -437,8 +437,14 @@
     {
       "country": "Egypt",
       "country_code": "EG",
-      "visitors": 17,
+      "visitors": 15,
       "flag_emoji": "🇪🇬"
+    },
+    {
+      "country": "China",
+      "country_code": "CN",
+      "visitors": 11,
+      "flag_emoji": "🇨🇳"
     },
     {
       "country": "Singapore",
@@ -451,12 +457,6 @@
       "country_code": "SA",
       "visitors": 9,
       "flag_emoji": "🇸🇦"
-    },
-    {
-      "country": "China",
-      "country_code": "CN",
-      "visitors": 5,
-      "flag_emoji": "🇨🇳"
     },
     {
       "country": "India",
@@ -486,8 +486,8 @@
   "top_pages_all_time": [
     {
       "url": "waleedmandour.org/",
-      "pageviews": 693,
-      "visitors": 384
+      "pageviews": 695,
+      "visitors": 386
     },
     {
       "url": "waleedmandour.org/projects/CorpusMind/",
@@ -500,14 +500,14 @@
       "visitors": 79
     },
     {
+      "url": "waleedmandour.org/projects/",
+      "pageviews": 150,
+      "visitors": 51
+    },
+    {
       "url": "waleedmandour.org/projects/rdat/",
       "pageviews": 150,
       "visitors": 53
-    },
-    {
-      "url": "waleedmandour.org/projects/",
-      "pageviews": 148,
-      "visitors": 49
     },
     {
       "url": "waleedmandour.org/projects/AMTA/index.html",
@@ -535,5 +535,5 @@
       "visitors": 18
     }
   ],
-  "fetched_at": "2026-12-09T07:19:11Z"
+  "fetched_at": "2026-12-09T22:54:50Z"
 }
