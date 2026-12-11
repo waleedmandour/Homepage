@@ -1,9 +1,9 @@
 {
   "property_id": "514716245",
   "totals": {
-    "all_time_visitors": 853,
-    "all_time_pageviews": 2612,
-    "last_7_days_visitors": 27,
+    "all_time_visitors": 856,
+    "all_time_pageviews": 2616,
+    "last_7_days_visitors": 30,
     "last_30_days_visitors": 173
   },
   "top_countries_all_time": [
@@ -32,7 +32,7 @@
       "country": "China",
       "country_code": "CN",
       "country_numeric": "156",
-      "visitors": 96,
+      "visitors": 97,
       "flag_emoji": "🇨🇳"
     },
     {
@@ -99,18 +99,18 @@
       "flag_emoji": "🇭🇰"
     },
     {
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "country_numeric": "826",
+      "visitors": 8,
+      "flag_emoji": "🇬🇧"
+    },
+    {
       "country": "Ireland",
       "country_code": "IE",
       "country_numeric": "372",
       "visitors": 7,
       "flag_emoji": "🇮🇪"
-    },
-    {
-      "country": "United Kingdom",
-      "country_code": "GB",
-      "country_numeric": "826",
-      "visitors": 7,
-      "flag_emoji": "🇬🇧"
     },
     {
       "country": "Tunisia",
@@ -155,6 +155,13 @@
       "flag_emoji": "🇸🇪"
     },
     {
+      "country": "United Arab Emirates",
+      "country_code": "AE",
+      "country_numeric": "784",
+      "visitors": 5,
+      "flag_emoji": "🇦🇪"
+    },
+    {
       "country": "Algeria",
       "country_code": "DZ",
       "country_numeric": "012",
@@ -174,13 +181,6 @@
       "country_numeric": "458",
       "visitors": 4,
       "flag_emoji": "🇲🇾"
-    },
-    {
-      "country": "United Arab Emirates",
-      "country_code": "AE",
-      "country_numeric": "784",
-      "visitors": 4,
-      "flag_emoji": "🇦🇪"
     },
     {
       "country": "Brazil",
@@ -432,7 +432,7 @@
     {
       "country": "United States",
       "country_code": "US",
-      "visitors": 51,
+      "visitors": 50,
       "flag_emoji": "🇺🇸"
     },
     {
@@ -450,13 +450,13 @@
     {
       "country": "China",
       "country_code": "CN",
-      "visitors": 11,
+      "visitors": 12,
       "flag_emoji": "🇨🇳"
     },
     {
       "country": "Singapore",
       "country_code": "SG",
-      "visitors": 11,
+      "visitors": 10,
       "flag_emoji": "🇸🇬"
     },
     {
@@ -464,12 +464,6 @@
       "country_code": "SA",
       "visitors": 9,
       "flag_emoji": "🇸🇦"
-    },
-    {
-      "country": "India",
-      "country_code": "IN",
-      "visitors": 4,
-      "flag_emoji": "🇮🇳"
     },
     {
       "country": "Japan",
@@ -484,6 +478,12 @@
       "flag_emoji": "🇨🇦"
     },
     {
+      "country": "India",
+      "country_code": "IN",
+      "visitors": 3,
+      "flag_emoji": "🇮🇳"
+    },
+    {
       "country": "Jordan",
       "country_code": "JO",
       "visitors": 3,
@@ -493,8 +493,8 @@
   "top_pages_all_time": [
     {
       "url": "waleedmandour.org/",
-      "pageviews": 695,
-      "visitors": 386
+      "pageviews": 696,
+      "visitors": 387
     },
     {
       "url": "waleedmandour.org/projects/CorpusMind/",
@@ -528,8 +528,8 @@
     },
     {
       "url": "waleedmandour.org/projects/AMTA/aiedu-dictionary.html",
-      "pageviews": 85,
-      "visitors": 59
+      "pageviews": 88,
+      "visitors": 61
     },
     {
       "url": "waleedmandour.org/projects/AMTA/",
@@ -542,5 +542,5 @@
       "visitors": 18
     }
   ],
-  "fetched_at": "2026-12-11T04:04:30Z"
+  "fetched_at": "2026-12-11T21:33:38Z"
 }
