@@ -1,10 +1,10 @@
 {
   "property_id": "514716245",
   "totals": {
-    "all_time_visitors": 856,
-    "all_time_pageviews": 2616,
-    "last_7_days_visitors": 30,
-    "last_30_days_visitors": 173
+    "all_time_visitors": 857,
+    "all_time_pageviews": 2617,
+    "last_7_days_visitors": 28,
+    "last_30_days_visitors": 169
   },
   "top_countries_all_time": [
     {
@@ -39,7 +39,7 @@
       "country": "Saudi Arabia",
       "country_code": "SA",
       "country_numeric": "682",
-      "visitors": 40,
+      "visitors": 41,
       "flag_emoji": "🇸🇦"
     },
     {
@@ -450,20 +450,20 @@
     {
       "country": "China",
       "country_code": "CN",
-      "visitors": 12,
+      "visitors": 11,
       "flag_emoji": "🇨🇳"
-    },
-    {
-      "country": "Singapore",
-      "country_code": "SG",
-      "visitors": 10,
-      "flag_emoji": "🇸🇬"
     },
     {
       "country": "Saudi Arabia",
       "country_code": "SA",
-      "visitors": 9,
+      "visitors": 10,
       "flag_emoji": "🇸🇦"
+    },
+    {
+      "country": "Singapore",
+      "country_code": "SG",
+      "visitors": 5,
+      "flag_emoji": "🇸🇬"
     },
     {
       "country": "Japan",
@@ -538,9 +538,9 @@
     },
     {
       "url": "waleedmandour.org/projects/scholarscribe/index.html",
-      "pageviews": 49,
-      "visitors": 18
+      "pageviews": 50,
+      "visitors": 19
     }
   ],
-  "fetched_at": "2026-12-11T21:33:38Z"
+  "fetched_at": "2026-12-12T11:35:56Z"
 }
