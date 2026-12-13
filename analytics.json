@@ -1,8 +1,8 @@
 {
   "property_id": "514716245",
   "totals": {
-    "all_time_visitors": 857,
-    "all_time_pageviews": 2617,
+    "all_time_visitors": 860,
+    "all_time_pageviews": 2621,
     "last_7_days_visitors": 28,
     "last_30_days_visitors": 169
   },
@@ -18,7 +18,7 @@
       "country": "United States",
       "country_code": "US",
       "country_numeric": "840",
-      "visitors": 183,
+      "visitors": 185,
       "flag_emoji": "🇺🇸"
     },
     {
@@ -183,6 +183,13 @@
       "flag_emoji": "🇲🇾"
     },
     {
+      "country": "Australia",
+      "country_code": "AU",
+      "country_numeric": "036",
+      "visitors": 3,
+      "flag_emoji": "🇦🇺"
+    },
+    {
       "country": "Brazil",
       "country_code": "BR",
       "country_numeric": "076",
@@ -230,13 +237,6 @@
       "country_numeric": "792",
       "visitors": 3,
       "flag_emoji": "🇹🇷"
-    },
-    {
-      "country": "Australia",
-      "country_code": "AU",
-      "country_numeric": "036",
-      "visitors": 2,
-      "flag_emoji": "🇦🇺"
     },
     {
       "country": "Belgium",
@@ -432,13 +432,13 @@
     {
       "country": "United States",
       "country_code": "US",
-      "visitors": 50,
+      "visitors": 52,
       "flag_emoji": "🇺🇸"
     },
     {
       "country": "Oman",
       "country_code": "OM",
-      "visitors": 38,
+      "visitors": 37,
       "flag_emoji": "🇴🇲"
     },
     {
@@ -456,7 +456,7 @@
     {
       "country": "Saudi Arabia",
       "country_code": "SA",
-      "visitors": 10,
+      "visitors": 9,
       "flag_emoji": "🇸🇦"
     },
     {
@@ -498,8 +498,8 @@
     },
     {
       "url": "waleedmandour.org/projects/CorpusMind/",
-      "pageviews": 630,
-      "visitors": 214
+      "pageviews": 631,
+      "visitors": 215
     },
     {
       "url": "waleedmandour.org/projects/CorpusMindLens/",
@@ -523,8 +523,8 @@
     },
     {
       "url": "waleedmandour.org/projects/scholarscribe/",
-      "pageviews": 90,
-      "visitors": 40
+      "pageviews": 92,
+      "visitors": 41
     },
     {
       "url": "waleedmandour.org/projects/AMTA/aiedu-dictionary.html",
@@ -542,5 +542,5 @@
       "visitors": 19
     }
   ],
-  "fetched_at": "2026-12-13T03:30:26Z"
+  "fetched_at": "2026-12-13T18:37:58Z"
 }
