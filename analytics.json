@@ -1,10 +1,10 @@
 {
   "property_id": "514716245",
   "totals": {
-    "all_time_visitors": 861,
-    "all_time_pageviews": 2622,
-    "last_7_days_visitors": 27,
-    "last_30_days_visitors": 169
+    "all_time_visitors": 863,
+    "all_time_pageviews": 2625,
+    "last_7_days_visitors": 29,
+    "last_30_days_visitors": 171
   },
   "top_countries_all_time": [
     {
@@ -32,7 +32,7 @@
       "country": "China",
       "country_code": "CN",
       "country_numeric": "156",
-      "visitors": 97,
+      "visitors": 98,
       "flag_emoji": "🇨🇳"
     },
     {
@@ -53,7 +53,7 @@
       "country": "Singapore",
       "country_code": "SG",
       "country_numeric": "702",
-      "visitors": 15,
+      "visitors": 16,
       "flag_emoji": "🇸🇬"
     },
     {
@@ -450,7 +450,7 @@
     {
       "country": "China",
       "country_code": "CN",
-      "visitors": 11,
+      "visitors": 12,
       "flag_emoji": "🇨🇳"
     },
     {
@@ -462,7 +462,7 @@
     {
       "country": "Singapore",
       "country_code": "SG",
-      "visitors": 6,
+      "visitors": 7,
       "flag_emoji": "🇸🇬"
     },
     {
@@ -493,8 +493,8 @@
   "top_pages_all_time": [
     {
       "url": "waleedmandour.org/",
-      "pageviews": 696,
-      "visitors": 387
+      "pageviews": 697,
+      "visitors": 388
     },
     {
       "url": "waleedmandour.org/projects/CorpusMind/",
@@ -542,5 +542,5 @@
       "visitors": 19
     }
   ],
-  "fetched_at": "2026-12-14T08:22:34Z"
+  "fetched_at": "2026-12-15T05:52:01Z"
 }
