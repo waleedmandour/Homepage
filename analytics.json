@@ -3,8 +3,8 @@
   "totals": {
     "all_time_visitors": 867,
     "all_time_pageviews": 2636,
-    "last_7_days_visitors": 27,
-    "last_30_days_visitors": 171
+    "last_7_days_visitors": 20,
+    "last_30_days_visitors": 170
   },
   "top_countries_all_time": [
     {
@@ -462,7 +462,7 @@
     {
       "country": "Singapore",
       "country_code": "SG",
-      "visitors": 7,
+      "visitors": 6,
       "flag_emoji": "🇸🇬"
     },
     {
@@ -536,5 +536,5 @@
       "visitors": 19
     }
   ],
-  "fetched_at": "2026-12-16T01:43:29Z"
+  "fetched_at": "2026-12-16T12:58:28Z"
 }
