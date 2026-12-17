@@ -2,8 +2,8 @@
   "property_id": "514716245",
   "totals": {
     "all_time_visitors": 870,
-    "all_time_pageviews": 2644,
-    "last_7_days_visitors": 22,
+    "all_time_pageviews": 2651,
+    "last_7_days_visitors": 23,
     "last_30_days_visitors": 157
   },
   "top_countries_all_time": [
@@ -492,7 +492,7 @@
     },
     {
       "url": "waleedmandour.org/projects/CorpusMind/",
-      "pageviews": 632,
+      "pageviews": 633,
       "visitors": 215
     },
     {
@@ -502,7 +502,7 @@
     },
     {
       "url": "waleedmandour.org/projects/",
-      "pageviews": 152,
+      "pageviews": 154,
       "visitors": 51
     },
     {
@@ -512,17 +512,17 @@
     },
     {
       "url": "waleedmandour.org/projects/AMTA/index.html",
-      "pageviews": 124,
+      "pageviews": 125,
       "visitors": 31
     },
     {
       "url": "waleedmandour.org/projects/scholarscribe/",
-      "pageviews": 99,
+      "pageviews": 101,
       "visitors": 45
     },
     {
       "url": "waleedmandour.org/projects/AMTA/aiedu-dictionary.html",
-      "pageviews": 88,
+      "pageviews": 89,
       "visitors": 61
     },
     {
@@ -536,5 +536,5 @@
       "visitors": 19
     }
   ],
-  "fetched_at": "2026-12-17T08:01:38Z"
+  "fetched_at": "2026-12-17T15:29:03Z"
 }
