@@ -2,7 +2,7 @@
   "property_id": "514716245",
   "totals": {
     "all_time_visitors": 870,
-    "all_time_pageviews": 2651,
+    "all_time_pageviews": 2660,
     "last_7_days_visitors": 23,
     "last_30_days_visitors": 157
   },
@@ -487,7 +487,7 @@
   "top_pages_all_time": [
     {
       "url": "waleedmandour.org/",
-      "pageviews": 706,
+      "pageviews": 707,
       "visitors": 391
     },
     {
@@ -502,7 +502,7 @@
     },
     {
       "url": "waleedmandour.org/projects/",
-      "pageviews": 154,
+      "pageviews": 158,
       "visitors": 51
     },
     {
@@ -512,7 +512,7 @@
     },
     {
       "url": "waleedmandour.org/projects/AMTA/index.html",
-      "pageviews": 125,
+      "pageviews": 127,
       "visitors": 31
     },
     {
@@ -522,8 +522,8 @@
     },
     {
       "url": "waleedmandour.org/projects/AMTA/aiedu-dictionary.html",
-      "pageviews": 89,
-      "visitors": 61
+      "pageviews": 91,
+      "visitors": 62
     },
     {
       "url": "waleedmandour.org/projects/AMTA/",
@@ -536,5 +536,5 @@
       "visitors": 19
     }
   ],
-  "fetched_at": "2026-12-17T20:07:42Z"
+  "fetched_at": "2026-12-18T00:00:03Z"
 }
