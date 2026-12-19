@@ -2,7 +2,7 @@
   "property_id": "514716245",
   "totals": {
     "all_time_visitors": 872,
-    "all_time_pageviews": 2664,
+    "all_time_pageviews": 2667,
     "last_7_days_visitors": 20,
     "last_30_days_visitors": 140
   },
@@ -487,7 +487,7 @@
   "top_pages_all_time": [
     {
       "url": "waleedmandour.org/",
-      "pageviews": 710,
+      "pageviews": 711,
       "visitors": 393
     },
     {
@@ -502,7 +502,7 @@
     },
     {
       "url": "waleedmandour.org/projects/",
-      "pageviews": 159,
+      "pageviews": 160,
       "visitors": 52
     },
     {
@@ -536,5 +536,5 @@
       "visitors": 19
     }
   ],
-  "fetched_at": "2026-12-19T19:25:33Z"
+  "fetched_at": "2026-12-19T22:39:09Z"
 }
