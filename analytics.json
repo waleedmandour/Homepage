@@ -1,10 +1,10 @@
 {
   "property_id": "514716245",
   "totals": {
-    "all_time_visitors": 871,
-    "all_time_pageviews": 2662,
-    "last_7_days_visitors": 19,
-    "last_30_days_visitors": 139
+    "all_time_visitors": 872,
+    "all_time_pageviews": 2664,
+    "last_7_days_visitors": 20,
+    "last_30_days_visitors": 140
   },
   "top_countries_all_time": [
     {
@@ -25,7 +25,7 @@
       "country": "Oman",
       "country_code": "OM",
       "country_numeric": "512",
-      "visitors": 119,
+      "visitors": 120,
       "flag_emoji": "🇴🇲"
     },
     {
@@ -438,7 +438,7 @@
     {
       "country": "Oman",
       "country_code": "OM",
-      "visitors": 24,
+      "visitors": 25,
       "flag_emoji": "🇴🇲"
     },
     {
@@ -487,8 +487,8 @@
   "top_pages_all_time": [
     {
       "url": "waleedmandour.org/",
-      "pageviews": 709,
-      "visitors": 392
+      "pageviews": 710,
+      "visitors": 393
     },
     {
       "url": "waleedmandour.org/projects/CorpusMind/",
@@ -502,8 +502,8 @@
     },
     {
       "url": "waleedmandour.org/projects/",
-      "pageviews": 158,
-      "visitors": 51
+      "pageviews": 159,
+      "visitors": 52
     },
     {
       "url": "waleedmandour.org/projects/rdat/",
@@ -536,5 +536,5 @@
       "visitors": 19
     }
   ],
-  "fetched_at": "2026-12-19T15:38:43Z"
+  "fetched_at": "2026-12-19T19:25:33Z"
 }
