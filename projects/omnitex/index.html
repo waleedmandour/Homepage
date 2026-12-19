@@ -1121,8 +1121,9 @@
                     <span class="hero-badge"><i class="fas fa-balance-scale"></i> Deterministic Exports</span>
                     <span class="hero-badge"><i class="fas fa-book"></i> 6 Citation Families</span>
                     <span class="hero-badge"><i class="fas fa-square-root-alt"></i> OMML &rarr; LaTeX Math</span>
-                    <span class="hero-badge"><i class="fas fa-university"></i> 5 Journal Targets</span>
+                    <span class="hero-badge"><i class="fas fa-university"></i> 7 Journal Targets</span>
                     <span class="hero-badge"><i class="fab fa-github"></i> Open Source (MIT)</span>
+                    <span class="hero-badge"><i class="fas fa-desktop"></i> Desktop app (pre-release)</span>
                 </div>
 
                 <div>
@@ -1351,19 +1352,36 @@
                         <td class="lang-en">Bring-your-own only (licensing, E6)</td>
                         <td class="lang-ar">يُرفق فقط (أسباب الترخيص)</td>
                     </tr>
+                    <tr>
+                        <td>softwarex</td>
+                        <td class="lang-en">SoftwareX (Elsevier)</td>
+                        <td class="lang-ar">سوفتوير إكس (إلسفير)</td>
+                        <td>pdflatex</td>
+                        <td class="lang-en">Bundled (elsarticle, authoryear + \journal{SoftwareX})</td>
+                        <td class="lang-ar">مرفق (elsarticle، سنة المؤلف)</td>
+                    </tr>
+                    <tr>
+                        <td>lre</td>
+                        <td class="lang-en">Language Resources and Evaluation (Springer)</td>
+                        <td class="lang-ar">لغة الموارد والتقييم (سبرينغر)</td>
+                        <td>pdflatex</td>
+                        <td class="lang-en">Bring-your-own (sn-jnl + APA 7 sn-apa references)</td>
+                        <td class="lang-ar">يُرفق من حزمة المؤلف (sn-jnl + مراجع APA 7)</td>
+                    </tr>
                 </tbody>
             </table>
             <p class="lang-en" style="margin-top: 16px; color: var(--gray);">
                 Publisher-specific front matter is emitted per documentation: ACM <code>\author{}/\affiliation{}/\email{}</code>,
                 Elsevier <code>\begin{frontmatter}</code> with <code>\author[n]</code>/<code>\affiliation[n]{organization=…}</code>/<code>\ead</code>,
-                Springer <code>\author*[n]</code>/<code>\affil*[n]</code>, and a compilable generic preview is produced for
+                Springer <code>\author*[n]</code>/<code>\affil*[n]</code>, SoftwareX's \journal{SoftwareX} and its author-action metadata notes are emitted,
+                and a standalone compilable preview-main.tex is produced for
                 bring-your-own targets until the class file is supplied.
             </p>
             <p class="lang-ar" style="margin-top: 16px; color: var(--gray);">
                 تُصاغ المقدمة الخاصة بكل ناشر وفق توثيقه: ACM عبر <code>\author{}/\affiliation{}/\email{}</code>، وإلسفير عبر
                 <code>\begin{frontmatter}</code> مع <code>\author[n]</code> و<code>\affiliation[n]{organization=…}</code> و<code>\ead</code>،
-                وسبرينغر عبر <code>\author*[n]</code> و<code>\affil*[n]</code>، مع إنتاج معاينة عامة قابلة للترجمة لقوالب "يُرفق من حزمة
-                المؤلف" حتى يُوفَّر ملف الصنف.
+                وسبرينغر عبر <code>\author*[n]</code> و<code>\affil*[n]</code>، وتُصدر سطر \journal{SoftwareX} مع ملاحظات الإجراءات المطلوبة من المؤلف لسوفتوير إكس،
+                مع معاينة مستقلة قابلة للترجمة (preview-main.tex) لقوالب "يُرفق من حزمة المؤلف" حتى يُوفَّر ملف الصنف.
             </p>
         </section>
 
@@ -1504,6 +1522,8 @@
 
             <p class="cta-subtitle lang-en">
                 Clone the repository, convert your manuscript offline, and upload the reproducible ZIP to Overleaf.
+                A desktop shell (Windows .exe/.msi, macOS .dmg, Linux .deb/.AppImage) is building for the
+                v0.1.0 pre-release &mdash; see the Releases page.
             </p>
             <p class="cta-subtitle lang-ar">
                 استنسخ المستودع، وحوّل مخطوطتك دون اتصال، وارفع ملف ZIP القابل لإعادة الإنتاج إلى Overleaf.
