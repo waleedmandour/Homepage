@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OmniTeX: convert Word (.docx) manuscripts to submission-ready LaTeX for journal templates — offline, deterministically, with a full conversion ledger. Zero network by default.">
+    <title>OmniTeX — Word to Submission-Ready LaTeX | Dr. Waleed Mandour</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== CSS VARIABLES & RESET ===== */
+        :root {
+            --primary: #2c5aa0;
+            --secondary: #c9a227;
+            --accent: #3d7ab8;
+            --accent-light: #c9a227;
+            --light: #f0f4f7;
+            --dark: #333;
+            --white: #ffffff;
+            --gray: #777;
+            --shadow: 0 4px 15px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+            --track2-color: #2c5aa0;
+            --track1-color: #1a5f2a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f9f9f9;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body.arabic {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+            direction: rtl;
+        }
+
+        body.arabic .container,
+        body.arabic main,
+        body.arabic section,
+        body.arabic div,
+        body.arabic .hero-content,
+        body.arabic .features-grid,
+        body.arabic .workflow-steps,
+        body.arabic .courses-grid {
+            direction: rtl;
+            text-align: right;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== LANGUAGE TOGGLE ===== */
+        .language-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(44, 90, 160, 0.9);
+            border-radius: 30px;
+            padding: 8px 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .language-toggle button {
+            background: transparent;
+            border: none;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 20px;
+            transition: var(--transition);
+        }
+        
+        .language-toggle button.active {
+            background: var(--secondary);
+        }
+        
+        /* ===== HEADER STYLES ===== */
+        header {
+            background: 
+                linear-gradient(135deg, rgba(44, 90, 160, 0.92) 0%, rgba(61, 122, 184, 0.88) 50%, rgba(201, 162, 39, 0.7) 100%),
+                url('https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 60px 0 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+        
+        .header-text {
+            text-align: left;
+            max-width: 600px;
+        }
+        
+        body.arabic .header-text {
+            text-align: right;
+        }
+        
+        h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .tagline {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .institution-name {
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+        
+        .header-photo-container {
+            position: relative;
+        }
+        
+        .header-photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 20px;
+            object-fit: cover;
+            border: 4px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 25px rgba(201, 162, 39, 0.6);
+            transition: var(--transition);
+            background: white;
+            padding: 10px;
+        }
+        
+        .header-photo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 35px rgba(201, 162, 39, 0.8);
+        }
+        
+        nav {
+            position: relative;
+            z-index: 2;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: rgba(44, 90, 160, 0.7);
+            padding: 15px 30px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: var(--transition);
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--secondary);
+            transition: var(--transition);
+        }
+        
+        body.arabic nav a:after {
+            left: auto;
+            right: 0;
+        }
+        
+        nav a:hover:after {
+            width: 100%;
+        }
+        
+        nav a.active {
+            color: var(--secondary);
+        }
+        
+        nav a.active:after {
+            width: 100%;
+        }
+
+        /* ===== APP LOGO SECTION ===== */
+        .app-logo-container {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            margin: 0 auto 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .app-logo-frame {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            border-radius: 30px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.2),
+                0 0 0 1px rgba(255, 255, 255, 0.1) inset,
+                0 0 30px rgba(201, 162, 39, 0.3);
+            padding: 15px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .app-logo-frame:hover {
+            transform: scale(1.05) rotate(3deg);
+            border-color: rgba(255, 255, 255, 0.6);
+            box-shadow: 
+                0 20px 45px rgba(0, 0, 0, 0.3),
+                0 0 0 1px rgba(255, 255, 255, 0.2) inset,
+                0 0 40px rgba(201, 162, 39, 0.4);
+        }
+
+        .app-logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 20px;
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
+            transition: filter 0.3s ease;
+        }
+
+        .app-logo-frame:hover .app-logo-img {
+            filter: drop-shadow(0 8px 25px rgba(0, 0, 0, 0.4));
+        }
+
+        .app-logo-container::before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 40px;
+            background: linear-gradient(135deg, rgba(201, 162, 39, 0.2) 0%, rgba(44, 90, 160, 0.2) 100%);
+            animation: rotate 20s linear infinite;
+            z-index: -1;
+        }
+
+        .app-logo-container::after {
+            content: '';
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border-radius: 50px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            animation: rotate 25s linear infinite reverse;
+            z-index: -2;
+        }
+
+        .app-logo-frame::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border-radius: 32px;
+            background: linear-gradient(45deg, 
+                transparent 40%, 
+                rgba(255, 255, 255, 0.3) 50%, 
+                transparent 60%);
+            background-size: 300% 300%;
+            animation: shine 8s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(0.5deg); }
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes shine {
+            0% { background-position: -100% -100%; }
+            100% { background-position: 200% 200%; }
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            position: relative;
+            padding: 40px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: var(--dark);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+            color: var(--primary);
+        }
+
+        .hero-subtitle {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 24px;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 32px;
+            line-height: 1.7;
+        }
+
+        /* ===== MAIN CONTENT STYLES ===== */
+        main {
+            display: block !important;
+            width: 100% !important;
+            margin: 40px auto;
+            padding: 0 25px;
+        }
+
+        /* ===== DATA NOTICE ===== */
+        .data-notice {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-left: 4px solid var(--primary);
+            padding: 24px;
+            margin: 40px auto;
+            border-radius: 12px;
+            max-width: 800px;
+            box-shadow: var(--shadow);
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        body.arabic .data-notice {
+            border-left: none;
+            border-right: 4px solid var(--primary);
+        }
+
+        .data-notice h4 {
+            color: #1565c0;
+            margin-bottom: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .data-notice h4 i {
+            font-size: 20px;
+        }
+
+        .data-notice p {
+            color: #1976d2;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .data-notice a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .data-notice a:hover {
+            border-bottom-color: var(--primary);
+        }
+
+        /* ===== SECTION TITLE ===== */
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 48px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        body.arabic .section-title::after {
+            left: auto;
+            right: 50%;
+            transform: translateX(50%);
+        }
+
+        /* ===== FEATURES GRID ===== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+            margin: 64px 0;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-color: var(--secondary);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 24px;
+            display: inline-block;
+            padding: 16px;
+            background: rgba(44, 90, 160, 0.1);
+            border-radius: 12px;
+        }
+
+        .feature-card h3 {
+            color: var(--primary);
+            margin-bottom: 16px;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            color: var(--dark);
+            line-height: 1.7;
+        }
+
+        /* ===== TECHNOLOGY BADGES ===== */
+        .tech-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .tech-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--light);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .tech-badge i {
+            font-size: 14px;
+        }
+
+        /* ===== SYSTEM REQUIREMENTS TABLE ===== */
+        .sys-req-container {
+            margin: 64px 0;
+            overflow-x: auto;
+        }
+
+        .sys-req-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            min-width: 700px;
+        }
+
+        .sys-req-table thead th {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 16px 20px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        body.arabic .sys-req-table thead th {
+            text-align: right;
+        }
+
+        .sys-req-table thead th:first-child {
+            text-align: center;
+        }
+
+        .sys-req-table tbody td {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--light);
+            font-size: 14px;
+            color: var(--dark);
+            vertical-align: top;
+        }
+
+        .sys-req-table tbody td:first-child {
+            font-weight: 700;
+            color: var(--primary);
+            text-align: center;
+        }
+
+        .sys-req-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .sys-req-table tbody tr:hover {
+            background: rgba(44, 90, 160, 0.04);
+        }
+
+        .tier-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .tier-entry { background: #78909c; }
+        .tier-standard { background: #43a047; }
+        .tier-performance { background: #fb8c00; }
+        .tier-professional { background: #e53935; }
+
+        .sys-req-models {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 6px;
+        }
+
+        .model-tag {
+            display: inline-block;
+            background: var(--light);
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--primary);
+            font-family: 'Courier New', monospace;
+        }
+
+        /* ===== WORKFLOW SECTION ===== */
+        .workflow-container {
+            position: relative;
+            margin: 64px 0;
+        }
+
+        .workflow-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        .workflow-step {
+            background: var(--white);
+            padding: 32px 24px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .workflow-step::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .workflow-step:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .workflow-step:hover::before {
+            opacity: 1;
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            font-weight: 700;
+            margin-bottom: 16px;
+            font-size: 18px;
+        }
+
+        .workflow-step h4 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .workflow-step p {
+            color: var(--gray);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* ===== COURSES GRID ===== */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin: 48px 0;
+        }
+
+        .course-card {
+            background: var(--white);
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-left: 4px solid var(--primary);
+            position: relative;
+        }
+
+        body.arabic .course-card {
+            border-left: none;
+            border-right: 4px solid var(--primary);
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .course-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .course-card.post-foundation .course-badge {
+            background: var(--secondary);
+        }
+
+        .course-card h4 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .course-card p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .criteria-list {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--light);
+        }
+
+        .criteria-list span {
+            display: inline-block;
+            background: var(--light);
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            margin: 3px;
+            color: var(--dark);
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            text-align: center;
+            padding: 64px 0;
+            background: linear-gradient(135deg, var(--light) 0%, rgba(44, 90, 160, 0.1) 100%);
+            border-radius: 12px;
+            margin: 64px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .cta-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .cta-subtitle {
+            color: var(--gray);
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 32px;
+            line-height: 1.7;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(44, 90, 160, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(44, 90, 160, 0.4);
+        }
+
+        .cta-button.secondary {
+            background: linear-gradient(135deg, var(--secondary) 0%, #d9b237 100%);
+            box-shadow: 0 4px 15px rgba(201, 162, 39, 0.3);
+            margin-left: 12px;
+        }
+
+        .cta-button.secondary:hover {
+            box-shadow: 0 8px 25px rgba(201, 162, 39, 0.4);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--gray);
+            font-size: 14px;
+            border-top: 1px solid var(--light);
+            margin-top: 64px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .footer-email {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .footer-email:hover {
+            color: var(--secondary);
+        }
+        
+        .footer a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .footer a:hover {
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .footer-links a {
+            padding: 0 10px;
+            position: relative;
+        }
+
+        .footer-links a:not(:last-child)::after {
+            content: '|';
+            position: absolute;
+            right: -5px;
+            color: var(--gray);
+        }
+
+        body.arabic .footer-links a:not(:last-child)::after {
+            right: auto;
+            left: -5px;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feature-card:nth-child(1) { animation-delay: 0.1s; }
+        .feature-card:nth-child(2) { animation-delay: 0.2s; }
+        .feature-card:nth-child(3) { animation-delay: 0.3s; }
+
+        /* ===== LANGUAGE LOGIC ===== */
+        .lang-en { display: block; }
+        .lang-ar { display: none; }
+        
+        .data-notice h4.lang-en { display: flex; }
+        .data-notice h4.lang-ar { display: none; }
+        
+        .footer-content > div > .lang-en { display: inline; }
+        .footer-content > div > .lang-ar { display: none; }
+        
+        body.arabic .lang-en { display: none; }
+        body.arabic .lang-ar { display: block; }
+        
+        body.arabic .data-notice h4.lang-en { display: none; }
+        body.arabic .data-notice h4.lang-ar { display: flex; }
+        
+        body.arabic .footer-content > div > .lang-en { display: none; }
+        body.arabic .footer-content > div > .lang-ar { display: inline; }
+
+        body.arabic .hero h1.lang-ar,
+        body.arabic .hero .hero-subtitle.lang-ar {
+            text-align: center;
+        }
+
+        body.arabic .footer,
+        body.arabic .footer-content,
+        body.arabic .footer-content > div {
+            text-align: center;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1024px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header-text {
+                text-align: center;
+            }
+            
+            body.arabic .header-text {
+                text-align: center;
+            }
+
+            .cta-button.secondary {
+                margin-left: 0;
+                margin-top: 12px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 20px;
+            }
+            
+            h1 {
+                font-size: 2.2em;
+            }
+            
+            .tagline {
+                font-size: 1.1em;
+            }
+            
+            .header-photo {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .hero h1 { font-size: 36px; }
+            .hero-subtitle { font-size: 20px; }
+            .section-title { font-size: 28px; }
+            
+            .features-grid,
+            .workflow-steps,
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .language-toggle {
+                top: 16px;
+                right: 16px;
+            }
+            
+            .app-logo-container {
+                width: 140px;
+                height: 140px;
+                margin-bottom: 30px;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .footer-links a:not(:last-child)::after {
+                display: none;
+            }
+
+            .sys-req-container {
+                margin: 40px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav ul {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .header-photo {
+                width: 130px;
+                height: 130px;
+            }
+            
+            .hero h1 { font-size: 28px; }
+            .hero-description { font-size: 16px; }
+            
+            .feature-card {
+                padding: 24px;
+            }
+            
+            .container {
+                padding: 0 16px;
+            }
+            
+            .app-logo-container {
+                width: 120px;
+                height: 120px;
+                margin-bottom: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Language Toggle -->
+    <div class="language-toggle">
+        <button id="lang-en" class="active">English</button>
+        <button id="lang-ar">العربية</button>
+    </div>
+
+    <!-- Header Section -->
+    <header>
+        <div class="container header-content">
+            <div class="header-text">
+                <h1 class="lang-en">OmniTeX</h1>
+                <h1 class="lang-ar">أومني تِك</h1>
+
+                <p class="tagline lang-en">Word manuscripts in. Submission-ready LaTeX out.</p>
+                <p class="tagline lang-ar">مخطوطات Word تدخل، وLaTeX جاهز للنشر يخرج.</p>
+
+                <p class="institution-name lang-en">
+                    <i class="fas fa-code-branch"></i> Free &amp; Open Source (MIT)<br>
+                    Independent research-software project
+                </p>
+                <p class="institution-name lang-ar">
+                    <i class="fas fa-code-branch"></i> مجاني ومفتوح المصدر (MIT)<br>
+                    مشروع برمجيات بحثية مستقل
+                </p>
+            </div>
+
+            <div class="header-photo-container">
+                <img src="images/omnitex-logo.svg" alt="OmniTeX Logo" class="header-photo">
+            </div>
+        </div>
+
+        <nav>
+            <div class="container">
+                <ul>
+                    <li><a href="https://waleedmandour.org/" class="lang-en">Home</a><a href="https://waleedmandour.org/" class="lang-ar">الرئيسية</a></li>
+                    <li><a href="https://waleedmandour.org/research/" class="lang-en">Research</a><a href="https://waleedmandour.org/research/" class="lang-ar">البحث العلمي</a></li>
+                    <li><a href="https://waleedmandour.org/publications/" class="lang-en">Publications</a><a href="https://waleedmandour.org/publications/" class="lang-ar">المنشورات</a></li>
+                    <li><a href="https://waleedmandour.org/projects/" class="lang-en">Projects</a><a href="https://waleedmandour.org/projects/" class="lang-ar">المشاريع</a></li>
+                    <li><a href="https://waleedmandour.org/teaching/" class="lang-en">Teaching</a><a href="https://waleedmandour.org/teaching/" class="lang-ar">التدريس</a></li>
+                    <li><a href="https://waleedmandour.org/community/" class="lang-en">Community</a><a href="https://waleedmandour.org/community/" class="lang-ar">خدمة المجتمع</a></li>
+                    <li><a href="https://waleedmandour.org/news/" class="lang-en">News</a><a href="https://waleedmandour.org/news/" class="lang-ar">الأخبار</a></li>
+                    <li><a href="https://waleedmandour.org/contact/" class="lang-en">Contact</a><a href="https://waleedmandour.org/contact/" class="lang-ar">اتصل بي</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="app-logo-container">
+                    <div class="app-logo-frame">
+                        <img src="images/omnitex-logo.svg" alt="OmniTeX Logo" class="app-logo-img">
+                    </div>
+                </div>
+
+                <div class="release-badge lang-en">Latest Release &middot; v0.1.0</div>
+                <div class="release-badge lang-ar">أحدث إصدار &middot; v0.1.0</div>
+
+                <h1 class="lang-en">OmniTeX: Convert Word Manuscripts to Submission-Ready LaTeX</h1>
+                <h1 class="lang-ar">أومني تِك: تحويل مخطوطات Word إلى LaTeX جاهز للنشر</h1>
+
+                <div class="hero-subtitle lang-en">Zero Network &bull; Deterministic Exports &bull; Full Conversion Ledger &bull; MIT</div>
+                <div class="hero-subtitle lang-ar">بلا اتصال بالإنترنت &bull; تصدير حتمي &bull; سجل تحويل كامل &bull; رخصة MIT</div>
+
+                <div style="font-size: 15px; font-weight: 600; color: var(--primary); margin-top: -8px; margin-bottom: 24px; opacity: 0.85;">
+                    <span class="lang-en"><i class="fas fa-user-graduate" style="margin-right: 6px; color: var(--accent);"></i>Developed by: Dr. Waleed Mandour (2026)</span>
+                    <span class="lang-ar"><i class="fas fa-user-graduate" style="margin-left: 6px; color: var(--accent);"></i>تطوير: د. وليد مندور (2026)</span>
+                </div>
+
+                <div class="hero-badges">
+                    <span class="hero-badge"><i class="fas fa-wifi" style="opacity:0.4;"></i> Zero Network</span>
+                    <span class="hero-badge"><i class="fas fa-shield-alt"></i> Bounded-Safe Parser</span>
+                    <span class="hero-badge"><i class="fas fa-balance-scale"></i> Deterministic Exports</span>
+                    <span class="hero-badge"><i class="fas fa-book"></i> 6 Citation Families</span>
+                    <span class="hero-badge"><i class="fas fa-square-root-alt"></i> OMML &rarr; LaTeX Math</span>
+                    <span class="hero-badge"><i class="fas fa-university"></i> 5 Journal Targets</span>
+                    <span class="hero-badge"><i class="fab fa-github"></i> Open Source (MIT)</span>
+                </div>
+
+                <div>
+                    <p class="hero-description lang-en">
+                        OmniTeX reads a Word (<code>.docx</code>) research manuscript and produces a compilable, journal-targeted LaTeX
+                        project — <code>main.tex</code>, <code>refs.bib</code>, figures, a reproducible ZIP, and a full conversion report.
+                        It reads what Word actually stored: heading styles, field codes, citation-plugin payloads (Mendeley, Zotero,
+                        EndNote, Word sources), OMML equations, numbering XML and tracked changes. Everything it cannot convert with
+                        confidence becomes a clearly marked placeholder with a "what to do" row in the conversion report — never a silent
+                        loss, never an invented guess. And it is <strong>fully offline</strong>: no lookups, no AI calls, no telemetry —
+                        the manuscript never leaves the machine.
+                    </p>
+                    <p class="hero-description lang-ar">
+                        يقرأ أومني تِك مخطوطة بحثية بتنسيق Word (<code>.docx</code>) ويُنتج مشروع LaTeX جاهزاً للترجمة وموجّهاً لمجلة
+                        النشر — <code>main.tex</code> و<code>refs.bib</code> والصور وملف مضغوط قابل لإعادة الإنتاج وتقرير تحويل كامل.
+                        يقرأ ما خزّنه Word فعلاً: أنماط العناوين، رموز الحقول، بيانات إضافات الاستشهاد (Mendeley وZotero وEndNote
+                        ومصادر Word)، معادلات OMML، وXML الترقيم، وتتبع التغييرات. وكل ما لا يمكن تحويله بثقة يصبح عنصراً نائباً
+                        معلّماً بوضوح مع صف "ماذا تفعل" في تقرير التحويل — لا فقدان صامت أبداً ولا تخمين مُختلق. كما أن الأداة
+                        <strong>تعمل دون اتصال بالكامل</strong>: لا بحث خارجي، ولا استدعاءات ذكاء اصطناعي، ولا تتبع — فالمخطوطة
+                        لا تغادر جهازك.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Info Notice -->
+        <div class="data-notice">
+            <h4 class="lang-en"><i class="fas fa-file-word"></i> From .docx to Overleaf in one command</h4>
+            <h4 class="lang-ar"><i class="fas fa-file-word"></i> من .docx إلى Overleaf بأمر واحد</h4>
+
+            <p class="lang-en">
+                OmniTeX is a command-line converter built as a headless, DOM-free TypeScript core (it also powers the planned
+                desktop shell). One command pre-flights the file, converts the content, lints the result against the target
+                journal's rules, and packs a <strong>byte-identical, reproducible ZIP</strong> you can upload straight to
+                Overleaf (<em>New Project &rarr; Upload Project</em>) or compile locally with tectonic / latexmk / pdflatex.
+            </p>
+            <p class="lang-ar">
+                أومني تِك محوّل سطر أوامر مبني على نواة TypeScript خالية من DOM (ستُبنى عليه واجهة سطح المكتب لاحقاً). أمرٌ واحد
+                يفحص الملف مسبقاً، ويحوّل المحتوى، ويفحص الناتج وفق قواعد مجلة الهدف، ثم يحزم <strong>ملف ZIP قابل لإعادة الإنتاج
+                ومتطابق بايت ببايت</strong> يمكن رفعه مباشرة إلى Overleaf (<em>New Project &rarr; Upload Project</em>) أو ترجمته محلياً
+                عبر tectonic أو latexmk أو pdflatex.
+            </p>
+
+            <p class="lang-en" style="font-weight: 600;">
+                <i class="fas fa-user-edit"></i> Developed by: <strong>Dr. Waleed Mandour</strong> (2026)
+            </p>
+            <p class="lang-ar" style="font-weight: 600;">
+                <i class="fas fa-user-edit"></i> تطوير: <strong>د. وليد مندور</strong> (2026)
+            </p>
+        </div>
+
+        <!-- Design Pillars -->
+        <section>
+            <h2 class="section-title lang-en">Design Pillars</h2>
+            <h2 class="section-title lang-ar">ركائز التصميم</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-wifi"></i></div>
+                    <h3 class="lang-en">Privacy First, Zero Network</h3>
+                    <h3 class="lang-ar">الخصوصية أولاً، بلا إنترنت</h3>
+                    <p class="lang-en">The core contains <strong>no HTTP client at all</strong> — no Crossref lookups, no AI calls, no
+                    telemetry, no update checks. Your manuscript is parsed on your machine and never leaves it. Opt-in network
+                    features (planned) will be separate, consent-gated modules.</p>
+                    <p class="lang-ar">لا يحتوي نواة الأداة على <strong>أي عميل HTTP</strong> — لا بحث في Crossref، ولا استدعاءات ذكاء
+                    اصطناعي، ولا تتبع، ولا فحص تحديثات. تُحلَّل المخطوطة على جهازك ولا تغادره أبداً. والميزات الشبكية الاختيارية
+                    المخططة ستكون وحدات منفصلة بموافقة صريحة.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3 class="lang-en">Safety-First Reading</h3>
+                    <h3 class="lang-ar">قراءة آمنة أولاً</h3>
+                    <p class="lang-en">Untrusted documents are opened inside a bounded reader: declared-size and compression-ratio
+                    bomb checks, no DTDs, no external entities, depth and node caps, symlink and traversal rejection — and
+                    <code>vbaProject.bin</code> is detected but never parsed or executed.</p>
+                    <p class="lang-ar">تُفتح المستندات غير الموثوقة داخل قارئ محدود الحدود: فحص الأحجام المعلنة ونِسب الضغط، بلا DTD،
+                    وبلا كيانات خارجية، مع سقوف للعمق وعدد العناصر، ورفض الروابط الرمزية ومسارات التجاوز — ولا يُقرأ ملف
+                    <code>vbaProject.bin</code> ولا يُنفَّذ، بل يُكتشف وجوده فقط.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-balance-scale"></i></div>
+                    <h3 class="lang-en">Honest by Design</h3>
+                    <h3 class="lang-ar">صدق التصميم</h3>
+                    <p class="lang-en">Every source element is accounted for in a conversion ledger. Unsure values stay literal and
+                    flagged; missing fields stay missing; unknown math becomes a <code>⟦FORMULA⟧</code> placeholder — never a best
+                    guess. The report tells you exactly what changed, what needs review, and how to fix it in Word.</p>
+                    <p class="lang-ar">كل عنصر في المصدر مسجَّل في سجل التحويل. القيم غير المؤكدة تبقى حرفية ومعلَّمة، والحقول
+                    المفقودة تبقى مفقودة، والرياضيات المجهولة تصبح عنصراً نائباً <code>⟦FORMULA⟧</code> — بلا تخمين. ويخبرك التقرير
+                    بدقة بما تغيّر، وما يحتاج مراجعة، وكيف تصلحه في Word.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Features -->
+        <section>
+            <h2 class="section-title lang-en">What Converts</h2>
+            <h2 class="section-title lang-ar">ما الذي يُحوَّل</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-book"></i></div>
+                    <h3 class="lang-en">Citations — Six Families</h3>
+                    <h3 class="lang-ar">الاستشهادات — ست عائلات</h3>
+                    <p class="lang-en">Mendeley Cite, legacy Mendeley, Zotero, EndNote (best effort), Word sources, and typed
+                    <code>[1]</code> / author&ndash;year text. Records are decoded from the plugin payloads, merged by identity
+                    (DOI &rarr; PMID &rarr; arXiv &rarr; ISBN &rarr; text), given deterministic cite keys stored in
+                    <code>omnitex.lock.json</code>, and rebuilt as <code>refs.bib</code>. Edited citations are flagged for review.</p>
+                    <p class="lang-ar">Mendeley Cite وMendeley القديم وZotero وEndNote (بأفضل جهد) ومصادر Word والنص المكتوب يدوياً
+                    <code>[1]</code> أو (المؤلف، السنة). تُستخرج السجلات من بيانات الإضافات، وتُدمج بالهوية (DOI ثم PMID ثم arXiv ثم
+                    ISBN ثم النص)، وتُمنح مفاتيح استشهاد حتمية تُحفظ في <code>omnitex.lock.json</code>، وتُعاد بناءها في
+                    <code>refs.bib</code>، مع تمييز الاستشهادات المعدَّلة للمراجعة.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-sitemap"></i></div>
+                    <h3 class="lang-en">Structure &amp; Front Matter</h3>
+                    <h3 class="lang-ar">البنية والمقدمة</h3>
+                    <p class="lang-en">Heading styles (English, Chinese, Arabic style names) become sections; bold-only lines are
+                    promoted with review flags. Title, authors (particles preserved), affiliations (with a country lookup table),
+                    abstract, keywords, article type, and corresponding author are recovered from the first-page layout — unsure
+                    values stay literal. Tracked changes flatten to the final view; comments are dropped with ledger rows.</p>
+                    <p class="lang-ar">تتحول أنماط العناوين (بأسمائها الإنجليزية والصينية والعربية) إلى أقسام، وتُرقّى الأسطر الغامقة
+                    مع أعلام مراجعة. ويُستخرج العنوان والمؤلفون (مع حفظ أدوات التعريف) والانتماءات المؤسسية (مع جدول بحث الدول)
+                    والملخص والكلمات المفتاحية ونوع المقال والمؤلف المراسل من تصميم الصفحة الأولى — والقيم غير المؤكدة تبقى حرفية.
+                    وتُسوّى تتبع التغييرات إلى العرض النهائي، وتُحذف التعليقات مع تسجيل ذلك في السجل.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-square-root-alt"></i></div>
+                    <h3 class="lang-en">Equations (OMML &rarr; LaTeX)</h3>
+                    <h3 class="lang-ar">المعادلات (OMML إلى LaTeX)</h3>
+                    <p class="lang-en">Modern Word equations convert to native LaTeX math: fractions, scripts, radicals, n-ary
+                    operators with limits, matrices, equation arrays, delimiters, accents, and the full math-alphanumeric Unicode
+                    range. Legacy OLE objects (MathType, Equation Editor) become clearly marked placeholders with the original
+                    preview preserved in <code>originals/</code>.</p>
+                    <p class="lang-ar">تتحول معادلات Word الحديثة إلى رياضيات LaTeX أصلية: الكسور والأسس والجذور والعمليات الن-ية
+                    بحدودها والمصفوفات ومصفوفات المعادلات والمُحوّلات والرموز الزخرفية وكامل مدى الرموز الرياضية الموحّدة. وتصبح
+                    كائنات OLE القديمة (MathType ومحرر المعادلات) عناصر نائبة معلَّمة مع حفظ المعاينة الأصلية في <code>originals/</code>.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-image"></i></div>
+                    <h3 class="lang-en">Figures &amp; Metadata</h3>
+                    <h3 class="lang-ar">الصور والبيانات الوصفية</h3>
+                    <p class="lang-en">PNG and JPEG pass through byte-identical after metadata stripping (privacy); BMP converts to
+                    PNG; EMF/WMF/SVG/TIFF become placeholders with the originals preserved. Drawing extents become
+                    <code>width=fraction\linewidth</code> with 3 decimals, crops become <code>trim</code>, rotation becomes
+                    <code>angle</code>.</p>
+                    <p class="lang-ar">تمر صيغتا PNG وJPEG بايت ببايت بعد تنظيف البيانات الوصفية (لأجل الخصوصية)، وتتحول BMP إلى PNG،
+                    وتصبح EMF/WMF/SVG/TIFF عناصر نائبة مع حفظ الأصول. وتتحول أبعاد الرسم إلى <code>width=fraction\linewidth</code> بثلاث
+                    منازل عشرية، والقصوص إلى <code>trim</code>، والدوران إلى <code>angle</code>.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-table"></i></div>
+                    <h3 class="lang-en">Tables</h3>
+                    <h3 class="lang-ar">الجداول</h3>
+                    <p class="lang-en">Word grids become booktabs LaTeX by default, long tables become <code>xltabular</code>, merged
+                    cells become <code>\multicolumn</code>/<code>\multirow</code>, and column widths become <code>p{…}</code> fractions of
+                    <code>\textwidth</code>. Nested tables flatten into the parent cell with a ledger row.</p>
+                    <p class="lang-ar">تتحول جداول Word إلى LaTeX بأسلوب booktabs افتراضياً، وتصبح الجداول الطويلة
+                    <code>xltabular</code>، وتتحول الخلايا المدمجة إلى <code>\multicolumn</code>/<code>\multirow</code>، وأعرض الأعمدة إلى كسور
+                    <code>p{…}</code> من <code>\textwidth</code>. وتُسطَّح الجداول المتداخلة في الخلية الأم مع تسجيل ذلك في السجل.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-clipboard-check"></i></div>
+                    <h3 class="lang-en">Pre-Flight &amp; Lint</h3>
+                    <h3 class="lang-ar">الفحص المسبق والفحص النهائي</h3>
+                    <p class="lang-en">Before converting, a pre-flight scan reports every area of concern in plain language — what
+                    OmniTeX will do, and what you can fix in Word first — with a low/medium/high forecast. After rendering, target
+                    lint rules check engine requirements, table packages, class files and right-to-left content.</p>
+                    <p class="lang-ar">قبل التحويل، يفحص الفحص المسبق كل منطقة مثيرة للاهتمام بلغة واضحة — ما سيفعله أومني تِك، وما
+                    يمكنك إصلاحه في Word أولاً — مع توقع منخفض/متوسط/مرتفع. وبعد التصيير تتحقق قواعد الفحص من متطلبات المحرك
+                    وحزم الجداول وملفات الأصناف والمحتوى من اليمين إلى اليسار.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Journal Targets -->
+        <section>
+            <h2 class="section-title lang-en">Journal Targets</h2>
+            <h2 class="section-title lang-ar">قوالب المجلات</h2>
+            <table class="sys-req-table">
+                <thead>
+                    <tr>
+                        <th class="lang-en">Target</th>
+                        <th class="lang-ar">القالب</th>
+                        <th class="lang-en">Engine</th>
+                        <th class="lang-ar">المحرك</th>
+                        <th class="lang-en">Class file</th>
+                        <th class="lang-ar">ملف الصنف</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>generic-article</td>
+                        <td class="lang-en">Journal-agnostic (default)</td>
+                        <td class="lang-ar">لأي مجلة (الافتراضي)</td>
+                        <td>pdflatex</td>
+                        <td class="lang-en">Bundled (article)</td>
+                        <td class="lang-ar">مرفق (article)</td>
+                    </tr>
+                    <tr>
+                        <td>acmart</td>
+                        <td class="lang-en">ACM</td>
+                        <td class="lang-ar">ACM</td>
+                        <td>XeLaTeX</td>
+                        <td class="lang-en">Bundled (LPPL 1.3c)</td>
+                        <td class="lang-ar">مرفق (LPPL 1.3c)</td>
+                    </tr>
+                    <tr>
+                        <td>elsarticle</td>
+                        <td class="lang-en">Elsevier</td>
+                        <td class="lang-ar">إلسفير</td>
+                        <td>pdflatex</td>
+                        <td class="lang-en">Bundled (LPPL 1.3)</td>
+                        <td class="lang-ar">مرفق (LPPL 1.3)</td>
+                    </tr>
+                    <tr>
+                        <td>sn-jnl</td>
+                        <td class="lang-en">Springer Nature</td>
+                        <td class="lang-ar">سبرينغر نيتشر</td>
+                        <td>pdflatex</td>
+                        <td class="lang-en">Bring-your-own (from the author pack)</td>
+                        <td class="lang-ar">يُرفق من حزمة المؤلف</td>
+                    </tr>
+                    <tr>
+                        <td>interact</td>
+                        <td class="lang-en">Taylor &amp; Francis</td>
+                        <td class="lang-ar">تايلور وفرانسيس</td>
+                        <td>pdflatex</td>
+                        <td class="lang-en">Bring-your-own only (licensing, E6)</td>
+                        <td class="lang-ar">يُرفق فقط (أسباب الترخيص)</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="lang-en" style="margin-top: 16px; color: var(--gray);">
+                Publisher-specific front matter is emitted per documentation: ACM <code>\author{}/\affiliation{}/\email{}</code>,
+                Elsevier <code>\begin{frontmatter}</code> with <code>\author[n]</code>/<code>\affiliation[n]{organization=…}</code>/<code>\ead</code>,
+                Springer <code>\author*[n]</code>/<code>\affil*[n]</code>, and a compilable generic preview is produced for
+                bring-your-own targets until the class file is supplied.
+            </p>
+            <p class="lang-ar" style="margin-top: 16px; color: var(--gray);">
+                تُصاغ المقدمة الخاصة بكل ناشر وفق توثيقه: ACM عبر <code>\author{}/\affiliation{}/\email{}</code>، وإلسفير عبر
+                <code>\begin{frontmatter}</code> مع <code>\author[n]</code> و<code>\affiliation[n]{organization=…}</code> و<code>\ead</code>،
+                وسبرينغر عبر <code>\author*[n]</code> و<code>\affil*[n]</code>، مع إنتاج معاينة عامة قابلة للترجمة لقوالب "يُرفق من حزمة
+                المؤلف" حتى يُوفَّر ملف الصنف.
+            </p>
+        </section>
+
+        <!-- How It Works -->
+        <section class="workflow-container">
+            <h2 class="section-title lang-en">How It Works</h2>
+            <h2 class="section-title lang-ar">كيف يعمل</h2>
+            <div class="workflow-steps">
+                <div class="workflow-step">
+                    <h3 class="lang-en">1 &middot; Pre-flight</h3>
+                    <h3 class="lang-ar">1 &middot; الفحص المسبق</h3>
+                    <p class="lang-en"><code>omnitex preflight paper.docx</code> scans the package safely and reports findings in plain
+                    language with a forecast — before you commit to converting.</p>
+                    <p class="lang-ar"><code>omnitex preflight paper.docx</code> يفحص الملف بأمان ويعرض النتائج بلغة واضحة مع توقع
+                    الصعوبة — قبل أن تقرر التحويل.</p>
+                </div>
+                <div class="workflow-step">
+                    <h3 class="lang-en">2 &middot; Convert</h3>
+                    <h3 class="lang-ar">2 &middot; التحويل</h3>
+                    <p class="lang-en"><code>omnitex convert paper.docx --target elsarticle</code> parses styles, fields, citation
+                    payloads, equations, drawings and tables into a manuscript model, then renders LaTeX for the chosen target.</p>
+                    <p class="lang-ar"><code>omnitex convert paper.docx --target elsarticle</code> يحلل الأنماط والحقول وبيانات
+                    الاستشهادات والمعادلات والرسومات والجداول إلى نموذج مخطوطة، ثم يصيّر LaTeX للقالب المختار.</p>
+                </div>
+                <div class="workflow-step">
+                    <h3 class="lang-en">3 &middot; Review the report</h3>
+                    <h3 class="lang-ar">3 &middot; راجع التقرير</h3>
+                    <p class="lang-en">Open <code>conversion-report.html</code>: placeholders with What/Why/Where/To-fix, the citation
+                    table with per-item confidence, lint findings, and the full ledger of every drop and transformation.</p>
+                    <p class="lang-ar">افتح <code>conversion-report.html</code>: العناصر النائبة (ما/لماذا/أين/كيف تصلح)، وجدول
+                    الاستشهادات مع درجة الثقة لكل عنصر، ونتائج الفحص، والسجل الكامل لكل حذف وتحويل.</p>
+                </div>
+                <div class="workflow-step">
+                    <h3 class="lang-en">4 &middot; Export &amp; compile</h3>
+                    <h3 class="lang-ar">4 &middot; التصدير والترجمة</h3>
+                    <p class="lang-en">A reproducible ZIP uploads straight to Overleaf, or run <code>--compile-check</code> to compile
+                    locally with tectonic / latexmk / pdflatex. Cite keys stay stable across re-exports via the lock file.</p>
+                    <p class="lang-ar">يُرفع ملف ZIP القابل لإعادة الإنتاج مباشرة إلى Overleaf، أو شغّل <code>--compile-check</code>
+                    للترجمة محلياً عبر tectonic أو latexmk أو pdflatex. وتظل مفاتيح الاستشهاد مستقرة بين عمليات التصدير عبر ملف
+                    القفل.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Conversion Report -->
+        <section>
+            <h2 class="section-title lang-en">The Conversion Report &amp; Ledger</h2>
+            <h2 class="section-title lang-ar">تقرير التحويل وسجل العملية</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-clipboard-list"></i></div>
+                    <h3 class="lang-en">Placeholders you can act on</h3>
+                    <h3 class="lang-ar">عناصر نائبة قابلة للمعالجة</h3>
+                    <p class="lang-en">Every placeholder card answers four questions: <strong>What</strong> was replaced,
+                    <strong>why</strong> it could not be converted, <strong>where</strong> it is (nearest heading + paragraph), and
+                    <strong>how to fix it</strong>. Search <code>⟦…⟧</code> in <code>main.tex</code> to find them all.</p>
+                    <p class="lang-ar">يجيب كل عنصر نائب عن أربعة أسئلة: <strong>ماذا</strong> استُبدل، <strong>لماذا</strong> لم يمكن
+                    تحويله، <strong>أين</strong> يقع (أقرب عنوان + رقم الفقرة)، و<strong>كيف تصلحه</strong>. وابحث عن
+                    <code>⟦…⟧</code> في <code>main.tex</code> لإيجادها جميعاً.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-list"></i></div>
+                    <h3 class="lang-en">A row for every source element</h3>
+                    <h3 class="lang-ar">سجل لكل عنصر في المصدر</h3>
+                    <p class="lang-en">Drops (TOC, comments, journal-administrative clutter), promotions (bold headings), merges
+                    (citation identities), and transformations all get ledger rows with a reason code and location — P2
+                    accountability, verified by tests.</p>
+                    <p class="lang-ar">كل حذف (فهرس المحتويات، التعليقات، الفقرات الإدارية)، وكل ترقية (عناوين غامقة)، وكل دمج
+                    (هويات الاستشهادات)، وكل تحويل، له صف في السجل برمز سبب وموقع — مساءلة كاملة تحققها الاختبارات.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-lock"></i></div>
+                    <h3 class="lang-en">Stable cite keys</h3>
+                    <h3 class="lang-ar">مفاتيح استشهاد مستقرة</h3>
+                    <p class="lang-en"><code>omnitex.lock.json</code> stores every cite key next to your manuscript. Re-export next
+                    month and the keys are identical — your reference manager and LaTeX edits never break.</p>
+                    <p class="lang-ar">يحفظ <code>omnitex.lock.json</code> كل مفتاح استشهاد بجوار مخطوطتك. وأعد التصدير الشهر القادم
+                    وستجد المفاتيح متطابقة — فلن تنكسر مراجعك في مدير المراجع أو ملفات LaTeX.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Privacy & Safety Notice -->
+        <div class="data-notice">
+            <h4 class="lang-en"><i class="fas fa-user-shield"></i> Privacy &amp; safety guarantees</h4>
+            <h4 class="lang-ar"><i class="fas fa-user-shield"></i> ضمانات الخصوصية والسلامة</h4>
+            <p class="lang-en">
+                <strong>Zero network:</strong> the core contains no HTTP client — nothing is fetched, nothing is sent, nothing is
+                logged remotely. <strong>Bounded parsing:</strong> crafted archives (zip bombs, entity-expansion attacks, traversal
+                names) fail closed with a clear error instead of crashing or leaking. <strong>Reproducible:</strong> the same
+                <code>.docx</code> produces byte-identical exports — entry-sorted ZIPs, fixed timestamps, one pinned compressor —
+                verified by a dedicated CI job. <strong>Metadata stripped:</strong> exported PNG/JPEG figures lose EXIF/IPTC before
+                they leave your folder.
+            </p>
+            <p class="lang-ar">
+                <strong>بلا شبكة:</strong> لا يحتوي النواة على أي عميل HTTP — لا يُجلب شيء، ولا يُرسل شيء، ولا يُسجَّل شيء عن بُعد.
+                <strong>تحليل محدود الحدود:</strong> الأرشيفات المصممة للاختراق (قنابل ZIP، وهجمات توسيع الكيانات، وأسماء التجاوز)
+                تفشل بأمان مع رسالة واضحة بدلاً من الانهيار أو التسريب. <strong>قابل لإعادة الإنتاج:</strong> الملف نفسه ينتج تصديرات
+                متطابقة بايت ببايت — أرشيفات مرتبة، بطوابع زمنية ثابتة، وضاغط واحد مثبّت — يتحقق منها عمل CI مخصص.
+                <strong>بيانات وصفية منظفة:</strong> تفقد صور PNG/JPEG المصدَّرة بياناتها (EXIF/IPTC) قبل أن تغادر مجلدك.
+            </p>
+        </div>
+
+        <!-- Quick Start -->
+        <section>
+            <h2 class="section-title lang-en">Quick Start</h2>
+            <h2 class="section-title lang-ar">البداية السريعة</h2>
+            <div class="features-grid" style="grid-template-columns: 1fr;">
+                <div class="feature-card" style="text-align: left;">
+                    <h3 class="lang-en" style="margin-bottom: 12px;"><i class="fas fa-terminal"></i> Try the example in 60 seconds</h3>
+                    <h3 class="lang-ar" style="margin-bottom: 12px;"><i class="fas fa-terminal"></i> جرّب المثال في 60 ثانية</h3>
+                    <p class="lang-en" style="font-family: 'Consolas', monospace; font-size: 14px; background: var(--light); padding: 14px; border-radius: 8px; line-height: 1.9;">
+                        git clone https://github.com/waleedmandour/omnitex.git<br>
+                        cd omnitex &amp;&amp; npm install &amp;&amp; npm run build<br>
+                        node dist/cli/omnitex.js convert examples/hello-manuscript.docx \<br>
+                        &nbsp;&nbsp;--target elsarticle --out build/demo --compile-check
+                    </p>
+                    <p class="lang-ar" style="font-family: 'Consolas', monospace; font-size: 14px; background: var(--light); padding: 14px; border-radius: 8px; line-height: 1.9; text-align: left; direction: ltr;">
+                        git clone https://github.com/waleedmandour/omnitex.git<br>
+                        cd omnitex &amp;&amp; npm install &amp;&amp; npm run build<br>
+                        node dist/cli/omnitex.js convert examples/hello-manuscript.docx \<br>
+                        &nbsp;&nbsp;--target elsarticle --out build/demo --compile-check
+                    </p>
+                    <p class="lang-en">You get <code>build/demo/project/main.tex</code>, <code>refs.bib</code>, figures, and
+                    <code>conversion-report.html</code> — plus a ZIP ready for Overleaf. Requires Node.js 20+; the optional
+                    compile check uses a local tectonic / latexmk / pdflatex if present.</p>
+                    <p class="lang-ar">تحصل على <code>build/demo/project/main.tex</code> و<code>refs.bib</code> والصور و
+                    <code>conversion-report.html</code> — إضافة إلى ملف ZIP جاهز لـ Overleaf. يتطلب Node.js 20 أو أحدث؛ ويستخدم فحص
+                    الترجمة الاختياري محرك tectonic أو latexmk أو pdflatex المحلي إن وُجد.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action Section -->
+        <section class="cta-section">
+            <h2 class="cta-title lang-en">Get OmniTeX</h2>
+            <h2 class="cta-title lang-ar">احصل على أومني تِك</h2>
+
+            <p class="cta-subtitle lang-en">
+                Clone the repository, convert your manuscript offline, and upload the reproducible ZIP to Overleaf.
+            </p>
+            <p class="cta-subtitle lang-ar">
+                استنسخ المستودع، وحوّل مخطوطتك دون اتصال، وارفع ملف ZIP القابل لإعادة الإنتاج إلى Overleaf.
+            </p>
+
+            <div>
+                <a href="https://github.com/waleedmandour/omnitex" class="cta-button" target="_blank">
+                    <i class="fab fa-github"></i>
+                    <span class="lang-en">View on GitHub</span>
+                    <span class="lang-ar">شاهد على GitHub</span>
+                </a>
+                <a href="https://github.com/waleedmandour/omnitex#quick-start" class="cta-button secondary" target="_blank">
+                    <i class="fas fa-book"></i>
+                    <span class="lang-en">Documentation</span>
+                    <span class="lang-ar">التوثيق</span>
+                </a>
+                <a href="https://github.com/waleedmandour/omnitex/issues" class="cta-button secondary" target="_blank">
+                    <i class="fas fa-bug"></i>
+                    <span class="lang-en">Report a Manuscript Bug</span>
+                    <span class="lang-ar">أبلغ عن مشكلة في تحويل مخطوطة</span>
+                </a>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div>
+                    <span class="lang-en">&copy; 2026 Dr. Waleed Mandour &bull; </span>
+                    <span class="lang-ar">&copy; 2026 د. وليد مندور &bull; </span>
+                    <a href="mailto:w.abumandour@squ.edu.om" class="footer-email">w.abumandour@squ.edu.om</a>
+                </div>
+
+                <div class="footer-links">
+                    <span class="lang-en">
+                        <a href="https://waleedmandour.org/">Home</a>
+                        <a href="https://waleedmandour.org/projects/">Projects</a>
+                        <a href="https://github.com/waleedmandour/omnitex">GitHub</a>
+                        <a href="https://waleedmandour.org/contact/">Contact</a>
+                    </span>
+                    <span class="lang-ar">
+                        <a href="https://waleedmandour.org/">الرئيسية</a>
+                        <a href="https://waleedmandour.org/projects/">المشاريع</a>
+                        <a href="https://github.com/waleedmandour/omnitex">GitHub</a>
+                        <a href="https://waleedmandour.org/contact/">اتصل بي</a>
+                    </span>
+                </div>
+
+                <div style="margin-top: 8px;">
+                    <span class="lang-en"><strong>OmniTeX</strong> &bull; Word to submission-ready LaTeX &bull; <a href="https://waleedmandour.org/" style="color: var(--primary);">waleedmandour.org</a></span>
+                    <span class="lang-ar"><strong>أومني تِك</strong> &bull; من Word إلى LaTeX جاهز للنشر &bull; <a href="https://waleedmandour.org/" style="color: var(--primary);">waleedmandour.org</a></span>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // Language toggle functionality
+        document.getElementById('lang-en').addEventListener('click', function() {
+            document.body.classList.remove('arabic');
+            document.getElementById('lang-en').classList.add('active');
+            document.getElementById('lang-ar').classList.remove('active');
+        });
+
+        document.getElementById('lang-ar').addEventListener('click', function() {
+            document.body.classList.add('arabic');
+            document.getElementById('lang-ar').classList.add('active');
+            document.getElementById('lang-en').classList.remove('active');
+        });
+
+        // Add scroll animation for elements
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'fadeIn 0.6s ease-out forwards';
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.feature-card, .workflow-step, .sys-req-table').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

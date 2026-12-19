@@ -1541,7 +1541,88 @@
                     </div>
                 </div>
             </div>
-        </section>
+        
+            <div class="project-card">
+                <div class="project-header" style="background: linear-gradient(135deg, #0A1C3C 0%, #2C5AA0 100%);">
+                    <h3 class="project-title lang-en">OmniTeX: Word Manuscripts to Submission-Ready LaTeX</h3>
+                    <h3 class="project-title lang-ar">أومني تِك: من مخطوطات Word إلى LaTeX جاهز للنشر</h3>
+
+                    <p class="project-subtitle lang-en">An offline, deterministic Word-to-LaTeX converter for journal templates — zero network, full conversion ledger, reproducible exports</p>
+                    <p class="project-subtitle lang-ar">محوّل حتمي ودون اتصال من Word إلى LaTeX لقوالب المجلات — بلا اتصال بالإنترنت، مع سجل تحويل كامل وتصدير قابل لإعادة الإنتاج</p>
+
+                    <span class="project-status active lang-en">v0.1.0 Released</span>
+                    <span class="project-status active lang-ar">الإصدار 0.1.0 صادر</span>
+                </div>
+
+                <div class="project-content">
+                    <p class="project-description lang-en">
+                        OmniTeX is a privacy-first command-line converter that turns Word (<code>.docx</code>) research manuscripts into submission-ready LaTeX for journal templates. It reads what Word actually stored — heading styles, field codes, citation-plugin payloads, OMML equations, numbering XML and tracked changes — and produces a compilable project (<code>main.tex</code>, <code>refs.bib</code>, figures, <code>latexmkrc</code>) plus a <strong>byte-identical, reproducible ZIP</strong> that uploads straight to Overleaf. Citations are decoded from all six plugin families (Mendeley Cite, legacy Mendeley, Zotero, EndNote, Word sources, typed text), merged by identity (DOI &rarr; PMID &rarr; arXiv &rarr; ISBN &rarr; text), given stable cite keys stored in <code>omnitex.lock.json</code>, and rebuilt as BibTeX. Publisher-specific front matter is emitted for ACM (<code>acmart</code>, XeLaTeX), Elsevier (<code>elsarticle</code>), Springer Nature (<code>sn-jnl</code>) and Taylor &amp; Francis (<code>interact</code>), plus a journal-agnostic default. Everything that cannot be converted with confidence becomes a clearly marked <code>⟦placeholder⟧</code> with a What/Why/Where/To-fix card in the conversion report, and every drop or transformation is recorded in a conversion ledger — nothing is lost silently and nothing is invented. The core contains no HTTP client at all: no lookups, no AI calls, no telemetry — the manuscript never leaves the machine, and the same input always produces byte-identical exports (verified in CI).
+                    </p>
+                    <p class="project-description lang-ar">
+                        أومني تِك محوّل سطر أوامر يحترم الخصوصية أولاً ويحوّل مخطوطات Word البحثية (<code>.docx</code>) إلى LaTeX جاهز للنشر لقوالب المجلات. يقرأ ما خزّنه Word فعلاً — أنماط العناوين، ورموز الحقول، وبيانات إضافات الاستشهاد، ومعادلات OMML، وXML الترقيم، وتتبع التغييرات — وينتج مشروعاً قابلاً للترجمة (<code>main.tex</code> و<code>refs.bib</code> والصور و<code>latexmkrc</code>) إضافة إلى <strong>ملف ZIP قابل لإعادة الإنتاج ومتطابق بايت ببايت</strong> يُرفع مباشرة إلى Overleaf. تُستخرج الاستشهادات من العائلات الست جميعاً (Mendeley Cite، وMendeley القديم، وZotero، وEndNote، ومصادر Word، والنص المكتوب يدوياً)، وتُدمج بالهوية (DOI ثم PMID ثم arXiv ثم ISBN ثم النص)، وتُمنح مفاتيح استشهاد مستقرة تُحفظ في <code>omnitex.lock.json</code>، ثم تُعاد بناءها كملف BibTeX. وتُصاغ المقدمة الخاصة بكل ناشر لـ ACM (<code>acmart</code> عبر XeLaTeX) وإلسفير (<code>elsarticle</code>) وسبرينغر نيتشر (<code>sn-jnl</code>) وتايلور وفرانسيس (<code>interact</code>)، مع خيار افتراضي لأي مجلة. وكل ما لا يمكن تحويله بثقة يصبح <code>⟦عنصراً نائباً⟧</code> معلَّماً ببطاقة ما/لماذا/أين/كيف تصلح في تقرير التحويل، وكل حذف أو تحويل يُسجَّل في سجل التحويل — فلا شيء يُفقد بصمت ولا شيء يُختلق. ولا يحتوي النواة على أي عميل HTTP: لا بحث خارجي، ولا استدعاءات ذكاء اصطناعي، ولا تتبع — فالمخطوطة لا تغادر الجهاز، والملف نفسه ينتج دائماً تصديرات متطابقة بايت ببايت (يتحقق منها CI).
+                    </p>
+
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <div class="detail-title lang-en">Project Duration</div>
+                            <div class="detail-title lang-ar">مدة المشروع</div>
+                            <div class="detail-content lang-en">2026 - Present</div>
+                            <div class="detail-content lang-ar">2026 - الحاضر</div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-title lang-en">License</div>
+                            <div class="detail-title lang-ar">الترخيص</div>
+                            <div class="detail-content lang-en">MIT &middot; Independently developed (no institutional funding)</div>
+                            <div class="detail-content lang-ar">MIT &middot; تطوير مستقل (بدون تمويل مؤسسي)</div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-title lang-en">Verification</div>
+                            <div class="detail-title lang-ar">التحقق</div>
+                            <div class="detail-content lang-en">104 tests &middot; CI on 3 OS &times; Node 20/22 &middot; byte-identical exports &middot; compiled PDF via tectonic</div>
+                            <div class="detail-content lang-ar">104 اختباراً &middot; CI على ثلاثة أنظمة &times; Node 20/22 &middot; تصدير متطابق بايت ببايت &middot; ترجمة PDF عبر tectonic</div>
+                        </div>
+                    </div>
+
+                    <div class="project-technologies">
+                        <div class="tech-title lang-en">Key Technologies</div>
+                        <div class="tech-title lang-ar">التقنيات الرئيسية</div>
+
+                        <div class="tech-tags">
+                            <span class="tech-tag">TypeScript (strict, zero runtime deps)</span>
+                            <span class="tech-tag">OOXML / OMML</span>
+                            <span class="tech-tag">Bounded ZIP &amp; XML parsers</span>
+                            <span class="tech-tag">CSL JSON &rarr; BibTeX</span>
+                            <span class="tech-tag">acmart &middot; elsarticle &middot; sn-jnl &middot; interact</span>
+                            <span class="tech-tag">Reproducible ZIPs (fixed timestamps)</span>
+                            <span class="tech-tag">Zero-Network Architecture</span>
+                            <span class="tech-tag">Windows &middot; macOS &middot; Linux (CLI)</span>
+                        </div>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="https://github.com/waleedmandour/omnitex" target="_blank" rel="noopener" class="project-link">
+                            <i class="fab fa-github"></i>
+                            <span class="lang-en">GitHub Repository</span>
+                            <span class="lang-ar">مستودع GitHub</span>
+                        </a>
+
+                        <a href="https://github.com/waleedmandour/omnitex#quick-start" target="_blank" rel="noopener" class="project-link">
+                            <i class="fas fa-book"></i>
+                            <span class="lang-en">Documentation</span>
+                            <span class="lang-ar">التوثيق</span>
+                        </a>
+
+                        <a href="omnitex/index.html" class="project-link">
+                            <i class="fas fa-laptop-code"></i>
+                            <span class="lang-en">Project Page</span>
+                            <span class="lang-ar">صفحة المشروع</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+</section>
 
         <!-- All Projects Grid -->
         <section class="featured-projects">
