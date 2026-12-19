@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="OmniTeX: convert Word (.docx) manuscripts to submission-ready LaTeX for journal templates — offline, deterministically, with a full conversion ledger. Zero network by default.">
     <title>OmniTeX — Word to Submission-Ready LaTeX | Dr. Waleed Mandour</title>
+    <link rel="icon" type="image/svg+xml" href="images/omnitex-logo.svg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
@@ -48,16 +49,15 @@
             direction: rtl;
         }
 
-        body.arabic .container,
-        body.arabic main,
-        body.arabic section,
-        body.arabic div,
-        body.arabic .hero-content,
-        body.arabic .features-grid,
-        body.arabic .workflow-steps,
-        body.arabic .courses-grid {
-            direction: rtl;
-            text-align: right;
+        code {
+            font-family: 'Consolas', 'Courier New', monospace;
+            background: rgba(44, 90, 160, 0.08);
+            color: var(--primary);
+            padding: 1px 6px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            direction: ltr;
+            unicode-bidi: isolate;
         }
 
         .container {
@@ -72,13 +72,14 @@
             top: 20px;
             right: 20px;
             z-index: 1000;
+            direction: ltr;
             background: rgba(44, 90, 160, 0.9);
             border-radius: 30px;
             padding: 8px 15px;
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.2);
         }
-        
+
         .language-toggle button {
             background: transparent;
             border: none;
@@ -89,14 +90,14 @@
             border-radius: 20px;
             transition: var(--transition);
         }
-        
+
         .language-toggle button.active {
             background: var(--secondary);
         }
-        
+
         /* ===== HEADER STYLES ===== */
         header {
-            background: 
+            background:
                 linear-gradient(135deg, rgba(44, 90, 160, 0.92) 0%, rgba(61, 122, 184, 0.88) 50%, rgba(201, 162, 39, 0.7) 100%),
                 url('https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
             background-size: cover;
@@ -107,7 +108,7 @@
             position: relative;
             overflow: hidden;
         }
-        
+
         .header-content {
             position: relative;
             z-index: 2;
@@ -118,23 +119,23 @@
             gap: 50px;
             margin-bottom: 40px;
         }
-        
+
         .header-text {
             text-align: left;
             max-width: 600px;
         }
-        
+
         body.arabic .header-text {
             text-align: right;
         }
-        
+
         h1 {
             font-size: 2.8em;
             margin-bottom: 10px;
             font-weight: 700;
             text-shadow: 0 2px 10px rgba(0,0,0,0.3);
         }
-        
+
         .tagline {
             font-size: 1.3em;
             margin-bottom: 15px;
@@ -147,33 +148,33 @@
             opacity: 0.95;
             font-weight: 500;
         }
-        
+
         .header-photo-container {
             position: relative;
         }
-        
+
         .header-photo {
             width: 180px;
             height: 180px;
             border-radius: 20px;
-            object-fit: cover;
+            object-fit: contain;
             border: 4px solid rgba(255, 255, 255, 0.8);
             box-shadow: 0 0 25px rgba(201, 162, 39, 0.6);
             transition: var(--transition);
             background: white;
             padding: 10px;
         }
-        
+
         .header-photo:hover {
             transform: scale(1.05);
             box-shadow: 0 0 35px rgba(201, 162, 39, 0.8);
         }
-        
+
         nav {
             position: relative;
             z-index: 2;
         }
-        
+
         nav ul {
             list-style: none;
             display: flex;
@@ -188,7 +189,7 @@
             max-width: 1200px;
             margin: 0 auto;
         }
-        
+
         nav a {
             color: var(--white);
             text-decoration: none;
@@ -198,7 +199,7 @@
             padding: 5px 0;
             position: relative;
         }
-        
+
         nav a:after {
             content: '';
             position: absolute;
@@ -209,22 +210,19 @@
             background-color: var(--secondary);
             transition: var(--transition);
         }
-        
+
         body.arabic nav a:after {
             left: auto;
             right: 0;
         }
-        
-        nav a:hover:after {
-            width: 100%;
-        }
-        
-        nav a.active {
-            color: var(--secondary);
-        }
-        
+
+        nav a:hover:after,
         nav a.active:after {
             width: 100%;
+        }
+
+        nav a.active {
+            color: var(--secondary);
         }
 
         /* ===== APP LOGO SECTION ===== */
@@ -247,7 +245,7 @@
             background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%);
             backdrop-filter: blur(10px);
             border: 2px solid rgba(255, 255, 255, 0.4);
-            box-shadow: 
+            box-shadow:
                 0 15px 35px rgba(0, 0, 0, 0.2),
                 0 0 0 1px rgba(255, 255, 255, 0.1) inset,
                 0 0 30px rgba(201, 162, 39, 0.3);
@@ -258,7 +256,7 @@
         .app-logo-frame:hover {
             transform: scale(1.05) rotate(3deg);
             border-color: rgba(255, 255, 255, 0.6);
-            box-shadow: 
+            box-shadow:
                 0 20px 45px rgba(0, 0, 0, 0.3),
                 0 0 0 1px rgba(255, 255, 255, 0.2) inset,
                 0 0 40px rgba(201, 162, 39, 0.4);
@@ -307,9 +305,9 @@
             right: -2px;
             bottom: -2px;
             border-radius: 32px;
-            background: linear-gradient(45deg, 
-                transparent 40%, 
-                rgba(255, 255, 255, 0.3) 50%, 
+            background: linear-gradient(45deg,
+                transparent 40%,
+                rgba(255, 255, 255, 0.3) 50%,
                 transparent 60%);
             background-size: 300% 300%;
             animation: shine 8s ease-in-out infinite;
@@ -345,32 +343,89 @@
             z-index: 1;
             text-align: center;
             color: var(--dark);
-            max-width: 800px;
+            max-width: 820px;
             margin: 0 auto;
         }
 
+        .release-badge {
+            display: inline-block;
+            background: rgba(44, 90, 160, 0.1);
+            color: var(--primary);
+            border: 1px solid rgba(44, 90, 160, 0.25);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            margin-bottom: 18px;
+        }
+
         .hero h1 {
-            font-size: 48px;
+            font-size: 46px;
             font-weight: 800;
             margin-bottom: 16px;
             letter-spacing: -0.5px;
-            line-height: 1.2;
+            line-height: 1.25;
             color: var(--primary);
+            text-shadow: none;
         }
 
         .hero-subtitle {
-            font-size: 24px;
+            font-size: 22px;
             font-weight: 600;
             color: var(--secondary);
             margin-bottom: 24px;
         }
 
+        .hero-developer {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-top: -8px;
+            margin-bottom: 24px;
+            opacity: 0.85;
+        }
+
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 0 auto 28px;
+            max-width: 780px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: var(--white);
+            color: var(--primary);
+            border: 1px solid rgba(44, 90, 160, 0.18);
+            padding: 7px 14px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .hero-badge:hover {
+            border-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .hero-badge i {
+            color: var(--secondary);
+            font-size: 14px;
+        }
+
         .hero-description {
             font-size: 18px;
             color: var(--gray);
-            max-width: 700px;
+            max-width: 720px;
             margin: 0 auto 32px;
-            line-height: 1.7;
+            line-height: 1.75;
         }
 
         /* ===== MAIN CONTENT STYLES ===== */
@@ -388,7 +443,7 @@
             padding: 24px;
             margin: 40px auto;
             border-radius: 12px;
-            max-width: 800px;
+            max-width: 820px;
             box-shadow: var(--shadow);
             animation: fadeIn 0.6s ease-out;
         }
@@ -415,7 +470,11 @@
         .data-notice p {
             color: #1976d2;
             margin-bottom: 12px;
-            line-height: 1.6;
+            line-height: 1.7;
+        }
+
+        .data-notice p:last-child {
+            margin-bottom: 0;
         }
 
         .data-notice a {
@@ -450,12 +509,6 @@
             height: 4px;
             background: var(--secondary);
             border-radius: 2px;
-        }
-
-        body.arabic .section-title::after {
-            left: auto;
-            right: 50%;
-            transform: translateX(50%);
         }
 
         /* ===== FEATURES GRID ===== */
@@ -500,6 +553,7 @@
             padding: 16px;
             background: rgba(44, 90, 160, 0.1);
             border-radius: 12px;
+            color: var(--primary);
         }
 
         .feature-card h3 {
@@ -511,36 +565,12 @@
 
         .feature-card p {
             color: var(--dark);
-            line-height: 1.7;
+            line-height: 1.75;
         }
 
-        /* ===== TECHNOLOGY BADGES ===== */
-        .tech-badges {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 15px;
-        }
-
-        .tech-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            background: var(--light);
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 500;
-            color: var(--dark);
-        }
-
-        .tech-badge i {
-            font-size: 14px;
-        }
-
-        /* ===== SYSTEM REQUIREMENTS TABLE ===== */
+        /* ===== SYSTEM REQUIREMENTS / TARGETS TABLE ===== */
         .sys-req-container {
-            margin: 64px 0;
+            margin: 32px 0;
             overflow-x: auto;
         }
 
@@ -552,7 +582,7 @@
             border-radius: 12px;
             overflow: hidden;
             box-shadow: var(--shadow);
-            min-width: 700px;
+            min-width: 720px;
         }
 
         .sys-req-table thead th {
@@ -568,9 +598,12 @@
 
         body.arabic .sys-req-table thead th {
             text-align: right;
+            text-transform: none;
+            letter-spacing: 0;
         }
 
-        .sys-req-table thead th:first-child {
+        .sys-req-table thead th:first-child,
+        body.arabic .sys-req-table thead th:first-child {
             text-align: center;
         }
 
@@ -586,6 +619,8 @@
             font-weight: 700;
             color: var(--primary);
             text-align: center;
+            font-family: 'Consolas', 'Courier New', monospace;
+            direction: ltr;
         }
 
         .sys-req-table tbody tr:last-child td {
@@ -596,36 +631,10 @@
             background: rgba(44, 90, 160, 0.04);
         }
 
-        .tier-badge {
-            display: inline-block;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
-            color: white;
-        }
-
-        .tier-entry { background: #78909c; }
-        .tier-standard { background: #43a047; }
-        .tier-performance { background: #fb8c00; }
-        .tier-professional { background: #e53935; }
-
-        .sys-req-models {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 4px;
-            margin-top: 6px;
-        }
-
-        .model-tag {
-            display: inline-block;
-            background: var(--light);
-            padding: 3px 8px;
-            border-radius: 10px;
-            font-size: 11px;
-            font-weight: 500;
-            color: var(--primary);
-            font-family: 'Courier New', monospace;
+        .table-note {
+            margin-top: 16px;
+            color: var(--gray);
+            line-height: 1.75;
         }
 
         /* ===== WORKFLOW SECTION ===== */
@@ -636,7 +645,7 @@
 
         .workflow-steps {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 24px;
             margin-top: 48px;
         }
@@ -674,20 +683,7 @@
             opacity: 1;
         }
 
-        .step-number {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            background: var(--primary);
-            color: white;
-            border-radius: 50%;
-            font-weight: 700;
-            margin-bottom: 16px;
-            font-size: 18px;
-        }
-
+        .workflow-step h3,
         .workflow-step h4 {
             color: var(--primary);
             margin-bottom: 12px;
@@ -698,84 +694,29 @@
         .workflow-step p {
             color: var(--gray);
             font-size: 15px;
-            line-height: 1.6;
+            line-height: 1.7;
         }
 
-        /* ===== COURSES GRID ===== */
-        .courses-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 24px;
-            margin: 48px 0;
-        }
-
-        .course-card {
-            background: var(--white);
-            padding: 28px;
-            border-radius: 12px;
-            box-shadow: var(--shadow);
-            transition: var(--transition);
-            border-left: 4px solid var(--primary);
-            position: relative;
-        }
-
-        body.arabic .course-card {
-            border-left: none;
-            border-right: 4px solid var(--primary);
-        }
-
-        .course-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-        }
-
-        .course-badge {
-            display: inline-block;
-            background: var(--primary);
-            color: white;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 600;
-            margin-bottom: 12px;
-        }
-
-        .course-card.post-foundation .course-badge {
-            background: var(--secondary);
-        }
-
-        .course-card h4 {
-            color: var(--primary);
-            margin-bottom: 8px;
-            font-size: 20px;
-            font-weight: 700;
-        }
-
-        .course-card p {
-            color: var(--gray);
+        /* ===== QUICK START CODE BLOCK ===== */
+        .cli-block {
+            font-family: 'Consolas', 'Courier New', monospace;
             font-size: 14px;
-        }
-
-        .criteria-list {
-            margin-top: 16px;
-            padding-top: 16px;
-            border-top: 1px solid var(--light);
-        }
-
-        .criteria-list span {
-            display: inline-block;
             background: var(--light);
-            padding: 4px 10px;
-            border-radius: 15px;
-            font-size: 12px;
-            margin: 3px;
             color: var(--dark);
+            padding: 16px 18px;
+            border-radius: 8px;
+            line-height: 1.85;
+            margin: 14px 0;
+            overflow-x: auto;
+            direction: ltr;
+            text-align: left;
+            border-left: 3px solid var(--primary);
         }
 
         /* ===== CTA SECTION ===== */
         .cta-section {
             text-align: center;
-            padding: 64px 0;
+            padding: 64px 24px;
             background: linear-gradient(135deg, var(--light) 0%, rgba(44, 90, 160, 0.1) 100%);
             border-radius: 12px;
             margin: 64px 0;
@@ -792,22 +733,29 @@
         .cta-subtitle {
             color: var(--gray);
             font-size: 18px;
-            max-width: 600px;
+            max-width: 680px;
             margin: 0 auto 32px;
-            line-height: 1.7;
+            line-height: 1.75;
+        }
+
+        .cta-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
         }
 
         .cta-button {
             display: inline-flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
             color: white;
-            padding: 16px 32px;
+            padding: 15px 30px;
             border-radius: 50px;
             text-decoration: none;
             font-weight: 600;
-            font-size: 18px;
+            font-size: 17px;
             transition: var(--transition);
             box-shadow: 0 4px 15px rgba(44, 90, 160, 0.3);
             border: none;
@@ -822,7 +770,6 @@
         .cta-button.secondary {
             background: linear-gradient(135deg, var(--secondary) 0%, #d9b237 100%);
             box-shadow: 0 4px 15px rgba(201, 162, 39, 0.3);
-            margin-left: 12px;
         }
 
         .cta-button.secondary:hover {
@@ -856,12 +803,13 @@
         .footer-email:hover {
             color: var(--secondary);
         }
-        
+
         .footer a {
             color: var(--primary);
             text-decoration: none;
             transition: var(--transition);
         }
+
         .footer a:hover {
             color: var(--secondary);
             text-decoration: underline;
@@ -869,10 +817,16 @@
 
         .footer-links {
             display: flex;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .footer-links .lang-en,
+        .footer-links .lang-ar {
+            display: flex;
             gap: 15px;
             flex-wrap: wrap;
             justify-content: center;
-            margin-top: 10px;
         }
 
         .footer-links a {
@@ -883,13 +837,13 @@
         .footer-links a:not(:last-child)::after {
             content: '|';
             position: absolute;
-            right: -5px;
+            right: -9px;
             color: var(--gray);
         }
 
         body.arabic .footer-links a:not(:last-child)::after {
             right: auto;
-            left: -5px;
+            left: -9px;
         }
 
         /* ===== ANIMATIONS ===== */
@@ -903,34 +857,15 @@
         .feature-card:nth-child(3) { animation-delay: 0.3s; }
 
         /* ===== LANGUAGE LOGIC ===== */
-        .lang-en { display: block; }
-        .lang-ar { display: none; }
-        
-        .data-notice h4.lang-en { display: flex; }
-        .data-notice h4.lang-ar { display: none; }
-        
-        .footer-content > div > .lang-en { display: inline; }
-        .footer-content > div > .lang-ar { display: none; }
-        
-        body.arabic .lang-en { display: none; }
-        body.arabic .lang-ar { display: block; }
-        
-        body.arabic .data-notice h4.lang-en { display: none; }
-        body.arabic .data-notice h4.lang-ar { display: flex; }
-        
-        body.arabic .footer-content > div > .lang-en { display: none; }
-        body.arabic .footer-content > div > .lang-ar { display: inline; }
+        .lang-ar { display: none !important; }
 
-        body.arabic .hero h1.lang-ar,
-        body.arabic .hero .hero-subtitle.lang-ar {
-            text-align: center;
-        }
+        body.arabic .lang-en { display: none !important; }
+        body.arabic .lang-ar { display: block !important; }
 
-        body.arabic .footer,
-        body.arabic .footer-content,
-        body.arabic .footer-content > div {
-            text-align: center;
-        }
+        body.arabic span.lang-ar { display: inline !important; }
+        body.arabic nav a.lang-ar { display: inline-block !important; }
+        body.arabic .data-notice h4.lang-ar { display: flex !important; }
+        body.arabic .footer-links .lang-ar { display: flex !important; }
 
         /* ===== RESPONSIVE DESIGN ===== */
         @media (max-width: 1024px) {
@@ -938,18 +873,10 @@
                 flex-direction: column;
                 text-align: center;
             }
-            
-            .header-text {
-                text-align: center;
-            }
-            
+
+            .header-text,
             body.arabic .header-text {
                 text-align: center;
-            }
-
-            .cta-button.secondary {
-                margin-left: 0;
-                margin-top: 12px;
             }
         }
 
@@ -957,52 +884,52 @@
             nav ul {
                 gap: 20px;
             }
-            
+
             h1 {
                 font-size: 2.2em;
             }
-            
+
             .tagline {
                 font-size: 1.1em;
             }
-            
+
             .header-photo {
                 width: 150px;
                 height: 150px;
             }
-            
-            .hero h1 { font-size: 36px; }
-            .hero-subtitle { font-size: 20px; }
+
+            .hero h1 { font-size: 34px; }
+            .hero-subtitle { font-size: 19px; }
             .section-title { font-size: 28px; }
-            
+
             .features-grid,
-            .workflow-steps,
-            .courses-grid {
+            .workflow-steps {
                 grid-template-columns: 1fr;
             }
-            
+
             .language-toggle {
                 top: 16px;
                 right: 16px;
             }
-            
+
             .app-logo-container {
                 width: 140px;
                 height: 140px;
                 margin-bottom: 30px;
             }
-            
-            .footer-links {
+
+            .footer-links .lang-en,
+            .footer-links .lang-ar {
                 flex-direction: column;
                 gap: 8px;
             }
-            
+
             .footer-links a:not(:last-child)::after {
                 display: none;
             }
 
             .sys-req-container {
-                margin: 40px 0;
+                margin: 24px 0;
             }
         }
 
@@ -1012,27 +939,27 @@
                 gap: 20px;
                 padding: 20px;
             }
-            
+
             h1 {
                 font-size: 1.8em;
             }
-            
+
             .header-photo {
                 width: 130px;
                 height: 130px;
             }
-            
-            .hero h1 { font-size: 28px; }
+
+            .hero h1 { font-size: 27px; }
             .hero-description { font-size: 16px; }
-            
+
             .feature-card {
                 padding: 24px;
             }
-            
+
             .container {
                 padding: 0 16px;
             }
-            
+
             .app-logo-container {
                 width: 120px;
                 height: 120px;
@@ -1045,8 +972,8 @@
 <body>
     <!-- Language Toggle -->
     <div class="language-toggle">
-        <button id="lang-en" class="active">English</button>
-        <button id="lang-ar">العربية</button>
+        <button id="lang-en" class="active" aria-pressed="true">English</button>
+        <button id="lang-ar" aria-pressed="false">العربية</button>
     </div>
 
     <!-- Header Section -->
@@ -1054,10 +981,10 @@
         <div class="container header-content">
             <div class="header-text">
                 <h1 class="lang-en">OmniTeX</h1>
-                <h1 class="lang-ar">أومني تِك</h1>
+                <h1 class="lang-ar">OmniTeX (أومني تِكس)</h1>
 
                 <p class="tagline lang-en">Word manuscripts in. Submission-ready LaTeX out.</p>
-                <p class="tagline lang-ar">مخطوطات Word تدخل، وLaTeX جاهز للنشر يخرج.</p>
+                <p class="tagline lang-ar">مخطوطات Word في المدخل، وملفات LaTeX جاهزة للتقديم العلمي في المخرج.</p>
 
                 <p class="institution-name lang-en">
                     <i class="fas fa-code-branch"></i> Free &amp; Open Source (MIT)<br>
@@ -1065,7 +992,7 @@
                 </p>
                 <p class="institution-name lang-ar">
                     <i class="fas fa-code-branch"></i> مجاني ومفتوح المصدر (MIT)<br>
-                    مشروع برمجيات بحثية مستقل
+                    مشروع برمجي بحثي مستقل
                 </p>
             </div>
 
@@ -1101,29 +1028,31 @@
                     </div>
                 </div>
 
-                <div class="release-badge lang-en">Latest Release &middot; v0.1.0</div>
-                <div class="release-badge lang-ar">أحدث إصدار &middot; v0.1.0</div>
+                <div class="release-badge">
+                    <span class="lang-en">Latest Release &middot; v0.1.0</span>
+                    <span class="lang-ar">أحدث إصدار &middot; v0.1.0</span>
+                </div>
 
                 <h1 class="lang-en">OmniTeX: Convert Word Manuscripts to Submission-Ready LaTeX</h1>
-                <h1 class="lang-ar">أومني تِك: تحويل مخطوطات Word إلى LaTeX جاهز للنشر</h1>
+                <h1 class="lang-ar">OmniTeX: تحويل مخطوطات Word إلى ملفات LaTeX جاهزة للتقديم العلمي</h1>
 
                 <div class="hero-subtitle lang-en">Zero Network &bull; Deterministic Exports &bull; Full Conversion Ledger &bull; MIT</div>
-                <div class="hero-subtitle lang-ar">بلا اتصال بالإنترنت &bull; تصدير حتمي &bull; سجل تحويل كامل &bull; رخصة MIT</div>
+                <div class="hero-subtitle lang-ar">بلا اتصال بالشبكة &bull; مخرجات حتمية متطابقة &bull; سجل تحويل شامل &bull; رخصة MIT</div>
 
-                <div style="font-size: 15px; font-weight: 600; color: var(--primary); margin-top: -8px; margin-bottom: 24px; opacity: 0.85;">
+                <div class="hero-developer">
                     <span class="lang-en"><i class="fas fa-user-graduate" style="margin-right: 6px; color: var(--accent);"></i>Developed by: Dr. Waleed Mandour (2026)</span>
                     <span class="lang-ar"><i class="fas fa-user-graduate" style="margin-left: 6px; color: var(--accent);"></i>تطوير: د. وليد مندور (2026)</span>
                 </div>
 
                 <div class="hero-badges">
-                    <span class="hero-badge"><i class="fas fa-wifi" style="opacity:0.4;"></i> Zero Network</span>
-                    <span class="hero-badge"><i class="fas fa-shield-alt"></i> Bounded-Safe Parser</span>
-                    <span class="hero-badge"><i class="fas fa-balance-scale"></i> Deterministic Exports</span>
-                    <span class="hero-badge"><i class="fas fa-book"></i> 6 Citation Families</span>
-                    <span class="hero-badge"><i class="fas fa-square-root-alt"></i> OMML &rarr; LaTeX Math</span>
-                    <span class="hero-badge"><i class="fas fa-university"></i> 7 Journal Targets</span>
-                    <span class="hero-badge"><i class="fab fa-github"></i> Open Source (MIT)</span>
-                    <span class="hero-badge"><i class="fas fa-desktop"></i> Desktop app (pre-release)</span>
+                    <span class="hero-badge"><i class="fas fa-wifi" style="opacity:0.45;"></i><span class="lang-en">Zero Network</span><span class="lang-ar">دون اتصال بالشبكة</span></span>
+                    <span class="hero-badge"><i class="fas fa-shield-alt"></i><span class="lang-en">Bounded-Safe Parser</span><span class="lang-ar">محلّل آمن مقيّد الحدود</span></span>
+                    <span class="hero-badge"><i class="fas fa-balance-scale"></i><span class="lang-en">Deterministic Exports</span><span class="lang-ar">تصدير حتمي متطابق</span></span>
+                    <span class="hero-badge"><i class="fas fa-book"></i><span class="lang-en">6 Citation Families</span><span class="lang-ar">6 منظومات استشهاد مرجعي</span></span>
+                    <span class="hero-badge"><i class="fas fa-square-root-alt"></i><span class="lang-en">OMML &rarr; LaTeX Math</span><span class="lang-ar">معادلات OMML &larr; LaTeX</span></span>
+                    <span class="hero-badge"><i class="fas fa-university"></i><span class="lang-en">7 Journal Targets</span><span class="lang-ar">7 قوالب لمجلات علمية</span></span>
+                    <span class="hero-badge"><i class="fab fa-github"></i><span class="lang-en">Open Source (MIT)</span><span class="lang-ar">مفتوح المصدر (MIT)</span></span>
+                    <span class="hero-badge"><i class="fas fa-desktop"></i><span class="lang-en">Desktop app (pre-release)</span><span class="lang-ar">تطبيق سطح المكتب (إصدار تمهيدي)</span></span>
                 </div>
 
                 <div>
@@ -1137,13 +1066,14 @@
                         the manuscript never leaves the machine.
                     </p>
                     <p class="hero-description lang-ar">
-                        يقرأ أومني تِك مخطوطة بحثية بتنسيق Word (<code>.docx</code>) ويُنتج مشروع LaTeX جاهزاً للترجمة وموجّهاً لمجلة
-                        النشر — <code>main.tex</code> و<code>refs.bib</code> والصور وملف مضغوط قابل لإعادة الإنتاج وتقرير تحويل كامل.
-                        يقرأ ما خزّنه Word فعلاً: أنماط العناوين، رموز الحقول، بيانات إضافات الاستشهاد (Mendeley وZotero وEndNote
-                        ومصادر Word)، معادلات OMML، وXML الترقيم، وتتبع التغييرات. وكل ما لا يمكن تحويله بثقة يصبح عنصراً نائباً
-                        معلّماً بوضوح مع صف "ماذا تفعل" في تقرير التحويل — لا فقدان صامت أبداً ولا تخمين مُختلق. كما أن الأداة
-                        <strong>تعمل دون اتصال بالكامل</strong>: لا بحث خارجي، ولا استدعاءات ذكاء اصطناعي، ولا تتبع — فالمخطوطة
-                        لا تغادر جهازك.
+                        يقرأ <strong>OmniTeX</strong> المخطوطات البحثية بصيغة Word (<code>.docx</code>) ليُنتج مشروع LaTeX قابلاً
+                        للتصريف ومُعدّاً وفق قالب المجلة المستهدفة — متضمناً <code>main.tex</code>، و<code>refs.bib</code>،
+                        والأشكال، وملفاً مضغوطاً قابلاً لإعادة الإنتاج، وتقريراً تفصيلياً للتحويل. يقرأ البرنامج ما خزّنه Word فعلياً:
+                        أنماط العناوين، ورموز الحقول، وبيانات إضافات الاستشهاد المرجعي (Mendeley وZotero وEndNote ومصادر Word)،
+                        ومعادلات OMML، وبنية XML للترقيم، وتتبع التغييرات. وكل عنصر لا يمكن تحويله بثقة تامة يتحوّل إلى عنصر بديل
+                        معلّم بوضوح مع بند «الإجراء المطلوب» في تقرير التحويل — دون فقدان صامت للمحتوى أو تخمين عشوائي إطلاقاً. كما
+                        يعمل البرنامج <strong>دون اتصال بالإنترنت بالكامل</strong>: بلا استعلامات خارجية، ولا استدعاءات ذكاء اصطناعي،
+                        ولا تتبع بيانات — فمخطوطتك لا تغادر جهازك أبداً.
                     </p>
                 </div>
             </div>
@@ -1152,7 +1082,7 @@
         <!-- Info Notice -->
         <div class="data-notice">
             <h4 class="lang-en"><i class="fas fa-file-word"></i> From .docx to Overleaf in one command</h4>
-            <h4 class="lang-ar"><i class="fas fa-file-word"></i> من .docx إلى Overleaf بأمر واحد</h4>
+            <h4 class="lang-ar"><i class="fas fa-file-word"></i> من ملف .docx إلى Overleaf بأمر واحد</h4>
 
             <p class="lang-en">
                 OmniTeX is a command-line converter built as a headless, DOM-free TypeScript core (it also powers the planned
@@ -1161,10 +1091,11 @@
                 Overleaf (<em>New Project &rarr; Upload Project</em>) or compile locally with tectonic / latexmk / pdflatex.
             </p>
             <p class="lang-ar">
-                أومني تِك محوّل سطر أوامر مبني على نواة TypeScript خالية من DOM (ستُبنى عليه واجهة سطح المكتب لاحقاً). أمرٌ واحد
-                يفحص الملف مسبقاً، ويحوّل المحتوى، ويفحص الناتج وفق قواعد مجلة الهدف، ثم يحزم <strong>ملف ZIP قابل لإعادة الإنتاج
-                ومتطابق بايت ببايت</strong> يمكن رفعه مباشرة إلى Overleaf (<em>New Project &rarr; Upload Project</em>) أو ترجمته محلياً
-                عبر tectonic أو latexmk أو pdflatex.
+                <strong>OmniTeX</strong> محوّل يعمل عبر سطر الأوامر، بُني على نواة TypeScript مستقلة خالية من DOM (وهي النواة نفسها
+                التي تشغّل واجهة سطح المكتب المخطط لها). يفحص أمرٌ واحد الملف مسبقاً، ويحوّل المحتوى، ويدقّق المخرجات وفق قواعد
+                المجلة المستهدفة، ثم يحزم <strong>ملف ZIP متطابقاً بايتاً ببايت وقابلاً لإعادة الإنتاج</strong> يمكنك رفعه مباشرة إلى
+                Overleaf (<em>New Project &rarr; Upload Project</em>) أو تصريفه محلياً عبر <code>tectonic</code> أو
+                <code>latexmk</code> أو <code>pdflatex</code>.
             </p>
 
             <p class="lang-en" style="font-weight: 600;">
@@ -1183,13 +1114,13 @@
                 <div class="feature-card">
                     <div class="feature-icon"><i class="fas fa-wifi"></i></div>
                     <h3 class="lang-en">Privacy First, Zero Network</h3>
-                    <h3 class="lang-ar">الخصوصية أولاً، بلا إنترنت</h3>
+                    <h3 class="lang-ar">الخصوصية أولاً، بلا اتصال شبكي</h3>
                     <p class="lang-en">The core contains <strong>no HTTP client at all</strong> — no Crossref lookups, no AI calls, no
                     telemetry, no update checks. Your manuscript is parsed on your machine and never leaves it. Opt-in network
                     features (planned) will be separate, consent-gated modules.</p>
-                    <p class="lang-ar">لا يحتوي نواة الأداة على <strong>أي عميل HTTP</strong> — لا بحث في Crossref، ولا استدعاءات ذكاء
-                    اصطناعي، ولا تتبع، ولا فحص تحديثات. تُحلَّل المخطوطة على جهازك ولا تغادره أبداً. والميزات الشبكية الاختيارية
-                    المخططة ستكون وحدات منفصلة بموافقة صريحة.</p>
+                    <p class="lang-ar">لا تحتوي نواة الأداة على <strong>أي عميل HTTP إطلاقاً</strong> — لا استعلامات في Crossref، ولا
+                    استدعاءات ذكاء اصطناعي، ولا تتبع للبيانات، ولا فحص للتحديثات. تُحلَّل مخطوطتك محلياً على جهازك ولا تغادره أبداً.
+                    أما الميزات الشبكية الاختيارية المخططة فستكون وحدات منفصلة لا تعمل إلا بموافقة صريحة.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
@@ -1198,20 +1129,20 @@
                     <p class="lang-en">Untrusted documents are opened inside a bounded reader: declared-size and compression-ratio
                     bomb checks, no DTDs, no external entities, depth and node caps, symlink and traversal rejection — and
                     <code>vbaProject.bin</code> is detected but never parsed or executed.</p>
-                    <p class="lang-ar">تُفتح المستندات غير الموثوقة داخل قارئ محدود الحدود: فحص الأحجام المعلنة ونِسب الضغط، بلا DTD،
-                    وبلا كيانات خارجية، مع سقوف للعمق وعدد العناصر، ورفض الروابط الرمزية ومسارات التجاوز — ولا يُقرأ ملف
-                    <code>vbaProject.bin</code> ولا يُنفَّذ، بل يُكتشف وجوده فقط.</p>
+                    <p class="lang-ar">تُفتح المستندات غير الموثوقة داخل قارئ مقيّد الحدود الآمنة: التحقق من الأحجام المعلنة ونِسب
+                    الضغط لمنع قنابل الضغط، ومنع تعريفات DTD والكيانات الخارجية، ووضع حدود قصوى لعمق التداخل وعدد العُقد، ورفض الروابط
+                    الرمزية ومحاولات اجتياز المسارات — كما يُرصد وجود ملف الماكرو <code>vbaProject.bin</code> دون قراءته أو تنفيذه إطلاقاً.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon"><i class="fas fa-balance-scale"></i></div>
                     <h3 class="lang-en">Honest by Design</h3>
-                    <h3 class="lang-ar">صدق التصميم</h3>
+                    <h3 class="lang-ar">الشفافية والموثوقية بالتصميم</h3>
                     <p class="lang-en">Every source element is accounted for in a conversion ledger. Unsure values stay literal and
                     flagged; missing fields stay missing; unknown math becomes a <code>⟦FORMULA⟧</code> placeholder — never a best
                     guess. The report tells you exactly what changed, what needs review, and how to fix it in Word.</p>
-                    <p class="lang-ar">كل عنصر في المصدر مسجَّل في سجل التحويل. القيم غير المؤكدة تبقى حرفية ومعلَّمة، والحقول
-                    المفقودة تبقى مفقودة، والرياضيات المجهولة تصبح عنصراً نائباً <code>⟦FORMULA⟧</code> — بلا تخمين. ويخبرك التقرير
-                    بدقة بما تغيّر، وما يحتاج مراجعة، وكيف تصلحه في Word.</p>
+                    <p class="lang-ar">يُوثَّق كل عنصر في المستند المصدر ضمن سجل التحويل. القيم غير المؤكدة تبقى حرفية مع وضع علامة
+                    مراجعة، والحقول المفقودة تبقى مفقودة، والمعادلات غير المدعومة تصبح عنصراً بديلاً <code>⟦FORMULA⟧</code> — دون
+                    تخمين أو اختلاق. ويوضح لك التقرير بدقة ما تغيّر، وما يحتاج إلى مراجعة، وكيفية معالجته في Word.</p>
                 </div>
             </div>
         </section>
@@ -1219,57 +1150,62 @@
         <!-- Core Features -->
         <section>
             <h2 class="section-title lang-en">What Converts</h2>
-            <h2 class="section-title lang-ar">ما الذي يُحوَّل</h2>
+            <h2 class="section-title lang-ar">نطاق التحويل المدعوم</h2>
             <div class="features-grid">
                 <div class="feature-card">
                     <div class="feature-icon"><i class="fas fa-book"></i></div>
                     <h3 class="lang-en">Citations — Six Families</h3>
-                    <h3 class="lang-ar">الاستشهادات — ست عائلات</h3>
+                    <h3 class="lang-ar">الاستشهادات المرجعية — ست منظومات</h3>
                     <p class="lang-en">Mendeley Cite, legacy Mendeley, Zotero, EndNote (best effort), Word sources, and typed
                     <code>[1]</code> / author&ndash;year text. Records are decoded from the plugin payloads, merged by identity
                     (DOI &rarr; PMID &rarr; arXiv &rarr; ISBN &rarr; text), given deterministic cite keys stored in
                     <code>omnitex.lock.json</code>, and rebuilt as <code>refs.bib</code>. Edited citations are flagged for review.</p>
-                    <p class="lang-ar">Mendeley Cite وMendeley القديم وZotero وEndNote (بأفضل جهد) ومصادر Word والنص المكتوب يدوياً
-                    <code>[1]</code> أو (المؤلف، السنة). تُستخرج السجلات من بيانات الإضافات، وتُدمج بالهوية (DOI ثم PMID ثم arXiv ثم
-                    ISBN ثم النص)، وتُمنح مفاتيح استشهاد حتمية تُحفظ في <code>omnitex.lock.json</code>، وتُعاد بناءها في
-                    <code>refs.bib</code>، مع تمييز الاستشهادات المعدَّلة للمراجعة.</p>
+                    <p class="lang-ar">يدعم Mendeley Cite، وMendeley التقليدي، وZotero، وEndNote (بأقصى دقة ممكنة)، ومصادر Word
+                    المدمجة، والاستشهادات المكتوبة يدوياً بصيغة <code>[1]</code> أو (المؤلف، السنة). تُستخلص السجلات من بيانات
+                    الإضافات، وتُدمج وفق الهوية المعيارية (DOI ثم PMID ثم arXiv ثم ISBN ثم النص)، وتُمنح مفاتيح استشهاد حتمية تُحفظ
+                    في <code>omnitex.lock.json</code>، ويُعاد بناؤها في ملف <code>refs.bib</code>، مع تمييز الاستشهادات المعدَّلة يدوياً
+                    للمراجعة.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon"><i class="fas fa-sitemap"></i></div>
                     <h3 class="lang-en">Structure &amp; Front Matter</h3>
-                    <h3 class="lang-ar">البنية والمقدمة</h3>
+                    <h3 class="lang-ar">البنية والبيانات الافتتاحية (Front Matter)</h3>
                     <p class="lang-en">Heading styles (English, Chinese, Arabic style names) become sections; bold-only lines are
                     promoted with review flags. Title, authors (particles preserved), affiliations (with a country lookup table),
                     abstract, keywords, article type, and corresponding author are recovered from the first-page layout — unsure
                     values stay literal. Tracked changes flatten to the final view; comments are dropped with ledger rows.</p>
-                    <p class="lang-ar">تتحول أنماط العناوين (بأسمائها الإنجليزية والصينية والعربية) إلى أقسام، وتُرقّى الأسطر الغامقة
-                    مع أعلام مراجعة. ويُستخرج العنوان والمؤلفون (مع حفظ أدوات التعريف) والانتماءات المؤسسية (مع جدول بحث الدول)
-                    والملخص والكلمات المفتاحية ونوع المقال والمؤلف المراسل من تصميم الصفحة الأولى — والقيم غير المؤكدة تبقى حرفية.
-                    وتُسوّى تتبع التغييرات إلى العرض النهائي، وتُحذف التعليقات مع تسجيل ذلك في السجل.</p>
+                    <p class="lang-ar">تتحوّل أنماط العناوين (بأسمائها الإنجليزية والصينية والعربية) إلى أقسام، وتُرقّى الأسطر الغامقة
+                    المنفردة إلى عناوين مع وضع علامات للمراجعة. ويُستخلص العنوان، وأسماء المؤلفين (مع حفظ سوابق الأسماء وجزيئاتها)،
+                    والانتماءات المؤسسية (بدعم جدول بحث للدول)، والملخص، والكلمات المفتاحية، ونوع المقال، والمؤلف المراسل من تصميم
+                    الصفحة الأولى — مع إبقاء القيم غير المؤكدة حرفية. كما تُدمج تعديلات تتبع التغييرات إلى العرض النهائي، وتُحذف
+                    التعليقات مع توثيقها في سجل التحويل.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon"><i class="fas fa-square-root-alt"></i></div>
                     <h3 class="lang-en">Equations (OMML &rarr; LaTeX)</h3>
-                    <h3 class="lang-ar">المعادلات (OMML إلى LaTeX)</h3>
+                    <h3 class="lang-ar">المعادلات (من OMML إلى LaTeX)</h3>
                     <p class="lang-en">Modern Word equations convert to native LaTeX math: fractions, scripts, radicals, n-ary
                     operators with limits, matrices, equation arrays, delimiters, accents, and the full math-alphanumeric Unicode
                     range. Legacy OLE objects (MathType, Equation Editor) become clearly marked placeholders with the original
                     preview preserved in <code>originals/</code>.</p>
-                    <p class="lang-ar">تتحول معادلات Word الحديثة إلى رياضيات LaTeX أصلية: الكسور والأسس والجذور والعمليات الن-ية
-                    بحدودها والمصفوفات ومصفوفات المعادلات والمُحوّلات والرموز الزخرفية وكامل مدى الرموز الرياضية الموحّدة. وتصبح
-                    كائنات OLE القديمة (MathType ومحرر المعادلات) عناصر نائبة معلَّمة مع حفظ المعاينة الأصلية في <code>originals/</code>.</p>
+                    <p class="lang-ar">تتحوّل معادلات Word الحديثة إلى صيغ رياضية أصلية في LaTeX: الكسور، والأسس والأدلة السفلية،
+                    والجذور، والمؤثرات النونية (مثل المجموع والتكامل) بحدودها، والمصفوفات، ومصفوفات المعادلات، والمحدِّدات والأقواس،
+                    وعلامات التشكيل الرياضية، وكامل نطاق المحارف الرياضية الأبجدية الرقمية في Unicode. أما كائنات OLE القديمة (MathType
+                    ومحرر المعادلات التقليدي) فتتحوّل إلى عناصر بديلة معلّمة بوضوح مع حفظ صورتها الأصلية في مجلد
+                    <code>originals/</code>.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon"><i class="fas fa-image"></i></div>
                     <h3 class="lang-en">Figures &amp; Metadata</h3>
-                    <h3 class="lang-ar">الصور والبيانات الوصفية</h3>
+                    <h3 class="lang-ar">الأشكال والبيانات الوصفية</h3>
                     <p class="lang-en">PNG and JPEG pass through byte-identical after metadata stripping (privacy); BMP converts to
                     PNG; EMF/WMF/SVG/TIFF become placeholders with the originals preserved. Drawing extents become
                     <code>width=fraction\linewidth</code> with 3 decimals, crops become <code>trim</code>, rotation becomes
                     <code>angle</code>.</p>
-                    <p class="lang-ar">تمر صيغتا PNG وJPEG بايت ببايت بعد تنظيف البيانات الوصفية (لأجل الخصوصية)، وتتحول BMP إلى PNG،
-                    وتصبح EMF/WMF/SVG/TIFF عناصر نائبة مع حفظ الأصول. وتتحول أبعاد الرسم إلى <code>width=fraction\linewidth</code> بثلاث
-                    منازل عشرية، والقصوص إلى <code>trim</code>، والدوران إلى <code>angle</code>.</p>
+                    <p class="lang-ar">تمر صور PNG وJPEG متطابقة بايتاً ببايت بعد إزالة البيانات الوصفية (حمايةً للخصوصية)، وتتحوّل صور
+                    BMP إلى PNG، بينما تتحوّل صيغ EMF/WMF/SVG/TIFF إلى عناصر بديلة مع حفظ الملفات الأصلية. كما تُحوَّل أبعاد الرسومات إلى
+                    <code>width=fraction\linewidth</code> بثلاث منازل عشرية، وعمليات القص إلى <code>trim</code>، والدوران إلى
+                    <code>angle</code>.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon"><i class="fas fa-table"></i></div>
@@ -1278,20 +1214,22 @@
                     <p class="lang-en">Word grids become booktabs LaTeX by default, long tables become <code>xltabular</code>, merged
                     cells become <code>\multicolumn</code>/<code>\multirow</code>, and column widths become <code>p{…}</code> fractions of
                     <code>\textwidth</code>. Nested tables flatten into the parent cell with a ledger row.</p>
-                    <p class="lang-ar">تتحول جداول Word إلى LaTeX بأسلوب booktabs افتراضياً، وتصبح الجداول الطويلة
-                    <code>xltabular</code>، وتتحول الخلايا المدمجة إلى <code>\multicolumn</code>/<code>\multirow</code>، وأعرض الأعمدة إلى كسور
-                    <code>p{…}</code> من <code>\textwidth</code>. وتُسطَّح الجداول المتداخلة في الخلية الأم مع تسجيل ذلك في السجل.</p>
+                    <p class="lang-ar">تتحوّل جداول Word إلى جداول LaTeX بنمط <code>booktabs</code> افتراضياً، وتتحوّل الجداول الطويلة
+                    إلى <code>xltabular</code>، والخلايا المدمجة إلى <code>\multicolumn</code> و<code>\multirow</code>، وعروض الأعمدة إلى
+                    كسور <code>p{…}</code> من <code>\textwidth</code>. أما الجداول المتداخلة فتُسطَّح داخل الخلية الأم مع تسجيل ذلك
+                    في سجل التحويل.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon"><i class="fas fa-clipboard-check"></i></div>
                     <h3 class="lang-en">Pre-Flight &amp; Lint</h3>
-                    <h3 class="lang-ar">الفحص المسبق والفحص النهائي</h3>
+                    <h3 class="lang-ar">الفحص المسبق والتدقيق اللاحق</h3>
                     <p class="lang-en">Before converting, a pre-flight scan reports every area of concern in plain language — what
                     OmniTeX will do, and what you can fix in Word first — with a low/medium/high forecast. After rendering, target
                     lint rules check engine requirements, table packages, class files and right-to-left content.</p>
-                    <p class="lang-ar">قبل التحويل، يفحص الفحص المسبق كل منطقة مثيرة للاهتمام بلغة واضحة — ما سيفعله أومني تِك، وما
-                    يمكنك إصلاحه في Word أولاً — مع توقع منخفض/متوسط/مرتفع. وبعد التصيير تتحقق قواعد الفحص من متطلبات المحرك
-                    وحزم الجداول وملفات الأصناف والمحتوى من اليمين إلى اليسار.</p>
+                    <p class="lang-ar">قبل بدء التحويل، يقدّم الفحص المسبق تقريراً بلغة واضحة حول كل موضع يستدعي الانتباه — ما سيفعله
+                    OmniTeX وما يُفضّل إصلاحه في Word أولاً — مع تقدير لمستوى التعقيد (منخفض / متوسط / مرتفع). وبعد توليد الكود،
+                    تتحقق قواعد التدقيق من متطلبات محرك التصريف، وحزم الجداول، وملفات الأصناف (Class files)، والمحتوى المكتوب من اليمين
+                    إلى اليسار.</p>
                 </div>
             </div>
         </section>
@@ -1299,129 +1237,117 @@
         <!-- Journal Targets -->
         <section>
             <h2 class="section-title lang-en">Journal Targets</h2>
-            <h2 class="section-title lang-ar">قوالب المجلات</h2>
-            <table class="sys-req-table">
-                <thead>
-                    <tr>
-                        <th class="lang-en">Target</th>
-                        <th class="lang-ar">القالب</th>
-                        <th class="lang-en">Engine</th>
-                        <th class="lang-ar">المحرك</th>
-                        <th class="lang-en">Class file</th>
-                        <th class="lang-ar">ملف الصنف</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>generic-article</td>
-                        <td class="lang-en">Journal-agnostic (default)</td>
-                        <td class="lang-ar">لأي مجلة (الافتراضي)</td>
-                        <td>pdflatex</td>
-                        <td class="lang-en">Bundled (article)</td>
-                        <td class="lang-ar">مرفق (article)</td>
-                    </tr>
-                    <tr>
-                        <td>acmart</td>
-                        <td class="lang-en">ACM</td>
-                        <td class="lang-ar">ACM</td>
-                        <td>XeLaTeX</td>
-                        <td class="lang-en">Bundled (LPPL 1.3c)</td>
-                        <td class="lang-ar">مرفق (LPPL 1.3c)</td>
-                    </tr>
-                    <tr>
-                        <td>elsarticle</td>
-                        <td class="lang-en">Elsevier</td>
-                        <td class="lang-ar">إلسفير</td>
-                        <td>pdflatex</td>
-                        <td class="lang-en">Bundled (LPPL 1.3)</td>
-                        <td class="lang-ar">مرفق (LPPL 1.3)</td>
-                    </tr>
-                    <tr>
-                        <td>sn-jnl</td>
-                        <td class="lang-en">Springer Nature</td>
-                        <td class="lang-ar">سبرينغر نيتشر</td>
-                        <td>pdflatex</td>
-                        <td class="lang-en">Bring-your-own (from the author pack)</td>
-                        <td class="lang-ar">يُرفق من حزمة المؤلف</td>
-                    </tr>
-                    <tr>
-                        <td>interact</td>
-                        <td class="lang-en">Taylor &amp; Francis</td>
-                        <td class="lang-ar">تايلور وفرانسيس</td>
-                        <td>pdflatex</td>
-                        <td class="lang-en">Bring-your-own only (licensing, E6)</td>
-                        <td class="lang-ar">يُرفق فقط (أسباب الترخيص)</td>
-                    </tr>
-                    <tr>
-                        <td>softwarex</td>
-                        <td class="lang-en">SoftwareX (Elsevier)</td>
-                        <td class="lang-ar">سوفتوير إكس (إلسفير)</td>
-                        <td>pdflatex</td>
-                        <td class="lang-en">Bundled (elsarticle, authoryear + \journal{SoftwareX})</td>
-                        <td class="lang-ar">مرفق (elsarticle، سنة المؤلف)</td>
-                    </tr>
-                    <tr>
-                        <td>lre</td>
-                        <td class="lang-en">Language Resources and Evaluation (Springer)</td>
-                        <td class="lang-ar">لغة الموارد والتقييم (سبرينغر)</td>
-                        <td>pdflatex</td>
-                        <td class="lang-en">Bring-your-own (sn-jnl + APA 7 sn-apa references)</td>
-                        <td class="lang-ar">يُرفق من حزمة المؤلف (sn-jnl + مراجع APA 7)</td>
-                    </tr>
-                </tbody>
-            </table>
-            <p class="lang-en" style="margin-top: 16px; color: var(--gray);">
+            <h2 class="section-title lang-ar">قوالب المجلات المستهدفة</h2>
+            <div class="sys-req-container">
+                <table class="sys-req-table">
+                    <thead>
+                        <tr>
+                            <th><span class="lang-en">Target</span><span class="lang-ar">القالب الهدف</span></th>
+                            <th><span class="lang-en">Journal / Publisher</span><span class="lang-ar">المجلة / الناشر</span></th>
+                            <th><span class="lang-en">Engine</span><span class="lang-ar">المحرك</span></th>
+                            <th><span class="lang-en">Class file</span><span class="lang-ar">ملف الصنف (Class)</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>generic-article</td>
+                            <td><span class="lang-en">Journal-agnostic (default)</span><span class="lang-ar">مقال عام مستقل عن المجلة (الافتراضي)</span></td>
+                            <td>pdflatex</td>
+                            <td><span class="lang-en">Bundled (<code>article</code>)</span><span class="lang-ar">مرفق (<code>article</code>)</span></td>
+                        </tr>
+                        <tr>
+                            <td>acmart</td>
+                            <td><span class="lang-en">ACM</span><span class="lang-ar">ACM</span></td>
+                            <td>XeLaTeX</td>
+                            <td><span class="lang-en">Bundled (LPPL 1.3c)</span><span class="lang-ar">مرفق (LPPL 1.3c)</span></td>
+                        </tr>
+                        <tr>
+                            <td>elsarticle</td>
+                            <td><span class="lang-en">Elsevier</span><span class="lang-ar">إلسفير (Elsevier)</span></td>
+                            <td>pdflatex</td>
+                            <td><span class="lang-en">Bundled (LPPL 1.3)</span><span class="lang-ar">مرفق (LPPL 1.3)</span></td>
+                        </tr>
+                        <tr>
+                            <td>sn-jnl</td>
+                            <td><span class="lang-en">Springer Nature</span><span class="lang-ar">سبرينغر نيتشر (Springer Nature)</span></td>
+                            <td>pdflatex</td>
+                            <td><span class="lang-en">Bring-your-own (from the author pack)</span><span class="lang-ar">يُرفق من قِبل المؤلف (من حزمة المؤلف)</span></td>
+                        </tr>
+                        <tr>
+                            <td>interact</td>
+                            <td><span class="lang-en">Taylor &amp; Francis</span><span class="lang-ar">تايلور وفرانسيس (Taylor &amp; Francis)</span></td>
+                            <td>pdflatex</td>
+                            <td><span class="lang-en">Bring-your-own only (licensing, E6)</span><span class="lang-ar">يُرفق من قِبل المؤلف فقط (لأسباب الترخيص، E6)</span></td>
+                        </tr>
+                        <tr>
+                            <td>softwarex</td>
+                            <td><span class="lang-en">SoftwareX (Elsevier)</span><span class="lang-ar">SoftwareX (إلسفير)</span></td>
+                            <td>pdflatex</td>
+                            <td><span class="lang-en">Bundled (<code>elsarticle</code>, authoryear + <code>\journal{SoftwareX}</code>)</span><span class="lang-ar">مرفق (<code>elsarticle</code>، نمط authoryear + <code>\journal{SoftwareX}</code>)</span></td>
+                        </tr>
+                        <tr>
+                            <td>lre</td>
+                            <td><span class="lang-en">Language Resources and Evaluation (Springer)</span><span class="lang-ar">Language Resources and Evaluation (سبرينغر)</span></td>
+                            <td>pdflatex</td>
+                            <td><span class="lang-en">Bring-your-own (<code>sn-jnl</code> + APA 7 <code>sn-apa</code> references)</span><span class="lang-ar">يُرفق من قِبل المؤلف (<code>sn-jnl</code> + مراجع APA 7 بنمط <code>sn-apa</code>)</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="table-note lang-en">
                 Publisher-specific front matter is emitted per documentation: ACM <code>\author{}/\affiliation{}/\email{}</code>,
                 Elsevier <code>\begin{frontmatter}</code> with <code>\author[n]</code>/<code>\affiliation[n]{organization=…}</code>/<code>\ead</code>,
-                Springer <code>\author*[n]</code>/<code>\affil*[n]</code>, SoftwareX's \journal{SoftwareX} and its author-action metadata notes are emitted,
-                and a standalone compilable preview-main.tex is produced for
+                Springer <code>\author*[n]</code>/<code>\affil*[n]</code>, SoftwareX's <code>\journal{SoftwareX}</code> and its author-action metadata notes are emitted,
+                and a standalone compilable <code>preview-main.tex</code> is produced for
                 bring-your-own targets until the class file is supplied.
             </p>
-            <p class="lang-ar" style="margin-top: 16px; color: var(--gray);">
-                تُصاغ المقدمة الخاصة بكل ناشر وفق توثيقه: ACM عبر <code>\author{}/\affiliation{}/\email{}</code>، وإلسفير عبر
-                <code>\begin{frontmatter}</code> مع <code>\author[n]</code> و<code>\affiliation[n]{organization=…}</code> و<code>\ead</code>،
-                وسبرينغر عبر <code>\author*[n]</code> و<code>\affil*[n]</code>، وتُصدر سطر \journal{SoftwareX} مع ملاحظات الإجراءات المطلوبة من المؤلف لسوفتوير إكس،
-                مع معاينة مستقلة قابلة للترجمة (preview-main.tex) لقوالب "يُرفق من حزمة المؤلف" حتى يُوفَّر ملف الصنف.
+            <p class="table-note lang-ar">
+                تُصاغ البيانات الافتتاحية (Front Matter) الخاصة بكل ناشر وفق توثيقه الرسمي: في ACM عبر
+                <code>\author{}/\affiliation{}/\email{}</code>، وفي إلسفير عبر <code>\begin{frontmatter}</code> مع
+                <code>\author[n]</code> و<code>\affiliation[n]{organization=…}</code> و<code>\ead</code>، وفي سبرينغر عبر
+                <code>\author*[n]</code> و<code>\affil*[n]</code>، كما يُدرج لمجلة SoftwareX سطر <code>\journal{SoftwareX}</code>
+                مع تنبيهات البيانات الوصفية المطلوب استكمالها من المؤلف، وتُنتج نسخة معاينة مستقلة قابلة للتصريف
+                (<code>preview-main.tex</code>) للقوالب التي تتطلب إرفاق ملف الصنف من حزمة المؤلف حتى يتوفر الملف.
             </p>
         </section>
 
         <!-- How It Works -->
         <section class="workflow-container">
             <h2 class="section-title lang-en">How It Works</h2>
-            <h2 class="section-title lang-ar">كيف يعمل</h2>
+            <h2 class="section-title lang-ar">آلية العمل</h2>
             <div class="workflow-steps">
                 <div class="workflow-step">
                     <h3 class="lang-en">1 &middot; Pre-flight</h3>
                     <h3 class="lang-ar">1 &middot; الفحص المسبق</h3>
                     <p class="lang-en"><code>omnitex preflight paper.docx</code> scans the package safely and reports findings in plain
                     language with a forecast — before you commit to converting.</p>
-                    <p class="lang-ar"><code>omnitex preflight paper.docx</code> يفحص الملف بأمان ويعرض النتائج بلغة واضحة مع توقع
-                    الصعوبة — قبل أن تقرر التحويل.</p>
+                    <p class="lang-ar"><code>omnitex preflight paper.docx</code> يفحص الحزمة بأمان ويعرض النتائج بلغة واضحة مع تقدير
+                    لمستوى الجهد المطلوب — قبل الشروع في التحويل.</p>
                 </div>
                 <div class="workflow-step">
                     <h3 class="lang-en">2 &middot; Convert</h3>
                     <h3 class="lang-ar">2 &middot; التحويل</h3>
                     <p class="lang-en"><code>omnitex convert paper.docx --target elsarticle</code> parses styles, fields, citation
                     payloads, equations, drawings and tables into a manuscript model, then renders LaTeX for the chosen target.</p>
-                    <p class="lang-ar"><code>omnitex convert paper.docx --target elsarticle</code> يحلل الأنماط والحقول وبيانات
-                    الاستشهادات والمعادلات والرسومات والجداول إلى نموذج مخطوطة، ثم يصيّر LaTeX للقالب المختار.</p>
+                    <p class="lang-ar"><code>omnitex convert paper.docx --target elsarticle</code> يحلّل الأنماط والحقول وبيانات
+                    الاستشهادات والمعادلات والرسومات والجداول إلى نموذج موحّد للمخطوطة، ثم يولّد كود LaTeX للقالب المختار.</p>
                 </div>
                 <div class="workflow-step">
                     <h3 class="lang-en">3 &middot; Review the report</h3>
-                    <h3 class="lang-ar">3 &middot; راجع التقرير</h3>
+                    <h3 class="lang-ar">3 &middot; مراجعة التقرير</h3>
                     <p class="lang-en">Open <code>conversion-report.html</code>: placeholders with What/Why/Where/To-fix, the citation
                     table with per-item confidence, lint findings, and the full ledger of every drop and transformation.</p>
-                    <p class="lang-ar">افتح <code>conversion-report.html</code>: العناصر النائبة (ما/لماذا/أين/كيف تصلح)، وجدول
-                    الاستشهادات مع درجة الثقة لكل عنصر، ونتائج الفحص، والسجل الكامل لكل حذف وتحويل.</p>
+                    <p class="lang-ar">افتح <code>conversion-report.html</code> لاستعراض العناصر البديلة (ماذا / لماذا / أين / كيفية
+                    الإصلاح)، وجدول الاستشهادات مع درجة الثقة لكل مرجع، وملاحظات التدقيق، والسجل الشامل لكل عملية حذف وتحويل.</p>
                 </div>
                 <div class="workflow-step">
                     <h3 class="lang-en">4 &middot; Export &amp; compile</h3>
-                    <h3 class="lang-ar">4 &middot; التصدير والترجمة</h3>
+                    <h3 class="lang-ar">4 &middot; التصدير والتصريف</h3>
                     <p class="lang-en">A reproducible ZIP uploads straight to Overleaf, or run <code>--compile-check</code> to compile
                     locally with tectonic / latexmk / pdflatex. Cite keys stay stable across re-exports via the lock file.</p>
-                    <p class="lang-ar">يُرفع ملف ZIP القابل لإعادة الإنتاج مباشرة إلى Overleaf، أو شغّل <code>--compile-check</code>
-                    للترجمة محلياً عبر tectonic أو latexmk أو pdflatex. وتظل مفاتيح الاستشهاد مستقرة بين عمليات التصدير عبر ملف
-                    القفل.</p>
+                    <p class="lang-ar">يُرفع ملف ZIP القابل لإعادة الإنتاج مباشرة إلى Overleaf، أو يمكنك تشغيل
+                    <code>--compile-check</code> للتصريف محلياً عبر <code>tectonic</code> أو <code>latexmk</code> أو
+                    <code>pdflatex</code>. وتبقى مفاتيح الاستشهاد ثابتة عبر عمليات التصدير المتكررة بفضل ملف القفل.</p>
                 </div>
             </div>
         </section>
@@ -1429,37 +1355,38 @@
         <!-- The Conversion Report -->
         <section>
             <h2 class="section-title lang-en">The Conversion Report &amp; Ledger</h2>
-            <h2 class="section-title lang-ar">تقرير التحويل وسجل العملية</h2>
+            <h2 class="section-title lang-ar">تقرير التحويل وسجل المحاسبة الشامل</h2>
             <div class="features-grid">
                 <div class="feature-card">
                     <div class="feature-icon"><i class="fas fa-clipboard-list"></i></div>
                     <h3 class="lang-en">Placeholders you can act on</h3>
-                    <h3 class="lang-ar">عناصر نائبة قابلة للمعالجة</h3>
+                    <h3 class="lang-ar">عناصر بديلة واضحة الإجراء</h3>
                     <p class="lang-en">Every placeholder card answers four questions: <strong>What</strong> was replaced,
                     <strong>why</strong> it could not be converted, <strong>where</strong> it is (nearest heading + paragraph), and
                     <strong>how to fix it</strong>. Search <code>⟦…⟧</code> in <code>main.tex</code> to find them all.</p>
-                    <p class="lang-ar">يجيب كل عنصر نائب عن أربعة أسئلة: <strong>ماذا</strong> استُبدل، <strong>لماذا</strong> لم يمكن
-                    تحويله، <strong>أين</strong> يقع (أقرب عنوان + رقم الفقرة)، و<strong>كيف تصلحه</strong>. وابحث عن
-                    <code>⟦…⟧</code> في <code>main.tex</code> لإيجادها جميعاً.</p>
+                    <p class="lang-ar">تجيب كل بطاقة عنصر بديل عن أربعة أسئلة محددة: <strong>ماذا</strong> استُبدل، و<strong>لماذا</strong>
+                    تعذّر تحويله، و<strong>أين</strong> يقع (أقرب عنوان + رقم الفقرة)، و<strong>كيفية إصلاحه</strong>. ويمكنك البحث
+                    عن الرمز <code>⟦…⟧</code> في <code>main.tex</code> للوصول إليها جميعاً.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon"><i class="fas fa-list"></i></div>
                     <h3 class="lang-en">A row for every source element</h3>
-                    <h3 class="lang-ar">سجل لكل عنصر في المصدر</h3>
+                    <h3 class="lang-ar">توثيق كل عنصر في المستند المصدر</h3>
                     <p class="lang-en">Drops (TOC, comments, journal-administrative clutter), promotions (bold headings), merges
                     (citation identities), and transformations all get ledger rows with a reason code and location — P2
                     accountability, verified by tests.</p>
-                    <p class="lang-ar">كل حذف (فهرس المحتويات، التعليقات، الفقرات الإدارية)، وكل ترقية (عناوين غامقة)، وكل دمج
-                    (هويات الاستشهادات)، وكل تحويل، له صف في السجل برمز سبب وموقع — مساءلة كاملة تحققها الاختبارات.</p>
+                    <p class="lang-ar">كل عملية حذف (فهرس المحتويات، أو التعليقات، أو الفقرات الإدارية للمجلة)، أو ترقية (العناوين
+                    الغامقة)، أو دمج (هويات الاستشهادات المرجعية)، أو تحويل، تحصل على سجل مستقل برمز السبب والموقع — التزاماً بمبدأ
+                    المساءلة الكاملة (P2) المتحقق منه بالاختبارات.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon"><i class="fas fa-lock"></i></div>
                     <h3 class="lang-en">Stable cite keys</h3>
-                    <h3 class="lang-ar">مفاتيح استشهاد مستقرة</h3>
+                    <h3 class="lang-ar">مفاتيح استشهاد ثابتة</h3>
                     <p class="lang-en"><code>omnitex.lock.json</code> stores every cite key next to your manuscript. Re-export next
                     month and the keys are identical — your reference manager and LaTeX edits never break.</p>
-                    <p class="lang-ar">يحفظ <code>omnitex.lock.json</code> كل مفتاح استشهاد بجوار مخطوطتك. وأعد التصدير الشهر القادم
-                    وستجد المفاتيح متطابقة — فلن تنكسر مراجعك في مدير المراجع أو ملفات LaTeX.</p>
+                    <p class="lang-ar">يحفظ ملف <code>omnitex.lock.json</code> جميع مفاتيح الاستشهاد بجانب مخطوطتك. وعند إعادة
+                    التصدير لاحقاً تظل المفاتيح متطابقة تماماً — فلا تنكسر مراجعك في مدير المراجع ولا تعديلاتك في ملفات LaTeX.</p>
                 </div>
             </div>
         </section>
@@ -1477,11 +1404,13 @@
                 they leave your folder.
             </p>
             <p class="lang-ar">
-                <strong>بلا شبكة:</strong> لا يحتوي النواة على أي عميل HTTP — لا يُجلب شيء، ولا يُرسل شيء، ولا يُسجَّل شيء عن بُعد.
-                <strong>تحليل محدود الحدود:</strong> الأرشيفات المصممة للاختراق (قنابل ZIP، وهجمات توسيع الكيانات، وأسماء التجاوز)
-                تفشل بأمان مع رسالة واضحة بدلاً من الانهيار أو التسريب. <strong>قابل لإعادة الإنتاج:</strong> الملف نفسه ينتج تصديرات
-                متطابقة بايت ببايت — أرشيفات مرتبة، بطوابع زمنية ثابتة، وضاغط واحد مثبّت — يتحقق منها عمل CI مخصص.
-                <strong>بيانات وصفية منظفة:</strong> تفقد صور PNG/JPEG المصدَّرة بياناتها (EXIF/IPTC) قبل أن تغادر مجلدك.
+                <strong>بلا اتصال بالشبكة:</strong> لا تحتوي النواة على أي عميل HTTP — لا يُجلب شيء، ولا يُرسل شيء، ولا يُسجَّل أي
+                نشاط عن بُعد. <strong>تحليل مقيّد الحدود الآمنة:</strong> الأرشيفات المصممة للاستغلال (قنابل الضغط ZIP، وهجمات
+                توسيع الكيانات، وأسماء اجتياز المسارات) تتوقف بأمان مع رسالة خطأ واضحة بدلاً من الانهيار أو التسريب.
+                <strong>مخرجات قابلة لإعادة الإنتاج:</strong> ينتج عن ملف <code>.docx</code> نفسه ملفات تصدير متطابقة بايتاً ببايت
+                — عبر أرشيفات ZIP مرتّبة العناصر، بطوابع زمنية ثابتة، وخوارزمية ضغط واحدة مثبّتة — ويتم التحقق من ذلك عبر مهمة
+                تكامل مستمر (CI) مخصصة. <strong>إزالة البيانات الوصفية:</strong> تُجرَّد صور PNG وJPEG المصدَّرة من بيانات EXIF/IPTC
+                قبل مغادرة مجلدك.
             </p>
         </div>
 
@@ -1490,27 +1419,20 @@
             <h2 class="section-title lang-en">Quick Start</h2>
             <h2 class="section-title lang-ar">البداية السريعة</h2>
             <div class="features-grid" style="grid-template-columns: 1fr;">
-                <div class="feature-card" style="text-align: left;">
+                <div class="feature-card">
                     <h3 class="lang-en" style="margin-bottom: 12px;"><i class="fas fa-terminal"></i> Try the example in 60 seconds</h3>
-                    <h3 class="lang-ar" style="margin-bottom: 12px;"><i class="fas fa-terminal"></i> جرّب المثال في 60 ثانية</h3>
-                    <p class="lang-en" style="font-family: 'Consolas', monospace; font-size: 14px; background: var(--light); padding: 14px; border-radius: 8px; line-height: 1.9;">
-                        git clone https://github.com/waleedmandour/omnitex.git<br>
-                        cd omnitex &amp;&amp; npm install &amp;&amp; npm run build<br>
-                        node dist/cli/omnitex.js convert examples/hello-manuscript.docx \<br>
-                        &nbsp;&nbsp;--target elsarticle --out build/demo --compile-check
-                    </p>
-                    <p class="lang-ar" style="font-family: 'Consolas', monospace; font-size: 14px; background: var(--light); padding: 14px; border-radius: 8px; line-height: 1.9; text-align: left; direction: ltr;">
-                        git clone https://github.com/waleedmandour/omnitex.git<br>
-                        cd omnitex &amp;&amp; npm install &amp;&amp; npm run build<br>
-                        node dist/cli/omnitex.js convert examples/hello-manuscript.docx \<br>
-                        &nbsp;&nbsp;--target elsarticle --out build/demo --compile-check
-                    </p>
+                    <h3 class="lang-ar" style="margin-bottom: 12px;"><i class="fas fa-terminal"></i> جرّب المثال التطبيقي في 60 ثانية</h3>
+                    <pre class="cli-block"><code>git clone https://github.com/waleedmandour/omnitex.git
+cd omnitex &amp;&amp; npm install &amp;&amp; npm run build
+node dist/cli/omnitex.js convert examples/hello-manuscript.docx \
+  --target elsarticle --out build/demo --compile-check</code></pre>
                     <p class="lang-en">You get <code>build/demo/project/main.tex</code>, <code>refs.bib</code>, figures, and
                     <code>conversion-report.html</code> — plus a ZIP ready for Overleaf. Requires Node.js 20+; the optional
                     compile check uses a local tectonic / latexmk / pdflatex if present.</p>
-                    <p class="lang-ar">تحصل على <code>build/demo/project/main.tex</code> و<code>refs.bib</code> والصور و
-                    <code>conversion-report.html</code> — إضافة إلى ملف ZIP جاهز لـ Overleaf. يتطلب Node.js 20 أو أحدث؛ ويستخدم فحص
-                    الترجمة الاختياري محرك tectonic أو latexmk أو pdflatex المحلي إن وُجد.</p>
+                    <p class="lang-ar">تحصل بعد ذلك على <code>build/demo/project/main.tex</code>، و<code>refs.bib</code>،
+                    والأشكال، و<code>conversion-report.html</code> — إضافة إلى ملف ZIP جاهز للرفع إلى Overleaf. يتطلب التشغيل بيئة
+                    Node.js 20 أو أحدث؛ ويستخدم فحص التصريف الاختياري (<code>--compile-check</code>) محرك <code>tectonic</code> أو
+                    <code>latexmk</code> أو <code>pdflatex</code> المثبّت محلياً إن وُجد.</p>
                 </div>
             </div>
         </section>
@@ -1518,7 +1440,7 @@
         <!-- Call to Action Section -->
         <section class="cta-section">
             <h2 class="cta-title lang-en">Get OmniTeX</h2>
-            <h2 class="cta-title lang-ar">احصل على أومني تِك</h2>
+            <h2 class="cta-title lang-ar">احصل على OmniTeX</h2>
 
             <p class="cta-subtitle lang-en">
                 Convert your manuscript offline and upload the reproducible ZIP to Overleaf &mdash; or grab the
@@ -1526,14 +1448,16 @@
                 Linux .deb/.AppImage.
             </p>
             <p class="cta-subtitle lang-ar">
-                استنسخ المستودع، وحوّل مخطوطتك دون اتصال، وارفع ملف ZIP القابل لإعادة الإنتاج إلى Overleaf.
+                حوّل مخطوطتك دون اتصال بالإنترنت وارفع ملف ZIP القابل لإعادة الإنتاج مباشرة إلى Overleaf — أو حمّل مثبتات تطبيق
+                سطح المكتب للإصدار التمهيدي <code>v0.1.0-pre</code> من صفحة الإصدارات على GitHub: لويندوز (<code>.exe/.msi</code>)،
+                وماك (<code>.dmg</code> لمعالجات Apple Silicon وIntel)، ولينكس (<code>.deb/.AppImage</code>).
             </p>
 
-            <div>
+            <div class="cta-buttons">
                 <a href="https://github.com/waleedmandour/omnitex" class="cta-button" target="_blank">
                     <i class="fab fa-github"></i>
                     <span class="lang-en">View on GitHub</span>
-                    <span class="lang-ar">شاهد على GitHub</span>
+                    <span class="lang-ar">استعرض على GitHub</span>
                 </a>
                 <a href="https://github.com/waleedmandour/omnitex#quick-start" class="cta-button secondary" target="_blank">
                     <i class="fas fa-book"></i>
@@ -1573,25 +1497,33 @@
 
                 <div style="margin-top: 8px;">
                     <span class="lang-en"><strong>OmniTeX</strong> &bull; Word to submission-ready LaTeX &bull; <a href="https://waleedmandour.org/" style="color: var(--primary);">waleedmandour.org</a></span>
-                    <span class="lang-ar"><strong>أومني تِك</strong> &bull; من Word إلى LaTeX جاهز للنشر &bull; <a href="https://waleedmandour.org/" style="color: var(--primary);">waleedmandour.org</a></span>
+                    <span class="lang-ar"><strong>OmniTeX</strong> &bull; من Word إلى LaTeX جاهز للتقديم للنشر &bull; <a href="https://waleedmandour.org/" style="color: var(--primary);">waleedmandour.org</a></span>
                 </div>
             </div>
         </footer>
     </main>
 
     <script>
-        // Language toggle functionality
-        document.getElementById('lang-en').addEventListener('click', function() {
-            document.body.classList.remove('arabic');
-            document.getElementById('lang-en').classList.add('active');
-            document.getElementById('lang-ar').classList.remove('active');
-        });
+        const btnEn = document.getElementById('lang-en');
+        const btnAr = document.getElementById('lang-ar');
 
-        document.getElementById('lang-ar').addEventListener('click', function() {
-            document.body.classList.add('arabic');
-            document.getElementById('lang-ar').classList.add('active');
-            document.getElementById('lang-en').classList.remove('active');
-        });
+        function setLanguage(lang) {
+            const isArabic = lang === 'ar';
+            document.body.classList.toggle('arabic', isArabic);
+            document.documentElement.lang = lang;
+            document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
+            document.title = isArabic
+                ? 'OmniTeX — تحويل مخطوطات Word إلى LaTeX جاهز للتقديم العلمي | د. وليد مندور'
+                : 'OmniTeX — Word to Submission-Ready LaTeX | Dr. Waleed Mandour';
+
+            btnEn.classList.toggle('active', !isArabic);
+            btnAr.classList.toggle('active', isArabic);
+            btnEn.setAttribute('aria-pressed', String(!isArabic));
+            btnAr.setAttribute('aria-pressed', String(isArabic));
+        }
+
+        btnEn.addEventListener('click', () => setLanguage('en'));
+        btnAr.addEventListener('click', () => setLanguage('ar'));
 
         // Add scroll animation for elements
         document.addEventListener('DOMContentLoaded', function() {
