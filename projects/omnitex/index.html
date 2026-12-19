@@ -742,6 +742,43 @@
             gap: 14px;
         }
 
+        .cite-section {
+            padding: 48px 24px;
+            text-align: center;
+        }
+
+        .cite-card {
+            max-width: 760px;
+            margin: 0 auto;
+            background: var(--white);
+            border: 1px solid rgba(44, 90, 160, 0.15);
+            border-left: 4px solid var(--accent);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 28px 32px;
+        }
+
+        .cite-text {
+            direction: ltr;
+            text-align: left;
+            color: var(--primary);
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        .cite-text a {
+            color: var(--accent);
+            word-break: break-all;
+        }
+
+        .cite-note {
+            color: var(--gray);
+            font-size: 15px;
+            line-height: 1.75;
+            margin: 0;
+        }
+
         .cta-button {
             display: inline-flex;
             align-items: center;
@@ -1466,6 +1503,27 @@ node dist/cli/omnitex.js convert examples/hello-manuscript.docx \
                     <span class="lang-en">Report a Manuscript Bug</span>
                     <span class="lang-ar">أبلغ عن مشكلة في تحويل مخطوطة</span>
                 </a>
+            </div>
+        </section>
+
+        <!-- Citation Section -->
+        <section class="cite-section">
+            <h2 class="cta-title lang-en">Cite OmniTeX</h2>
+            <h2 class="cta-title lang-ar">طريقة الاستشهاد</h2>
+            <div class="cite-card">
+                <p class="cite-text">
+                    Waleed Mandour. (2026). <em>OmniTeX: Word (.docx) to submission-ready LaTeX</em>
+                    (Version v0.1.0) [Computer software]. Zenodo.
+                    <a href="https://doi.org/10.5281/zenodo.25427037" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25427037</a>
+                </p>
+                <p class="cite-note lang-en">
+                    If OmniTeX contributes to your research, please cite it with the reference above.
+                    The DOI points to the Zenodo record for this release.
+                </p>
+                <p class="cite-note lang-ar">
+                    إذا أسهم OmniTeX في بحثك، فأرجو الاستشهاد به باستخدام المرجع أعلاه.
+                    ومعرّف DOI يشير إلى سجل Zenodo لهذا الإصدار.
+                </p>
             </div>
         </section>
 
