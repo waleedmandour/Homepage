@@ -259,7 +259,18 @@
         }
         
         /* Project Cards */
+        .project-card-logo {
+            position: absolute;
+            top: 18px;
+            right: 22px;
+            width: 64px;
+            height: 64px;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
         .project-card {
+            position: relative;
             background-color: var(--white);
             border-radius: 12px;
             overflow: hidden;
@@ -1544,6 +1555,7 @@
         
             <div class="project-card">
                 <div class="project-header" style="background: linear-gradient(135deg, #0A1C3C 0%, #2C5AA0 100%);">
+                    <img src="omnitex/images/omnitex-logo.png" alt="OmniTeX app icon" class="project-card-logo">
                     <h3 class="project-title lang-en">OmniTeX: Word Manuscripts to Submission-Ready LaTeX</h3>
                     <h3 class="project-title lang-ar">أومني تِك: من مخطوطات Word إلى LaTeX جاهز للنشر</h3>
 
