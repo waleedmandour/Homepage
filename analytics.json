@@ -1,10 +1,10 @@
 {
   "property_id": "514716245",
   "totals": {
-    "all_time_visitors": 872,
-    "all_time_pageviews": 2667,
-    "last_7_days_visitors": 20,
-    "last_30_days_visitors": 140
+    "all_time_visitors": 873,
+    "all_time_pageviews": 2668,
+    "last_7_days_visitors": 21,
+    "last_30_days_visitors": 141
   },
   "top_countries_all_time": [
     {
@@ -18,7 +18,7 @@
       "country": "United States",
       "country_code": "US",
       "country_numeric": "840",
-      "visitors": 188,
+      "visitors": 189,
       "flag_emoji": "🇺🇸"
     },
     {
@@ -432,7 +432,7 @@
     {
       "country": "United States",
       "country_code": "US",
-      "visitors": 42,
+      "visitors": 43,
       "flag_emoji": "🇺🇸"
     },
     {
@@ -487,8 +487,8 @@
   "top_pages_all_time": [
     {
       "url": "waleedmandour.org/",
-      "pageviews": 711,
-      "visitors": 393
+      "pageviews": 712,
+      "visitors": 394
     },
     {
       "url": "waleedmandour.org/projects/CorpusMind/",
@@ -536,5 +536,5 @@
       "visitors": 19
     }
   ],
-  "fetched_at": "2026-12-20T01:32:58Z"
+  "fetched_at": "2026-12-20T07:21:04Z"
 }
