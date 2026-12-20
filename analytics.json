@@ -1,10 +1,10 @@
 {
   "property_id": "514716245",
   "totals": {
-    "all_time_visitors": 873,
-    "all_time_pageviews": 2668,
-    "last_7_days_visitors": 21,
-    "last_30_days_visitors": 141
+    "all_time_visitors": 874,
+    "all_time_pageviews": 2670,
+    "last_7_days_visitors": 19,
+    "last_30_days_visitors": 136
   },
   "top_countries_all_time": [
     {
@@ -18,7 +18,7 @@
       "country": "United States",
       "country_code": "US",
       "country_numeric": "840",
-      "visitors": 189,
+      "visitors": 190,
       "flag_emoji": "🇺🇸"
     },
     {
@@ -432,13 +432,13 @@
     {
       "country": "United States",
       "country_code": "US",
-      "visitors": 43,
+      "visitors": 44,
       "flag_emoji": "🇺🇸"
     },
     {
       "country": "Oman",
       "country_code": "OM",
-      "visitors": 25,
+      "visitors": 23,
       "flag_emoji": "🇴🇲"
     },
     {
@@ -450,14 +450,8 @@
     {
       "country": "China",
       "country_code": "CN",
-      "visitors": 12,
+      "visitors": 11,
       "flag_emoji": "🇨🇳"
-    },
-    {
-      "country": "Saudi Arabia",
-      "country_code": "SA",
-      "visitors": 7,
-      "flag_emoji": "🇸🇦"
     },
     {
       "country": "Singapore",
@@ -470,6 +464,12 @@
       "country_code": "JP",
       "visitors": 4,
       "flag_emoji": "🇯🇵"
+    },
+    {
+      "country": "Saudi Arabia",
+      "country_code": "SA",
+      "visitors": 4,
+      "flag_emoji": "🇸🇦"
     },
     {
       "country": "Canada",
@@ -487,8 +487,8 @@
   "top_pages_all_time": [
     {
       "url": "waleedmandour.org/",
-      "pageviews": 712,
-      "visitors": 394
+      "pageviews": 713,
+      "visitors": 395
     },
     {
       "url": "waleedmandour.org/projects/CorpusMind/",
@@ -522,7 +522,7 @@
     },
     {
       "url": "waleedmandour.org/projects/AMTA/aiedu-dictionary.html",
-      "pageviews": 91,
+      "pageviews": 92,
       "visitors": 62
     },
     {
@@ -536,5 +536,5 @@
       "visitors": 19
     }
   ],
-  "fetched_at": "2026-12-20T07:21:04Z"
+  "fetched_at": "2026-12-20T13:55:54Z"
 }
