@@ -3,8 +3,8 @@
   "totals": {
     "all_time_visitors": 875,
     "all_time_pageviews": 2674,
-    "last_7_days_visitors": 20,
-    "last_30_days_visitors": 137
+    "last_7_days_visitors": 19,
+    "last_30_days_visitors": 134
   },
   "top_countries_all_time": [
     {
@@ -432,13 +432,13 @@
     {
       "country": "United States",
       "country_code": "US",
-      "visitors": 44,
+      "visitors": 43,
       "flag_emoji": "🇺🇸"
     },
     {
       "country": "Oman",
       "country_code": "OM",
-      "visitors": 23,
+      "visitors": 22,
       "flag_emoji": "🇴🇲"
     },
     {
@@ -536,5 +536,5 @@
       "visitors": 19
     }
   ],
-  "fetched_at": "2026-12-21T06:54:11Z"
+  "fetched_at": "2026-12-21T16:27:25Z"
 }
