@@ -1634,6 +1634,89 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Project: iOMR -->
+            <div class="project-card">
+                <div class="project-header" style="background: linear-gradient(135deg, #062A33 0%, #1B7A93 100%);">
+                    <img src="iomr/images/iomr-logo.png" alt="iOMR app icon" class="project-card-logo">
+                    <h3 class="project-title lang-en">iOMR: The Smart OMR Assessment Suite for Teachers and Students</h3>
+                    <h3 class="project-title lang-ar">iOMR: المنظومة الذكية لتصحيح أوراق الإجابة للمعلمين والطلاب</h3>
+
+                    <p class="project-subtitle lang-en">Privacy-first offline paper assessment — print machine-readable OMR sheets, scan on any phone, mark entirely on-device with self-hosted handwriting OCR</p>
+                    <p class="project-subtitle lang-ar">اختبارات ورقية دون اتصال تحترم الخصوصية — اطبع أوراق OMR قابلة للقراءة الآلية، وصوّرها بأي هاتف، وصحّحها بالكامل على الجهاز بقراءة ذاتية الاستضافة للكتابة اليدوية</p>
+
+                    <span class="project-status active lang-en">v0.2.0-rc.1 Pre-release &middot; Student PWA Live</span>
+                    <span class="project-status active lang-ar">الإصدار التمهيدي v0.2.0-rc.1 &middot; تطبيق الطلاب يعمل الآن</span>
+                </div>
+
+                <div class="project-content">
+                    <p class="project-description lang-en">
+                        iOMR is an open-source, privacy-first offline paper-assessment and practice generator built around two tracks on one verified TypeScript core. The teacher desktop app (Tauri 2 + React for Windows/macOS/Linux) designs the assessment — <strong>1&ndash;40 multiple-choice questions (A&ndash;D/E) plus up to 4 handwritten written-response boxes</strong> — stores the answer key as an AES-256-GCM bundle signed with Ed25519, and exports a print-ready A4/US Letter PDF with ArUco corner markers, QR identity and the official student header block: hand-written name and college, with the 7-digit Student ID and 3-digit Section shaded digit-by-digit in 0&ndash;9 grids. The student PWA (offline-first, live at <a href="https://iomr.vercel.app/" target="_blank" rel="noopener">iomr.vercel.app</a>) photographs the sheet and marks it entirely on-device: a camera scan worker (phantom filter, homography rectification, px/mm gates) feeds a deterministic bubble grader and D-21 digit grids, while handwritten short answers are read literally by a self-hosted TrOCR-small q8 model (SHA-256-pinned) running in a worker via ONNX Runtime Web — every uncertain reading goes to human review before marks are recorded (review-first policy). Print files are SHA-256 identical across recompiles, the assessment bundle hash follows RFC 8785 canonical JSON, and the pipeline contains zero third-party requests: no server, no telemetry — photos never leave the device. Verified gates include 90/90 marker-detection scenes (100%) with &le;0.29&nbsp;mm corner error, 0.07&ndash;0.09&nbsp;mm bubble round-trip error over 260 bubbles, and 625/625 byte-exact QR modules.
+                    </p>
+                    <p class="project-description lang-ar">
+                        iOMR منظومة مفتوحة المصدر تحترم الخصوصية لتوليد الاختبارات الورقية وتصحيحها دون اتصال، مبنية على مسارَين يتقاسمان نواة TypeScript واحدة مُتحقَّق منها. يصمم التطبيق المكتبي للمعلم (Tauri 2 + React على ويندوز/ماك/لينكس) الاختبار — <strong>من 1 إلى 40 سؤال اختيار من متعدد (خيارات A&ndash;D/E) مع ما يصل إلى 4 خانات إجابة كتابية بخط اليد</strong> — ويحفظ مفتاح الإجابة في حزمة AES-256-GCM موقّعة بـEd25519، ويصدّر ملف PDF جاهزاً للطباعة بمقاس A4 أو US Letter مع علامات ArUco الزاوية ورموز QR للهوية وترويسة الطالب المعتمدة: الاسم والكلية بخط اليد، والرقم الجامعي (7 أرقام) والشعبة (3 أرقام) مظللة رقماً رقماً في شبكات 0&ndash;9. ويصوّر تطبيق الطلاب (يعمل دون اتصال، ويعمل الآن على <a href="https://iomr.vercel.app/" target="_blank" rel="noopener">iomr.vercel.app</a>) الورقة ويصحّحها بالكامل على الجهاز: عامل مسح الكاميرا (مرشّح الأشباح، وتقويم الهوموغرافي، وبوابات px/mm) يغذّي مصحّح الفقاعات الحتمي وشبكات الأرقام D-21، بينما تُقرأ الإجابات الكتابية القصيرة حرفياً بنموذج TrOCR-small q8 مُستضاف ذاتياً (مثبَّت ببصمة SHA-256) داخل Worker عبر ONNX Runtime Web — وكل قراءة غير مؤكدة تذهب إلى مراجعة بشرية قبل تسجيل الدرجات (سياسة المراجعة أولاً). ملفات الطباعة متطابقة بايتاً ببايت عبر عمليات التوليد المتكررة، وتتبع بصمة حزمة الاختبار صيغة RFC 8785، والمسار خالٍ تماماً من الطلبات لأطراف خارجية: لا خادم ولا تتبع — الصور لا تغادر الجهاز. ومن البوابات المُتحقَّق منها: 90/90 مشهد لكشف العلامات (100%) بخطأ زوايا &le;0.29&nbsp;mm، وخطأ إرجاع فقاعات 0.07&ndash;0.09&nbsp;mm عبر 260 فقاعة، و625/625 وحدة QR متطابقة بايتاً.
+                    </p>
+
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <div class="detail-title lang-en">Project Duration</div>
+                            <div class="detail-title lang-ar">مدة المشروع</div>
+                            <div class="detail-content lang-en">2026 - Present</div>
+                            <div class="detail-content lang-ar">2026 - الحاضر</div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-title lang-en">License</div>
+                            <div class="detail-title lang-ar">الترخيص</div>
+                            <div class="detail-content lang-en">MIT &middot; Independently developed (no institutional funding)</div>
+                            <div class="detail-content lang-ar">MIT &middot; تطوير مستقل (بدون تمويل مؤسسي)</div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-title lang-en">Verification</div>
+                            <div class="detail-title lang-ar">التحقق</div>
+                            <div class="detail-content lang-en">67 workspace tests &middot; 90/90 marker scenes &middot; byte-identical PDFs &middot; zero-network pipeline</div>
+                            <div class="detail-content lang-ar">67 اختباراً في المستودع &middot; 90/90 مشهد علامات &middot; PDF متطابق بايتاً ببايت &middot; مسار بلا شبكة</div>
+                        </div>
+                    </div>
+
+                    <div class="project-technologies">
+                        <div class="tech-title lang-en">Key Technologies</div>
+                        <div class="tech-title lang-ar">التقنيات الرئيسية</div>
+
+                        <div class="tech-tags">
+                            <span class="tech-tag">TypeScript (shared omr-schema + omr-render core)</span>
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Tauri 2</span>
+                            <span class="tech-tag">pdf-lib (deterministic PDFs)</span>
+                            <span class="tech-tag">ONNX Runtime Web &middot; TrOCR (self-hosted)</span>
+                            <span class="tech-tag">ArUco (js-aruco2) &middot; QR (v2/v3)</span>
+                            <span class="tech-tag">AES-256-GCM + Ed25519</span>
+                            <span class="tech-tag">Offline Vite PWA (strict CSP)</span>
+                        </div>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="https://github.com/waleedmandour/iOMR" target="_blank" rel="noopener" class="project-link">
+                            <i class="fab fa-github"></i>
+                            <span class="lang-en">GitHub Repository</span>
+                            <span class="lang-ar">مستودع GitHub</span>
+                        </a>
+
+                        <a href="https://iomr.vercel.app/" target="_blank" rel="noopener" class="project-link">
+                            <i class="fas fa-mobile-screen"></i>
+                            <span class="lang-en">Student PWA (Live)</span>
+                            <span class="lang-ar">تطبيق الطلاب (يعمل الآن)</span>
+                        </a>
+
+                        <a href="iomr/index.html" class="project-link">
+                            <i class="fas fa-laptop-code"></i>
+                            <span class="lang-en">Project Page</span>
+                            <span class="lang-ar">صفحة المشروع</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
 </section>
 
         <!-- All Projects Grid -->
