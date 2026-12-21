@@ -1,17 +1,17 @@
 {
   "property_id": "514716245",
   "totals": {
-    "all_time_visitors": 874,
-    "all_time_pageviews": 2670,
-    "last_7_days_visitors": 19,
-    "last_30_days_visitors": 136
+    "all_time_visitors": 875,
+    "all_time_pageviews": 2674,
+    "last_7_days_visitors": 20,
+    "last_30_days_visitors": 137
   },
   "top_countries_all_time": [
     {
       "country": "Egypt",
       "country_code": "EG",
       "country_numeric": "818",
-      "visitors": 210,
+      "visitors": 211,
       "flag_emoji": "🇪🇬"
     },
     {
@@ -444,7 +444,7 @@
     {
       "country": "Egypt",
       "country_code": "EG",
-      "visitors": 13,
+      "visitors": 14,
       "flag_emoji": "🇪🇬"
     },
     {
@@ -487,8 +487,8 @@
   "top_pages_all_time": [
     {
       "url": "waleedmandour.org/",
-      "pageviews": 713,
-      "visitors": 395
+      "pageviews": 716,
+      "visitors": 396
     },
     {
       "url": "waleedmandour.org/projects/CorpusMind/",
@@ -502,7 +502,7 @@
     },
     {
       "url": "waleedmandour.org/projects/",
-      "pageviews": 160,
+      "pageviews": 161,
       "visitors": 52
     },
     {
@@ -536,5 +536,5 @@
       "visitors": 19
     }
   ],
-  "fetched_at": "2026-12-20T22:00:19Z"
+  "fetched_at": "2026-12-21T00:58:38Z"
 }
