@@ -3,8 +3,8 @@
   "totals": {
     "all_time_visitors": 877,
     "all_time_pageviews": 2679,
-    "last_7_days_visitors": 21,
-    "last_30_days_visitors": 136
+    "last_7_days_visitors": 16,
+    "last_30_days_visitors": 117
   },
   "top_countries_all_time": [
     {
@@ -432,26 +432,26 @@
     {
       "country": "United States",
       "country_code": "US",
-      "visitors": 45,
+      "visitors": 38,
       "flag_emoji": "🇺🇸"
     },
     {
       "country": "Oman",
       "country_code": "OM",
-      "visitors": 22,
+      "visitors": 19,
       "flag_emoji": "🇴🇲"
-    },
-    {
-      "country": "Egypt",
-      "country_code": "EG",
-      "visitors": 14,
-      "flag_emoji": "🇪🇬"
     },
     {
       "country": "China",
       "country_code": "CN",
       "visitors": 11,
       "flag_emoji": "🇨🇳"
+    },
+    {
+      "country": "Egypt",
+      "country_code": "EG",
+      "visitors": 6,
+      "flag_emoji": "🇪🇬"
     },
     {
       "country": "Singapore",
@@ -466,16 +466,16 @@
       "flag_emoji": "🇯🇵"
     },
     {
-      "country": "Saudi Arabia",
-      "country_code": "SA",
-      "visitors": 4,
-      "flag_emoji": "🇸🇦"
-    },
-    {
       "country": "Canada",
       "country_code": "CA",
       "visitors": 3,
       "flag_emoji": "🇨🇦"
+    },
+    {
+      "country": "Saudi Arabia",
+      "country_code": "SA",
+      "visitors": 3,
+      "flag_emoji": "🇸🇦"
     },
     {
       "country": "Australia",
@@ -536,5 +536,5 @@
       "visitors": 19
     }
   ],
-  "fetched_at": "2026-12-22T04:49:23Z"
+  "fetched_at": "2026-12-22T12:18:50Z"
 }
