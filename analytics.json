@@ -1,10 +1,10 @@
 {
   "property_id": "514716245",
   "totals": {
-    "all_time_visitors": 879,
-    "all_time_pageviews": 2684,
-    "last_7_days_visitors": 18,
-    "last_30_days_visitors": 119
+    "all_time_visitors": 881,
+    "all_time_pageviews": 2687,
+    "last_7_days_visitors": 19,
+    "last_30_days_visitors": 113
   },
   "top_countries_all_time": [
     {
@@ -18,7 +18,7 @@
       "country": "United States",
       "country_code": "US",
       "country_numeric": "840",
-      "visitors": 192,
+      "visitors": 193,
       "flag_emoji": "🇺🇸"
     },
     {
@@ -39,7 +39,7 @@
       "country": "Saudi Arabia",
       "country_code": "SA",
       "country_numeric": "682",
-      "visitors": 41,
+      "visitors": 42,
       "flag_emoji": "🇸🇦"
     },
     {
@@ -432,13 +432,13 @@
     {
       "country": "United States",
       "country_code": "US",
-      "visitors": 38,
+      "visitors": 36,
       "flag_emoji": "🇺🇸"
     },
     {
       "country": "Oman",
       "country_code": "OM",
-      "visitors": 19,
+      "visitors": 17,
       "flag_emoji": "🇴🇲"
     },
     {
@@ -466,15 +466,9 @@
       "flag_emoji": "🇯🇵"
     },
     {
-      "country": "Canada",
-      "country_code": "CA",
-      "visitors": 3,
-      "flag_emoji": "🇨🇦"
-    },
-    {
       "country": "Saudi Arabia",
       "country_code": "SA",
-      "visitors": 3,
+      "visitors": 4,
       "flag_emoji": "🇸🇦"
     },
     {
@@ -482,13 +476,19 @@
       "country_code": "AU",
       "visitors": 2,
       "flag_emoji": "🇦🇺"
+    },
+    {
+      "country": "Canada",
+      "country_code": "CA",
+      "visitors": 2,
+      "flag_emoji": "🇨🇦"
     }
   ],
   "top_pages_all_time": [
     {
       "url": "waleedmandour.org/",
-      "pageviews": 723,
-      "visitors": 399
+      "pageviews": 725,
+      "visitors": 400
     },
     {
       "url": "waleedmandour.org/projects/CorpusMind/",
@@ -497,8 +497,8 @@
     },
     {
       "url": "waleedmandour.org/projects/CorpusMindLens/",
-      "pageviews": 206,
-      "visitors": 80
+      "pageviews": 207,
+      "visitors": 81
     },
     {
       "url": "waleedmandour.org/projects/",
@@ -536,5 +536,5 @@
       "visitors": 19
     }
   ],
-  "fetched_at": "2026-12-23T06:44:59Z"
+  "fetched_at": "2026-12-23T14:30:24Z"
 }
