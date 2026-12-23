@@ -565,6 +565,58 @@
             line-height: 1.75;
         }
 
+        /* ===== APP SCREENSHOT ===== */
+        .app-screenshot {
+            max-width: 820px;
+            margin: 0 auto 64px;
+            background: var(--white);
+            border: 1px solid var(--light);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .app-screenshot a {
+            display: block;
+            line-height: 0;
+        }
+
+        .app-screenshot img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .app-screenshot:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            border-color: var(--secondary);
+        }
+
+        .app-screenshot figcaption {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 24px;
+            border-top: 1px solid var(--light);
+            background: var(--white);
+            color: var(--primary);
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .app-screenshot figcaption i {
+            color: var(--secondary);
+            flex-shrink: 0;
+        }
+
+        body.arabic .app-screenshot figcaption {
+            flex-direction: row-reverse;
+            text-align: right;
+        }
+
         /* ===== BLUEPRINT TABLE ===== */
         .sys-req-container {
             margin: 32px 0;
@@ -1303,6 +1355,17 @@
                     في مفتاح الإجابة فقط، فلا تُعدَّل إجابات الطلاب أبداً لتوافق المفتاح.</p>
                 </div>
             </div>
+
+            <figure class="app-screenshot">
+                <a href="images/teacher-desktop-settings.png" target="_blank" rel="noopener">
+                    <img src="images/teacher-desktop-settings.png" alt="Teacher desktop app assessment setup: title, template ID, paper size, question counts, options and written answers, with named test sections" loading="lazy" decoding="async">
+                </a>
+                <figcaption>
+                    <i class="fas fa-sliders"></i>
+                    <span class="lang-en">Teacher Desktop App: assessment setup and named test sections, fully offline</span>
+                    <span class="lang-ar">التطبيق المكتبي للمعلم: إعداد الاختبار وأقسامه المسماة، دون اتصال بالشبكة إطلاقاً</span>
+                </figcaption>
+            </figure>
         </section>
 
         <!-- Sheet Blueprint -->
