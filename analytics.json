@@ -1,10 +1,10 @@
 {
   "property_id": "514716245",
   "totals": {
-    "all_time_visitors": 885,
-    "all_time_pageviews": 2695,
-    "last_7_days_visitors": 17,
-    "last_30_days_visitors": 105
+    "all_time_visitors": 887,
+    "all_time_pageviews": 2697,
+    "last_7_days_visitors": 19,
+    "last_30_days_visitors": 107
   },
   "top_countries_all_time": [
     {
@@ -18,7 +18,7 @@
       "country": "United States",
       "country_code": "US",
       "country_numeric": "840",
-      "visitors": 194,
+      "visitors": 195,
       "flag_emoji": "🇺🇸"
     },
     {
@@ -32,7 +32,7 @@
       "country": "China",
       "country_code": "CN",
       "country_numeric": "156",
-      "visitors": 100,
+      "visitors": 101,
       "flag_emoji": "🇨🇳"
     },
     {
@@ -432,20 +432,20 @@
     {
       "country": "United States",
       "country_code": "US",
-      "visitors": 33,
+      "visitors": 34,
       "flag_emoji": "🇺🇸"
+    },
+    {
+      "country": "China",
+      "country_code": "CN",
+      "visitors": 13,
+      "flag_emoji": "🇨🇳"
     },
     {
       "country": "Oman",
       "country_code": "OM",
       "visitors": 13,
       "flag_emoji": "🇴🇲"
-    },
-    {
-      "country": "China",
-      "country_code": "CN",
-      "visitors": 12,
-      "flag_emoji": "🇨🇳"
     },
     {
       "country": "Singapore",
@@ -487,8 +487,8 @@
   "top_pages_all_time": [
     {
       "url": "waleedmandour.org/",
-      "pageviews": 729,
-      "visitors": 403
+      "pageviews": 731,
+      "visitors": 405
     },
     {
       "url": "waleedmandour.org/projects/CorpusMind/",
@@ -536,5 +536,5 @@
       "visitors": 19
     }
   ],
-  "fetched_at": "2026-12-26T00:58:05Z"
+  "fetched_at": "2026-12-26T06:58:14Z"
 }
