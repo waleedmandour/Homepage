@@ -1,10 +1,10 @@
 {
   "property_id": "514716245",
   "totals": {
-    "all_time_visitors": 890,
-    "all_time_pageviews": 2700,
-    "last_7_days_visitors": 19,
-    "last_30_days_visitors": 87
+    "all_time_visitors": 897,
+    "all_time_pageviews": 2707,
+    "last_7_days_visitors": 26,
+    "last_30_days_visitors": 94
   },
   "top_countries_all_time": [
     {
@@ -18,7 +18,7 @@
       "country": "United States",
       "country_code": "US",
       "country_numeric": "840",
-      "visitors": 196,
+      "visitors": 200,
       "flag_emoji": "🇺🇸"
     },
     {
@@ -113,6 +113,13 @@
       "flag_emoji": "🇮🇪"
     },
     {
+      "country": "Netherlands",
+      "country_code": "NL",
+      "country_numeric": "528",
+      "visitors": 7,
+      "flag_emoji": "🇳🇱"
+    },
+    {
       "country": "Indonesia",
       "country_code": "ID",
       "country_numeric": "360",
@@ -141,11 +148,11 @@
       "flag_emoji": "🇮🇷"
     },
     {
-      "country": "Netherlands",
-      "country_code": "NL",
-      "country_numeric": "528",
+      "country": "Japan",
+      "country_code": "JP",
+      "country_numeric": "392",
       "visitors": 5,
-      "flag_emoji": "🇳🇱"
+      "flag_emoji": "🇯🇵"
     },
     {
       "country": "Russia",
@@ -174,13 +181,6 @@
       "country_numeric": "012",
       "visitors": 4,
       "flag_emoji": "🇩🇿"
-    },
-    {
-      "country": "Japan",
-      "country_code": "JP",
-      "country_numeric": "392",
-      "visitors": 4,
-      "flag_emoji": "🇯🇵"
     },
     {
       "country": "Malaysia",
@@ -432,7 +432,7 @@
     {
       "country": "United States",
       "country_code": "US",
-      "visitors": 22,
+      "visitors": 26,
       "flag_emoji": "🇺🇸"
     },
     {
@@ -536,5 +536,5 @@
       "visitors": 19
     }
   ],
-  "fetched_at": "2026-12-27T16:44:07Z"
+  "fetched_at": "2026-12-27T21:11:09Z"
 }
