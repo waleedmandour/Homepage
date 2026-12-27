@@ -3,8 +3,8 @@
   "totals": {
     "all_time_visitors": 888,
     "all_time_pageviews": 2698,
-    "last_7_days_visitors": 19,
-    "last_30_days_visitors": 105
+    "last_7_days_visitors": 17,
+    "last_30_days_visitors": 85
   },
   "top_countries_all_time": [
     {
@@ -432,20 +432,20 @@
     {
       "country": "United States",
       "country_code": "US",
-      "visitors": 33,
+      "visitors": 21,
       "flag_emoji": "🇺🇸"
-    },
-    {
-      "country": "China",
-      "country_code": "CN",
-      "visitors": 13,
-      "flag_emoji": "🇨🇳"
     },
     {
       "country": "Oman",
       "country_code": "OM",
       "visitors": 13,
       "flag_emoji": "🇴🇲"
+    },
+    {
+      "country": "China",
+      "country_code": "CN",
+      "visitors": 12,
+      "flag_emoji": "🇨🇳"
     },
     {
       "country": "Singapore",
@@ -472,16 +472,16 @@
       "flag_emoji": "🇨🇦"
     },
     {
-      "country": "Japan",
-      "country_code": "JP",
-      "visitors": 3,
-      "flag_emoji": "🇯🇵"
-    },
-    {
       "country": "Germany",
       "country_code": "DE",
       "visitors": 2,
       "flag_emoji": "🇩🇪"
+    },
+    {
+      "country": "Iran",
+      "country_code": "IR",
+      "visitors": 2,
+      "flag_emoji": "🇮🇷"
     }
   ],
   "top_pages_all_time": [
@@ -536,5 +536,5 @@
       "visitors": 19
     }
   ],
-  "fetched_at": "2026-12-27T02:06:43Z"
+  "fetched_at": "2026-12-27T09:38:18Z"
 }
