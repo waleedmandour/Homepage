@@ -1,10 +1,10 @@
 {
   "property_id": "514716245",
   "totals": {
-    "all_time_visitors": 897,
-    "all_time_pageviews": 2710,
-    "last_7_days_visitors": 25,
-    "last_30_days_visitors": 93
+    "all_time_visitors": 902,
+    "all_time_pageviews": 2715,
+    "last_7_days_visitors": 30,
+    "last_30_days_visitors": 98
   },
   "top_countries_all_time": [
     {
@@ -18,7 +18,7 @@
       "country": "United States",
       "country_code": "US",
       "country_numeric": "840",
-      "visitors": 200,
+      "visitors": 202,
       "flag_emoji": "🇺🇸"
     },
     {
@@ -85,18 +85,18 @@
       "flag_emoji": "🇫🇷"
     },
     {
+      "country": "Hong Kong",
+      "country_code": "HK",
+      "country_numeric": "344",
+      "visitors": 10,
+      "flag_emoji": "🇭🇰"
+    },
+    {
       "country": "Jordan",
       "country_code": "JO",
       "country_numeric": "400",
       "visitors": 10,
       "flag_emoji": "🇯🇴"
-    },
-    {
-      "country": "Hong Kong",
-      "country_code": "HK",
-      "country_numeric": "344",
-      "visitors": 9,
-      "flag_emoji": "🇭🇰"
     },
     {
       "country": "United Kingdom",
@@ -127,6 +127,13 @@
       "flag_emoji": "🇮🇩"
     },
     {
+      "country": "Iran",
+      "country_code": "IR",
+      "country_numeric": "364",
+      "visitors": 6,
+      "flag_emoji": "🇮🇷"
+    },
+    {
       "country": "Tunisia",
       "country_code": "TN",
       "country_numeric": "788",
@@ -139,13 +146,6 @@
       "country_numeric": "032",
       "visitors": 5,
       "flag_emoji": "🇦🇷"
-    },
-    {
-      "country": "Iran",
-      "country_code": "IR",
-      "country_numeric": "364",
-      "visitors": 5,
-      "flag_emoji": "🇮🇷"
     },
     {
       "country": "Japan",
@@ -379,6 +379,13 @@
       "flag_emoji": "🇶🇦"
     },
     {
+      "country": "Romania",
+      "country_code": "RO",
+      "country_numeric": "642",
+      "visitors": 1,
+      "flag_emoji": "🇷🇴"
+    },
+    {
       "country": "Seychelles",
       "country_code": "SC",
       "country_numeric": "690",
@@ -432,7 +439,7 @@
     {
       "country": "United States",
       "country_code": "US",
-      "visitors": 25,
+      "visitors": 27,
       "flag_emoji": "🇺🇸"
     },
     {
@@ -480,7 +487,7 @@
     {
       "country": "Iran",
       "country_code": "IR",
-      "visitors": 2,
+      "visitors": 3,
       "flag_emoji": "🇮🇷"
     }
   ],
@@ -527,8 +534,8 @@
     },
     {
       "url": "waleedmandour.org/projects/AMTA/",
-      "pageviews": 53,
-      "visitors": 17
+      "pageviews": 54,
+      "visitors": 18
     },
     {
       "url": "waleedmandour.org/projects/scholarscribe/index.html",
@@ -536,5 +543,5 @@
       "visitors": 19
     }
   ],
-  "fetched_at": "2026-12-28T08:59:53Z"
+  "fetched_at": "2026-12-28T19:51:24Z"
 }
