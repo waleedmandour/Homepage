@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="iOMR: the smart OMR assessment suite for teachers and students: print machine-readable OMR sheets, scan on any phone, mark entirely on-device with self-hosted handwriting OCR. Zero network by default.">
+    <meta name="description" content="iOMR: the smart OMR assessment suite for teachers and students: print machine-readable OMR sheets, scan on any phone — or a whole class with Teacher Mode — and mark entirely on-device with self-hosted handwriting OCR. Zero network by default.">
     <title>iOMR: The Smart OMR Assessment Suite for Teachers and Students | Dr. Waleed Mandour</title>
     <link rel="icon" type="image/png" href="images/iomr-logo.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -1145,8 +1145,8 @@
                 </div>
 
                 <div class="release-badge">
-                    <span class="lang-en">Latest Release &middot; Teacher Desktop v0.1.0 &middot; Student PWA Live</span>
-                    <span class="lang-ar">أحدث إصدار &middot; التطبيق المكتبي للمعلم v0.1.0 &middot; تطبيق الطلاب يعمل الآن</span>
+                    <span class="lang-en">Latest Release &middot; Teacher Desktop v0.3.0-rc.1 (Pre-release) &middot; Student PWA Live</span>
+                    <span class="lang-ar">أحدث إصدار &middot; التطبيق المكتبي للمعلم v0.3.0-rc.1 (إصدار تمهيدي) &middot; تطبيق الطلاب يعمل الآن</span>
                 </div>
 
                 <h1 class="lang-en">iOMR: The Smart OMR Assessment Suite for Teachers and Students</h1>
@@ -1163,7 +1163,9 @@
                 <div class="hero-badges">
                     <span class="hero-badge"><i class="fas fa-wifi" style="opacity:0.45;"></i><span class="lang-en">Zero Network</span><span class="lang-ar">دون اتصال بالشبكة</span></span>
                     <span class="hero-badge"><i class="fas fa-desktop"></i><span class="lang-en">Teacher Desktop App</span><span class="lang-ar">تطبيق المعلم المكتبي</span></span>
+                    <span class="hero-badge"><i class="fas fa-users-rectangle"></i><span class="lang-en">New: Teacher Mode</span><span class="lang-ar">جديد: وضع المعلم</span></span>
                     <span class="hero-badge"><i class="fas fa-mobile-screen"></i><span class="lang-en">Student PWA: Live</span><span class="lang-ar">تطبيق الطلاب: يعمل الآن</span></span>
+                    <span class="hero-badge"><i class="fas fa-copy"></i><span class="lang-en">Two-up Sheets</span><span class="lang-ar">ورقتان في صفحة واحدة</span></span>
                     <span class="hero-badge"><i class="fas fa-list-check"></i><span class="lang-en">1&ndash;40 MCQ &middot; A&ndash;D/E</span><span class="lang-ar">أسئلة 1&ndash;40 &middot; خيارات A&ndash;D/E</span></span>
                     <span class="hero-badge"><i class="fas fa-pen-clip"></i><span class="lang-en">0&ndash;4 Written Answers</span><span class="lang-ar">إجابات كتابية 0&ndash;4</span></span>
                     <span class="hero-badge"><i class="fas fa-brain"></i><span class="lang-en">On-Device Handwriting OCR</span><span class="lang-ar">قراءة الخط داخل الجهاز</span></span>
@@ -1181,8 +1183,10 @@
                         encrypted <code>.omrkey</code> bundle, and an Unlock QR page. After the test, the <strong>student PWA</strong>
                         photographs the sheet and marks it entirely on-device: bubbles and shaded digit grids are graded by a
                         deterministic grader, handwritten short answers are read literally by a self-hosted TrOCR model, and every
-                        uncertain reading goes to human review before marks are recorded. No server, no telemetry, no third-party
-                        requests: the photos never leave the device.
+                        uncertain reading goes to human review before marks are recorded. New in v0.3:
+                        <strong>Teacher Mode</strong> &mdash; scan a whole class with one paired phone, with a one-time consent
+                        card, encrypted submissions and a ciphertext-only relay that deletes on receipt. With no relay
+                        configured, nothing leaves your devices: no server, no telemetry, no third-party requests.
                     </p>
                     <p class="hero-description lang-ar">
                         <strong>iOMR</strong> منظومة مفتوحة المصدر تحترم الخصوصية لتوليد الاختبارات الورقية وتصحيحها دون اتصال، مبنية
@@ -1192,8 +1196,10 @@
                         الزاوية ورمز QR للهوية، إضافة إلى حزمة مفتاح مشفّرة (<code>.omrkey</code>) وصفحة رمز Unlock QR. وبعد الاختبار
                         يصوّر <strong>تطبيق الطلاب</strong> الورقة ويصحّحها بالكامل على الجهاز: تُصحَّح الفقاعات وشبكات الأرقام
                         المظللة بمصحِّح حتمي، وتُقرأ الإجابات الكتابية القصيرة حرفياً بنموذج TrOCR مُستضاف ذاتياً، وكل قراءة غير
-                        مؤكدة تذهب إلى مراجعة بشرية قبل تسجيل الدرجات. لا خادم، ولا تتبع، ولا أي طلبات لأطراف خارجية، فالصور
-                        لا تغادر الجهاز أبداً.
+                        مؤكدة تذهب إلى مراجعة بشرية قبل تسجيل الدرجات. <strong>جديد في الإصدار 0.3:</strong> <strong>وضع المعلم</strong>
+                        لمسح أوراق الصف كاملاً بهاتف مقترن واحد، مع بطاقة موافقة لمرة واحدة، وإرسالات مشفّرة، وخادم ترحيل لا يخزّن
+                        إلا النص المشفَّر ويحذفه فور الاستلام. ومن دون تهيئة خادم الترحيل لا يغادر أي شيء أجهزتكم: لا خادم، ولا تتبع،
+                        ولا أي طلبات لأطراف خارجية.
                     </p>
                 </div>
             </div>
@@ -1208,15 +1214,19 @@
                 Track 1 is the teacher: create the assessment, print the machine-readable sheets, photocopy freely (the
                 markers survive the copier). Track 2 is the student: open <a href="https://iomr.vercel.app/" target="_blank" rel="noopener">iomr.vercel.app</a>
                 on any phone, import the teacher's Unlock QR page or <code>.omrkey</code> file, scan the filled sheet after the
-                test, and confirm the flagged readings. The pipeline is offline-first end to end; after the first load the
-                PWA works with the network off, and the marking never touches a server.
+                test, and confirm the flagged readings. Or the teacher takes track 2 with the new Teacher Mode: one paired
+                phone scans the whole class stack, with a one-time consent card before anything is sent. The pipeline is
+                offline-first end to end; after the first load the PWA works with the network off, and the marking never
+                touches a server (Teacher Mode submissions are encrypted end-to-end, and the relay stores ciphertext only).
             </p>
             <p class="lang-ar">
                 المسار الأول للمعلّم: ينشئ الاختبار، ويطبع الأوراق القابلة للقراءة الآلية، ويسمعها بحرية (فالعلامات تصمد أمام
                 النسخ). والمسار الثاني للطالب: يفتح <a href="https://iomr.vercel.app/" target="_blank" rel="noopener">iomr.vercel.app</a>
                 على أي هاتف، ويستورد صفحة رمز Unlock QR أو ملف <code>.omrkey</code> من المعلم، ثم يصوّر الورقة المُجابة بعد
-                الاختبار ويؤكد القراءات المُعلَّمة للمراجعة. والمسار يعمل دون اتصال من طرف إلى طرف، فبعد التحميل الأول يعمل
-                التطبيق مع إيقاف الشبكة، ولا يلمس التصحيح أي خادم إطلاقاً.
+                الاختبار ويؤكد القراءات المُعلَّمة للمراجعة، أو يسلك المعلّم المسار الثاني بنفسه عبر <strong>وضع المعلم</strong>
+                الجديد: هاتف مقترن واحد يمسح أوراق الصف كاملاً، مع بطاقة موافقة لمرة واحدة قبل إرسال أي شيء. والمسار يعمل دون
+                اتصال من طرف إلى طرف، فبعد التحميل الأول يعمل التطبيق مع إيقاف الشبكة، ولا يلمس التصحيح أي خادم إطلاقاً (إرسالات
+                وضع المعلم مشفّرة من الطرف إلى الطرف، وخادم الترحيل يخزّن النص المشفَّر فقط ويحذفه فور الاستلام).
             </p>
 
             <p class="lang-en" style="font-weight: 600;">
@@ -1224,6 +1234,102 @@
             </p>
             <p class="lang-ar" style="font-weight: 600;">
                 <i class="fas fa-user-edit"></i> تطوير: <strong>د. وليد مندور</strong> (2026)
+            </p>
+        </div>
+
+        <!-- What's New in v0.3.0-rc.1 -->
+        <section>
+            <h2 class="section-title lang-en">What&rsquo;s New in v0.3.0-rc.1</h2>
+            <h2 class="section-title lang-ar">الجديد في الإصدار v0.3.0-rc.1</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-users-rectangle"></i></div>
+                    <h3 class="lang-en">Teacher Mode: one phone, whole class</h3>
+                    <h3 class="lang-ar">وضع المعلم: هاتف واحد، وصف كامل</h3>
+                    <p class="lang-en">Scan a whole class with one phone. The pairing QR is signed and single-use (2-minute
+                    expiry) and carries the public sheet layout &mdash; never the answer key. The phone is gated by a passkey
+                    or a 6-digit PIN (limited attempts, 5-minute inactivity lock); batch scanning auto-captures when sharp
+                    and steady, suppresses duplicate Student IDs and queues offline. The desktop grades with its archived
+                    key, imports a class-list CSV and lists or revokes paired devices.</p>
+                    <p class="lang-ar">امسح أوراق الصف كاملاً بهاتف واحد. رمز QR للاقتران موقّع ويُستخدم مرة واحدة (وينتهي بعد
+                    دقيقتين) ويحمل تخطيط الورقة العام فقط، دون مفتاح الإجابة أبداً. الهاتف محمي ببصمة/وجه أو رمز PIN من
+                    6 أرقام (محاولات محدودة وقفل بعد 5 دقائق من الخمول)، والمسح الدفعي يلتقط تلقائياً حين تكون الورقة واضحة
+                    وثابتة، مع منع تكرار الرقم الجامعي وطابور عمل دون اتصال. يصحّح التطبيق المكتبي بالمفتاح المؤرشف، ويستورد
+                    ملف CSV بقائمة الصف، ويعرض الأجهزة المقترنة أو يبطلها متى شئت.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-file-signature"></i></div>
+                    <h3 class="lang-en">One-time send consent</h3>
+                    <h3 class="lang-ar">موافقة إرسال لمرة واحدة</h3>
+                    <p class="lang-en">Before anything is transmitted the phone shows a brief plain-language consent card:
+                    what is collected, how it is encrypted, that it is deleted on receipt. Scans made before agreeing stay
+                    on the phone only; sending then runs until the queue is empty, and the desktop shows exactly what the
+                    relay does and does not store.</p>
+                    <p class="lang-ar">قبل إرسال أي شيء يعرض الهاتف بطاقة موافقة موجزة بلغة واضحة: ما الذي يُجمع، وكيف يُشفَّر،
+                    وأنه يُحذف فور الاستلام. المسح الذي يتم قبل الموافقة يبقى على الهاتف فقط، ثم يستمر الإرسال حتى يفرغ
+                    طابور العمل، ويعرض التطبيق المكتبي بالضبط ما يخزّنه خادم الترحيل وما لا يخزّنه.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-copy"></i></div>
+                    <h3 class="lang-en">Two-up sheets (layout v7)</h3>
+                    <h3 class="lang-ar">ورقتان في صفحة واحدة (التخطيط v7)</h3>
+                    <p class="lang-en">Two complete half-page answer sheets on one page (up to 20 questions) with a dashed
+                    cut line and marker ids 0&ndash;3 top / 4&ndash;7 bottom. An uncut page scans as two sheets; a cut half
+                    scans on its own. Full-page sheets printed by v0.1.0/v0.2 remain readable &mdash; the layout hash
+                    prevents mixing.</p>
+                    <p class="lang-ar">ورقتا إجابة نصفيتان كاملتان في صفحة واحدة (حتى 20 سؤالاً) مع خط قصّ منقّط ومعرّفات
+                    علامات 0&ndash;3 في الأعلى و4&ndash;7 في الأسفل. الصفحة غير المقصوصة تُمسح كورقتين، والنصف المقصوص
+                    يُمسح وحده، وتبقى أوراق الصفحة الكاملة المطبوعة بـv0.1.0/v0.2 قابلة للقراءة (بصمة التخطيط تمنع الخلط).</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-eye-slash"></i></div>
+                    <h3 class="lang-en">Release-grades control</h3>
+                    <h3 class="lang-ar">التحكم في نشر الدرجات</h3>
+                    <p class="lang-en">With &ldquo;release grades: off&rdquo; the phone shows no verdicts or scores and exports
+                    readings only; the desktop re-grades them with its archived key. With auto, each student sees their
+                    score the moment they confirm the review screen.</p>
+                    <p class="lang-ar">مع خيار &laquo;نشر الدرجات: إيقاف&raquo; لا يعرض الهاتف أي نتيجة أو درجة، ويكتفي
+                    بتصدير القراءات ليعيد التطبيق المكتبي تصحيحها بمفتاحه المؤرشف. ومع خيار التلقائي يرى كل طالب درجته
+                    فور تأكيد شاشة المراجعة.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-language"></i></div>
+                    <h3 class="lang-en">Formal Modern Standard Arabic</h3>
+                    <h3 class="lang-ar">عربية فصحى رسمية</h3>
+                    <p class="lang-en">Across both apps: Arabic plural rules, one glossary term per concept, and RTL
+                    mixed-content review &mdash; switch the whole interface to formal Arabic at any time.</p>
+                    <p class="lang-ar">في التطبيقين معاً: قواعد الجمع العربي، ومصطلح واحد لكل مفهوم في المسرد، ومراجعة
+                    المحتوى المختلط في الاتجاه من اليمين إلى اليسار، مع إمكانية تحويل الواجهة كلها إلى العربية الفصحى في
+                    أي وقت.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- rc.1 known limits -->
+        <div class="data-notice">
+            <h4 class="lang-en"><i class="fas fa-flask"></i> Known limits for this pre-release (rc.1)</h4>
+            <h4 class="lang-ar"><i class="fas fa-flask"></i> حدود معروفة لهذا الإصدار التمهيدي (rc.1)</h4>
+            <p class="lang-en">
+                The relay ships with an <strong>in-memory store for local use</strong>; a production deployment needs durable
+                storage configured by the owner (<code>docs/VERCEL-DEPLOY.md</code>). Until a relay is configured, nothing
+                leaves your devices. Teacher Mode has been tested end-to-end in real Chromium against a local relay and
+                simulated sheets; a real-phone run over a deployed relay is the recommended follow-up before the final
+                v0.3.0 release. Per the release notes, the enrolment code, the Upstash-backed relay storage and the
+                no-lost-submission redelivery land with the final v0.3.0 release (PR&nbsp;#17) &mdash; pair a hardened relay
+                only with a build that includes them. The illustrated three-page
+                <a href="iOMR-User-Guide-v0.3.pdf" target="_blank" rel="noopener">v0.3 user guide (PDF)</a> documents both
+                apps, Teacher Mode step by step, privacy and data lifetimes, relay setup and troubleshooting.
+            </p>
+            <p class="lang-ar">
+                يأتي خادم الترحيل بـ<strong>مخزن في الذاكرة للاستخدام المحلي</strong>؛ ويحتاج النشر الإنتاجي إلى تخزين دائم
+                يهيّئه مالك النشر (<code>docs/VERCEL-DEPLOY.md</code>). ومن دون تهيئة خادم الترحيل لا يغادر أي شيء أجهزتكم.
+                وقد اختُبر وضع المعلم من طرف إلى طرف في كروميوم حقيقي مقابل خادم ترحيل محلي وأوراق محاكاة، ويبقى تشغيله على
+                هاتف حقيقي عبر خادم منشور هو الخطوة الموصى بها قبل الإصدار النهائي v0.3.0. وبحسب ملاحظات الإصدار فإن رمز
+                التسجيل وتخزين خادم الترحيل عبر Upstash وإعادة الإرسال دون فقد تصل مع الإصدار النهائي v0.3.0
+                (الطلب المدمج PR&nbsp;#17)، فلا تقترن بخادم ترحيل مُحصَّن إلا مع نسخة تتضمنها. ويلخّص
+                <a href="iOMR-User-Guide-v0.3.pdf" target="_blank" rel="noopener">دليل المستخدم v0.3 المصوّر (PDF)</a>
+                بثلاث صفحات التطبيقين معاً، ووضع المعلم خطوة بخطوة، والخصوصية وأعمار البيانات، وإعداد خادم الترحيل، ومعالجة
+                المشكلات.
             </p>
         </div>
 
@@ -1285,12 +1391,27 @@
                     <h3 class="lang-ar">التطبيق المكتبي للمعلم</h3>
                     <p class="lang-en">A Tauri 2 + React shell for Windows, macOS and Linux: assessment editor (1&ndash;40 MCQ with
                     A&ndash;D/E options, 0&ndash;4 written boxes), answer-key grid, teacher Ed25519 keypair, and one-click export of
-                    the sheet PDF, the encrypted key bundle and the Unlock QR page. Imported results turn straight into a class
-                    CSV. A browser mode runs without Rust for quick trials.</p>
+                    the sheet PDF, the encrypted key bundle and the Unlock QR page. The results dashboard receives the whole
+                    class via Teacher Mode: pairing QR, paired-device list with revocation, and class-list CSV import.
+                    Imported results turn straight into a class CSV. A browser mode runs without Rust for quick trials.</p>
                     <p class="lang-ar">قشرة Tauri 2 + React للعمل على ويندوز وماك ولينكس: محرر الاختبارات (1&ndash;40 سؤال اختيار من
                     متعدد بخيارات A&ndash;D/E، و0&ndash;4 خانات كتابية)، وشبكة مفتاح الإجابة، وزوج مفاتيح Ed25519 للمعلم، وتصدير
-                    بنقرة واحدة لملف الورقة وحزمة المفتاح المشفّرة وصفحة Unlock QR. وتتحول النتائج المستوردة مباشرة إلى ملف CSV
-                    للصف، مع وضع تشغيل داخل المتصفح دون الحاجة إلى Rust للتجربة السريعة.</p>
+                    بنقرة واحدة لملف الورقة وحزمة المفتاح المشفّرة وصفحة Unlock QR. ويستقبل لوحة النتائج الصف كاملاً عبر وضع
+                    المعلم: رمز QR للاقتران، وقائمة الأجهزة المقترنة مع الإبطال، واستيراد CSV بقائمة الصف. وتتحول النتائج
+                    المستوردة مباشرة إلى ملف CSV للصف، مع وضع تشغيل داخل المتصفح دون الحاجة إلى Rust للتجربة السريعة.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-users-rectangle"></i></div>
+                    <h3 class="lang-en">Teacher Mode &amp; Ciphertext-only Relay</h3>
+                    <h3 class="lang-ar">وضع المعلم وخادم ترحيل لا يقرأ شيئاً</h3>
+                    <p class="lang-en">Desktop &rarr; Results &amp; dashboard &rarr; Teacher Mode: set the relay URL, generate
+                    the pairing QR and start receiving. Submissions are encrypted to the desktop&rsquo;s key: the relay
+                    stores ciphertext only and deletes it on receipt (24&nbsp;h at the latest), so an interrupted transfer
+                    is redelivered, never lost — and the phone can be revoked at any time.</p>
+                    <p class="lang-ar">التطبيق المكتبي ← النتائج ولوحة البيانات ← وضع المعلم: عيّن رابط خادم الترحيل، وولّد
+                    رمز QR للاقتران، وابدأ الاستقبال. الإرسالات مشفّرة بمفتاح التطبيق المكتبي: يخزّن خادم الترحيل النص
+                    المشفَّر فقط ويحذفه فور الاستلام (خلال 24&nbsp;ساعة كحد أقصى)، فأي نقل مُقاطَع يُعاد إرساله ولا يُفقد
+                    أبداً، ويمكن إبطال الهاتف المقترن في أي وقت.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon"><i class="fas fa-print"></i></div>
@@ -1324,11 +1445,14 @@
                     <p class="lang-en">An offline-first Vite PWA: a camera scan worker (search-copy detection with a phantom
                     filter, homography rectification, px/mm gates), a bubble grader (0.7&nbsp;r disc, illumination-normalised),
                     D-21 digit-grid grading, an IndexedDB archive, JSON/CSV export and a clear-all-data switch: all under a
-                    strict CSP with zero cross-origin requests.</p>
+                    strict CSP with zero cross-origin requests. When used as the Teacher Mode phone, a one-time
+                    plain-language consent card precedes any transmission; scans made before agreeing never leave the
+                    phone.</p>
                     <p class="lang-ar">تطبيق Vite PWA يعمل دون اتصال: عامل مسح للكاميرا (كشف بنسخة البحث مع مرشّح الأشباح، وتقويم
                     بال هوموغرافي، وبوابات px/mm)، ومصحّح فقاعات (قرص 0.7&nbsp;r مع تطبيع الإضاءة)، وتصحيح شبكات الأرقام وفق قاعدة
                     D-21، وأرشيف IndexedDB، وتصدير JSON/CSV، وزر حذف كل البيانات، كل ذلك تحت CSP صارم وبلا أي طلبات
-                    عبر النطاقات.</p>
+                    عبر النطاقات. وعند استخدامه هاتف وضع المعلم تسبق أي إرسال بطاقة موافقة واحدة بلغة واضحة، والمسح الذي
+                    يتم قبل الموافقة لا يغادر الهاتف أبداً.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon"><i class="fas fa-brain"></i></div>
@@ -1392,6 +1516,10 @@
                         <tr>
                             <td><span class="lang-en">Paper sizes</span><span class="lang-ar">مقاسات الورق</span></td>
                             <td><span class="lang-en">A4 and US Letter، deterministic vector PDFs (SHA-256 identical recompiles)</span><span class="lang-ar">A4 وUS Letter، ملفات PDF متجهة حتمية (توليد متكرر متطابق بايتاً ببايت)</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="lang-en">Two-up sheets (new, layout v7)</span><span class="lang-ar">ورقتان في صفحة واحدة (جديد، التخطيط v7)</span></td>
+                            <td><span class="lang-en">Two complete half-page sheets per page (up to 20 questions) with a dashed cut line: an uncut page scans as two sheets, a cut half on its own; full-page v0.1.0/v0.2 sheets stay readable (the layout hash prevents mixing)</span><span class="lang-ar">ورقتان نصفيتان كاملتان في الصفحة (حتى 20 سؤالاً) مع خط قصّ منقّط: الصفحة غير المقصوصة تُمسح كورقتين، والنصف المقصوص يُمسح وحده؛ وتبقى أوراق الصفحة الكاملة من v0.1.0/v0.2 قابلة للقراءة (بصمة التخطيط تمنع الخلط)</span></td>
                         </tr>
                         <tr>
                             <td><span class="lang-en">Student header</span><span class="lang-ar">ترويسة الطالب</span></td>
@@ -1513,18 +1641,21 @@
                 <div class="workflow-step">
                     <h3 class="lang-en">3 &middot; Scan</h3>
                     <h3 class="lang-ar">3 &middot; المسح</h3>
-                    <p class="lang-en">After the test, students photograph the sheet in the offline PWA. Markers, bubbles, digit
-                    grids and handwriting are processed entirely on the phone: even in airplane mode.</p>
-                    <p class="lang-ar">بعد الاختبار يصوّر الطلاب الورقة في التطبيق الذي يعمل دون اتصال. تُعالَج العلامات والفقاعات
-                    وشبكات الأرقام والكتابة اليدوية بالكامل على الهاتف، حتى في وضع الطيران.</p>
+                    <p class="lang-en">After the test, students photograph the sheet in the offline PWA &mdash; or the teacher
+                    scans the whole class stack with Teacher Mode and one paired phone. Markers, bubbles, digit grids and
+                    handwriting are processed on the device: even in airplane mode.</p>
+                    <p class="lang-ar">بعد الاختبار يصوّر الطلاب الورقة في التطبيق الذي يعمل دون اتصال، أو يمسح المعلم أوراق الصف
+                    كاملاً بوضع المعلم وهاتف مقترن واحد. تُعالَج العلامات والفقاعات وشبكات الأرقام والكتابة اليدوية على
+                    الجهاز، حتى في وضع الطيران.</p>
                 </div>
                 <div class="workflow-step">
                     <h3 class="lang-en">4 &middot; Review &amp; Export</h3>
                     <h3 class="lang-ar">4 &middot; المراجعة والتصدير</h3>
-                    <p class="lang-en">Confirm flagged readings in the review-first UI, export JSON/CSV, and hand the class CSV
-                    back to the teacher app: every mark traceable to what was actually written.</p>
-                    <p class="lang-ar">أكّد القراءات المُعلَّمة في واجهة المراجعة أولاً، وصدّر JSON/CSV، وسلّم ملف CSV للصف إلى
-                    تطبيق المعلم، وكل علامة قابلة للتتبع إلى ما كُتب فعلاً.</p>
+                    <p class="lang-en">Confirm flagged readings in the review-first UI, export JSON/CSV, or receive the whole
+                    class straight into the desktop dashboard via Teacher Mode: every mark traceable to what was actually
+                    written.</p>
+                    <p class="lang-ar">أكّد القراءات المُعلَّمة في واجهة المراجعة أولاً، وصدّر JSON/CSV، أو استقبل الصف كاملاً في
+                    لوحة نتائج التطبيق المكتبي عبر وضع المعلم، وكل علامة قابلة للتتبع إلى ما كُتب فعلاً.</p>
                 </div>
             </div>
         </section>
@@ -1536,7 +1667,10 @@
             <p class="lang-en">
                 <strong>Zero network:</strong> no server, no telemetry, no third-party requests: the OCR model is
                 self-hosted and SHA-256-pinned, and the student PWA passes a live cross-origin gate in CI.
-                <strong>Review-first:</strong> handwriting is read literally without spell correction; every uncertain reading
+                <strong>Teacher Mode:</strong> submissions are encrypted to the desktop&rsquo;s key; the relay stores ciphertext
+                only and deletes it on receipt (24&nbsp;h at the latest); the pairing QR is single-use, expires in 2 minutes and
+                never carries the answer key; paired devices can be revoked at any time &mdash; and until a relay is configured,
+                nothing leaves your devices. <strong>Review-first:</strong> handwriting is read literally without spell correction; every uncertain reading
                 is queued for human confirmation. <strong>Identity stays human:</strong> name and college are never machine-read;
                 ID/Section digits are shaded in grids and graded by a fixed rule. <strong>Debug photos:</strong> anything shared
                 for debugging must pass the EXIF/GPS strip gate first. <strong>Disclaimer:</strong> not affiliated with, or
@@ -1544,7 +1678,10 @@
             </p>
             <p class="lang-ar">
                 <strong>بلا اتصال بالشبكة:</strong> لا خادم ولا تتبع ولا طلبات لأطراف خارجية، فنموذج القراءة مُستضاف
-                ذاتياً ومثبَّت ببصمة SHA-256، ويمر تطبيق الطلاب ببوابة فحص النطاقات العابرة في CI. <strong>المراجعة أولاً:</strong>
+                ذاتياً ومثبَّت ببصمة SHA-256، ويمر تطبيق الطلاب ببوابة فحص النطاقات العابرة في CI. <strong>وضع المعلم:</strong>
+                الإرسالات مشفّرة بمفتاح التطبيق المكتبي؛ يخزّن خادم الترحيل النص المشفَّر فقط ويحذفه فور الاستلام (خلال
+                24&nbsp;ساعة كحد أقصى)؛ رمز QR للاقتران يُستخدم مرة واحدة وينتهي بعد دقيقتين ولا يحمل مفتاح الإجابة أبداً؛ ويمكن
+                إبطال الأجهزة المقترنة في أي وقت، ومن دون تهيئة خادم الترحيل لا يغادر أي شيء أجهزتكم. <strong>المراجعة أولاً:</strong>
                 تُقرأ الكتابة اليدوية حرفياً دون تصحيح إملائي، وكل قراءة غير مؤكدة تُدرج في طابور التأكيد البشري.
                 <strong>الهوية تبقى بشرية:</strong> الاسم والكلية لا يُقرآن آلياً أبداً، وأرقام الهوية والشعبة تُظلَّل في شبكات
                 وتُصحَّح بقاعدة ثابتة. <strong>صور العيّنة النصية:</strong> أي صورة تُشارك لأغراض التنقيح تمر أولاً ببوابة إزالة
@@ -1567,13 +1704,17 @@ pnpm dev:desktop   # teacher app in the browser (no Rust needed)
 pnpm tauri dev     # native desktop shell (needs Rust)
 pnpm dev:pwa       # student PWA dev server</code></pre>
                     <p class="lang-en">Or simply open <a href="https://iomr.vercel.app/" target="_blank" rel="noopener"><strong>iomr.vercel.app</strong></a>
-                    on a phone: after the first load it works fully offline. Desktop installers
-                    (Windows .exe/.msi, macOS .dmg, Linux .deb/.AppImage/.rpm) are on GitHub Releases. Building from source
+                    on a phone: after the first load it works fully offline. The v0.3.0-rc.1 pre-release installers
+                    (Windows .exe/.msi, macOS .dmg, Linux .deb/.AppImage/.rpm) are on GitHub Releases: the Windows build is
+                    unsigned (SmartScreen may warn &mdash; choose &ldquo;More info&rdquo; then &ldquo;Run anyway&rdquo;), macOS
+                    needs right-click &rarr; Open on first launch, and the Linux AppImage needs libfuse2. Building from source
                     requires pnpm 10 + Node 22.</p>
                     <p class="lang-ar">أو افتح ببساطة <a href="https://iomr.vercel.app/" target="_blank" rel="noopener"><strong>iomr.vercel.app</strong></a>
-                    على الهاتف، فبعد التحميل الأول يعمل دون إنترنت تماماً. ومثبتات الإصدار التمهيدي للتطبيق المكتبي
-                    (ويندوز .exe/.msi، وماك .dmg، ولينكس .deb/.AppImage/.rpm) متاحة في صفحة الإصدارات على GitHub. ويستغرق البناء
-                    من المصدر pnpm 10 مع Node 22.</p>
+                    على الهاتف، فبعد التحميل الأول يعمل دون إنترنت تماماً. ومثبتات الإصدار التمهيدي v0.3.0-rc.1 للتطبيق المكتبي
+                    (ويندوز .exe/.msi، وماك .dmg، ولينكس .deb/.AppImage/.rpm) متاحة في صفحة الإصدارات على GitHub: نسخة ويندوز
+                    غير موقّعة (قد يحذرك SmartScreen — اختر &laquo;مزيد من المعلومات&raquo; ثم &laquo;تشغيل على أي
+                    حال&raquo;)، وماك يتطلب نقراً بزر الفأرة الأيمن ثم &laquo;فتح&raquo; عند التشغيل الأول، وتطبيق AppImage على
+                    لينكس يحتاج libfuse2. ويستغرق البناء من المصدر pnpm 10 مع Node 22.</p>
                 </div>
             </div>
         </section>
@@ -1584,14 +1725,14 @@ pnpm dev:pwa       # student PWA dev server</code></pre>
             <h2 class="cta-title lang-ar">احصل على iOMR</h2>
 
             <p class="cta-subtitle lang-en">
-                Scan and mark with the live student PWA, or grab the desktop installers from GitHub Releases:
-                Windows .exe/.msi, macOS .dmg (Apple Silicon &amp; Intel), Linux .deb/.AppImage/.rpm: all offline-first,
-                all MIT.
+                Scan and mark with the live student PWA, or grab the v0.3.0-rc.1 pre-release desktop installers from GitHub
+                Releases: Windows .exe/.msi, macOS .dmg (Apple Silicon &amp; Intel), Linux .deb/.AppImage/.rpm &mdash; now with
+                Teacher Mode, two-up sheets and formal Arabic. All offline-first, all MIT.
             </p>
             <p class="cta-subtitle lang-ar">
-                امسح وصحّح عبر تطبيق الطلاب الذي يعمل الآن، أو حمّل مثبتات الإصدار التمهيدي للتطبيق المكتبي من صفحة الإصدارات
-                على GitHub: ويندوز (.exe/.msi) وماك (.dmg لمعالجات Apple Silicon وIntel) ولينكس (.deb/.AppImage/.rpm)،
-                كلها تعمل دون اتصال وبرخصة MIT.
+                امسح وصحّح عبر تطبيق الطلاب الذي يعمل الآن، أو حمّل مثبتات الإصدار التمهيدي v0.3.0-rc.1 للتطبيق المكتبي من صفحة
+                الإصدارات على GitHub: ويندوز (.exe/.msi) وماك (.dmg لمعالجات Apple Silicon وIntel) ولينكس (.deb/.AppImage/.rpm)،
+                ومعها وضع المعلم والأوراق المزدوجة والعربية الفصحى، وكلها تعمل دون اتصال وبرخصة MIT.
             </p>
 
             <div class="cta-buttons">
@@ -1600,15 +1741,15 @@ pnpm dev:pwa       # student PWA dev server</code></pre>
                     <span class="lang-en">Open the Student PWA</span>
                     <span class="lang-ar">افتح تطبيق الطلاب</span>
                 </a>
-                <a href="https://github.com/waleedmandour/iOMR/releases" class="cta-button secondary" target="_blank">
+                <a href="https://github.com/waleedmandour/iOMR/releases/tag/desktop-v0.3.0-rc.1" class="cta-button secondary" target="_blank">
                     <i class="fas fa-download"></i>
-                    <span class="lang-en">Desktop Installers</span>
-                    <span class="lang-ar">مثبتات التطبيق المكتبي</span>
+                    <span class="lang-en">Desktop Installers (v0.3.0-rc.1)</span>
+                    <span class="lang-ar">مثبتات التطبيق المكتبي (v0.3.0-rc.1)</span>
                 </a>
-                <a href="https://github.com/waleedmandour/iOMR/releases/download/desktop-v0.1.0/iOMR-Teacher-Guide.pdf" class="cta-button secondary" target="_blank">
+                <a href="iOMR-User-Guide-v0.3.pdf" class="cta-button secondary" target="_blank">
                     <i class="fas fa-book-open"></i>
-                    <span class="lang-en">Teacher Guide (PDF)</span>
-                    <span class="lang-ar">دليل المعلم (PDF)</span>
+                    <span class="lang-en">User Guide (PDF, v0.3)</span>
+                    <span class="lang-ar">دليل المستخدم (PDF، v0.3)</span>
                 </a>
                 <a href="https://github.com/waleedmandour/iOMR" class="cta-button secondary" target="_blank">
                     <i class="fab fa-github"></i>
@@ -1630,7 +1771,7 @@ pnpm dev:pwa       # student PWA dev server</code></pre>
             <div class="cite-card">
                 <p class="cite-text">
                     Waleed Mandour. (2026). <em>iOMR: The Smart OMR Assessment Suite for Teachers and Students</em>
-                    (Version v0.1.0) [Computer software]. GitHub.
+                    (Version v0.3.0-rc.1) [Computer software]. GitHub.
                     <a href="https://github.com/waleedmandour/iOMR" target="_blank" rel="noopener">https://github.com/waleedmandour/iOMR</a>
                 </p>
                 <p class="cite-note lang-en">
