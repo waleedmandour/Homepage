@@ -565,6 +565,18 @@
             line-height: 1.75;
         }
 
+        .feature-card a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .feature-card a:hover {
+            border-bottom-color: var(--primary);
+        }
+
         /* ===== APP SCREENSHOT ===== */
         .app-screenshot {
             max-width: 820px;
@@ -1276,10 +1288,15 @@
                     <p class="lang-en">Two complete half-page answer sheets on one page (up to 20 questions) with a dashed
                     cut line and marker ids 0&ndash;3 top / 4&ndash;7 bottom. An uncut page scans as two sheets; a cut half
                     scans on its own. Full-page sheets printed by v0.1.0/v0.2 remain readable &mdash; the layout hash
-                    prevents mixing.</p>
+                    prevents mixing. See a printed sample: <a href="iOMR-Two-Up-Sample-Sheet-v0.3.pdf" target="_blank"
+                    rel="noopener">iOMR-Two-Up-Sample-Sheet-v0.3.pdf</a> (generated with the v0.3.0-rc.1 layout v7; print
+                    at 100% scale).</p>
                     <p class="lang-ar">ورقتا إجابة نصفيتان كاملتان في صفحة واحدة (حتى 20 سؤالاً) مع خط قصّ منقّط ومعرّفات
                     علامات 0&ndash;3 في الأعلى و4&ndash;7 في الأسفل. الصفحة غير المقصوصة تُمسح كورقتين، والنصف المقصوص
-                    يُمسح وحده، وتبقى أوراق الصفحة الكاملة المطبوعة بـv0.1.0/v0.2 قابلة للقراءة (بصمة التخطيط تمنع الخلط).</p>
+                    يُمسح وحده، وتبقى أوراق الصفحة الكاملة المطبوعة بـv0.1.0/v0.2 قابلة للقراءة (بصمة التخطيط تمنع الخلط). 
+                    نموذج مطبوع جاهز للمعاينة: <a href="iOMR-Two-Up-Sample-Sheet-v0.3.pdf" target="_blank"
+                    rel="noopener">iOMR-Two-Up-Sample-Sheet-v0.3.pdf</a> (أُنتج بتخطيط v7 من الإصدار v0.3.0-rc.1، ويُطبع
+                    بمقياس 100%).</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon"><i class="fas fa-eye-slash"></i></div>
@@ -1750,6 +1767,11 @@ pnpm dev:pwa       # student PWA dev server</code></pre>
                     <i class="fas fa-book-open"></i>
                     <span class="lang-en">User Guide (PDF, v0.3)</span>
                     <span class="lang-ar">دليل المستخدم (PDF، v0.3)</span>
+                </a>
+                <a href="iOMR-Two-Up-Sample-Sheet-v0.3.pdf" class="cta-button secondary" target="_blank">
+                    <i class="fas fa-file-lines"></i>
+                    <span class="lang-en">Sample Two-Up Sheet (PDF)</span>
+                    <span class="lang-ar">نموذج ورقة مزدوجة (PDF)</span>
                 </a>
                 <a href="https://github.com/waleedmandour/iOMR" class="cta-button secondary" target="_blank">
                     <i class="fab fa-github"></i>
