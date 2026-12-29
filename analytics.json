@@ -1,10 +1,10 @@
 {
   "property_id": "514716245",
   "totals": {
-    "all_time_visitors": 902,
-    "all_time_pageviews": 2715,
-    "last_7_days_visitors": 30,
-    "last_30_days_visitors": 98
+    "all_time_visitors": 906,
+    "all_time_pageviews": 2722,
+    "last_7_days_visitors": 34,
+    "last_30_days_visitors": 102
   },
   "top_countries_all_time": [
     {
@@ -18,7 +18,7 @@
       "country": "United States",
       "country_code": "US",
       "country_numeric": "840",
-      "visitors": 202,
+      "visitors": 203,
       "flag_emoji": "🇺🇸"
     },
     {
@@ -32,7 +32,7 @@
       "country": "China",
       "country_code": "CN",
       "country_numeric": "156",
-      "visitors": 101,
+      "visitors": 102,
       "flag_emoji": "🇨🇳"
     },
     {
@@ -99,18 +99,18 @@
       "flag_emoji": "🇯🇴"
     },
     {
+      "country": "Ireland",
+      "country_code": "IE",
+      "country_numeric": "372",
+      "visitors": 9,
+      "flag_emoji": "🇮🇪"
+    },
+    {
       "country": "United Kingdom",
       "country_code": "GB",
       "country_numeric": "826",
       "visitors": 9,
       "flag_emoji": "🇬🇧"
-    },
-    {
-      "country": "Ireland",
-      "country_code": "IE",
-      "country_numeric": "372",
-      "visitors": 7,
-      "flag_emoji": "🇮🇪"
     },
     {
       "country": "Netherlands",
@@ -439,13 +439,13 @@
     {
       "country": "United States",
       "country_code": "US",
-      "visitors": 27,
+      "visitors": 28,
       "flag_emoji": "🇺🇸"
     },
     {
       "country": "China",
       "country_code": "CN",
-      "visitors": 12,
+      "visitors": 13,
       "flag_emoji": "🇨🇳"
     },
     {
@@ -494,8 +494,8 @@
   "top_pages_all_time": [
     {
       "url": "waleedmandour.org/",
-      "pageviews": 733,
-      "visitors": 406
+      "pageviews": 738,
+      "visitors": 409
     },
     {
       "url": "waleedmandour.org/projects/CorpusMind/",
@@ -524,8 +524,8 @@
     },
     {
       "url": "waleedmandour.org/projects/scholarscribe/",
-      "pageviews": 101,
-      "visitors": 45
+      "pageviews": 103,
+      "visitors": 46
     },
     {
       "url": "waleedmandour.org/projects/AMTA/aiedu-dictionary.html",
@@ -543,5 +543,5 @@
       "visitors": 19
     }
   ],
-  "fetched_at": "2026-12-28T19:51:24Z"
+  "fetched_at": "2026-12-29T02:41:47Z"
 }
