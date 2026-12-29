@@ -1,10 +1,10 @@
 {
   "property_id": "514716245",
   "totals": {
-    "all_time_visitors": 906,
-    "all_time_pageviews": 2722,
+    "all_time_visitors": 908,
+    "all_time_pageviews": 2725,
     "last_7_days_visitors": 34,
-    "last_30_days_visitors": 102
+    "last_30_days_visitors": 101
   },
   "top_countries_all_time": [
     {
@@ -106,18 +106,18 @@
       "flag_emoji": "🇮🇪"
     },
     {
+      "country": "Netherlands",
+      "country_code": "NL",
+      "country_numeric": "528",
+      "visitors": 9,
+      "flag_emoji": "🇳🇱"
+    },
+    {
       "country": "United Kingdom",
       "country_code": "GB",
       "country_numeric": "826",
       "visitors": 9,
       "flag_emoji": "🇬🇧"
-    },
-    {
-      "country": "Netherlands",
-      "country_code": "NL",
-      "country_numeric": "528",
-      "visitors": 7,
-      "flag_emoji": "🇳🇱"
     },
     {
       "country": "Indonesia",
@@ -439,7 +439,7 @@
     {
       "country": "United States",
       "country_code": "US",
-      "visitors": 28,
+      "visitors": 27,
       "flag_emoji": "🇺🇸"
     },
     {
@@ -451,7 +451,7 @@
     {
       "country": "Oman",
       "country_code": "OM",
-      "visitors": 12,
+      "visitors": 11,
       "flag_emoji": "🇴🇲"
     },
     {
@@ -467,10 +467,10 @@
       "flag_emoji": "🇪🇬"
     },
     {
-      "country": "Saudi Arabia",
-      "country_code": "SA",
+      "country": "Netherlands",
+      "country_code": "NL",
       "visitors": 4,
-      "flag_emoji": "🇸🇦"
+      "flag_emoji": "🇳🇱"
     },
     {
       "country": "Canada",
@@ -489,13 +489,19 @@
       "country_code": "IR",
       "visitors": 3,
       "flag_emoji": "🇮🇷"
+    },
+    {
+      "country": "Saudi Arabia",
+      "country_code": "SA",
+      "visitors": 3,
+      "flag_emoji": "🇸🇦"
     }
   ],
   "top_pages_all_time": [
     {
       "url": "waleedmandour.org/",
-      "pageviews": 738,
-      "visitors": 409
+      "pageviews": 741,
+      "visitors": 411
     },
     {
       "url": "waleedmandour.org/projects/CorpusMind/",
@@ -543,5 +549,5 @@
       "visitors": 19
     }
   ],
-  "fetched_at": "2026-12-29T02:41:47Z"
+  "fetched_at": "2026-12-29T10:13:50Z"
 }
