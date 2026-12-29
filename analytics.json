@@ -2,9 +2,9 @@
   "property_id": "514716245",
   "totals": {
     "all_time_visitors": 908,
-    "all_time_pageviews": 2725,
-    "last_7_days_visitors": 34,
-    "last_30_days_visitors": 101
+    "all_time_pageviews": 2727,
+    "last_7_days_visitors": 35,
+    "last_30_days_visitors": 102
   },
   "top_countries_all_time": [
     {
@@ -451,7 +451,7 @@
     {
       "country": "Oman",
       "country_code": "OM",
-      "visitors": 11,
+      "visitors": 12,
       "flag_emoji": "🇴🇲"
     },
     {
@@ -500,7 +500,7 @@
   "top_pages_all_time": [
     {
       "url": "waleedmandour.org/",
-      "pageviews": 741,
+      "pageviews": 742,
       "visitors": 411
     },
     {
@@ -515,7 +515,7 @@
     },
     {
       "url": "waleedmandour.org/projects/",
-      "pageviews": 164,
+      "pageviews": 165,
       "visitors": 52
     },
     {
@@ -549,5 +549,5 @@
       "visitors": 19
     }
   ],
-  "fetched_at": "2026-12-29T10:13:50Z"
+  "fetched_at": "2026-12-29T18:25:09Z"
 }
