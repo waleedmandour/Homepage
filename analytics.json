@@ -2,9 +2,9 @@
   "property_id": "514716245",
   "totals": {
     "all_time_visitors": 912,
-    "all_time_pageviews": 2731,
-    "last_7_days_visitors": 39,
-    "last_30_days_visitors": 106
+    "all_time_pageviews": 2732,
+    "last_7_days_visitors": 35,
+    "last_30_days_visitors": 103
   },
   "top_countries_all_time": [
     {
@@ -439,7 +439,7 @@
     {
       "country": "United States",
       "country_code": "US",
-      "visitors": 27,
+      "visitors": 26,
       "flag_emoji": "🇺🇸"
     },
     {
@@ -510,7 +510,7 @@
     },
     {
       "url": "waleedmandour.org/projects/CorpusMindLens/",
-      "pageviews": 208,
+      "pageviews": 209,
       "visitors": 81
     },
     {
@@ -549,5 +549,5 @@
       "visitors": 19
     }
   ],
-  "fetched_at": "2026-12-30T05:33:50Z"
+  "fetched_at": "2026-12-30T13:22:45Z"
 }
