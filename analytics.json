@@ -1,10 +1,10 @@
 {
   "property_id": "514716245",
   "totals": {
-    "all_time_visitors": 912,
-    "all_time_pageviews": 2733,
-    "last_7_days_visitors": 32,
-    "last_30_days_visitors": 94
+    "all_time_visitors": 913,
+    "all_time_pageviews": 2734,
+    "last_7_days_visitors": 33,
+    "last_30_days_visitors": 95
   },
   "top_countries_all_time": [
     {
@@ -85,18 +85,18 @@
       "flag_emoji": "🇫🇷"
     },
     {
+      "country": "Jordan",
+      "country_code": "JO",
+      "country_numeric": "400",
+      "visitors": 11,
+      "flag_emoji": "🇯🇴"
+    },
+    {
       "country": "Hong Kong",
       "country_code": "HK",
       "country_numeric": "344",
       "visitors": 10,
       "flag_emoji": "🇭🇰"
-    },
-    {
-      "country": "Jordan",
-      "country_code": "JO",
-      "country_numeric": "400",
-      "visitors": 10,
-      "flag_emoji": "🇯🇴"
     },
     {
       "country": "Ireland",
@@ -549,5 +549,5 @@
       "visitors": 19
     }
   ],
-  "fetched_at": "2027-01-01T19:25:46Z"
+  "fetched_at": "2027-01-02T00:59:05Z"
 }
